@@ -90,6 +90,7 @@
       questPlaySignalLabel: "ПРОИГРАТЬ СИГНАЛ",
       questPlaySequenceLabel: "ПОКАЗАТЬ ПОСЛЕДОВАТЕЛЬНОСТЬ",
       questPlayReferenceLabel: "ПРОСЛУШАТЬ ЭТАЛОН",
+      questReferenceLabel: "ЭТАЛОН",
       questMoveUpLabel: "ВЫШЕ",
       questMoveDownLabel: "НИЖЕ",
       questInstructions: {
@@ -185,6 +186,7 @@
       questPlaySignalLabel: "ПРОГРАТИ СИГНАЛ",
       questPlaySequenceLabel: "ПОКАЗАТИ ПОСЛІДОВНІСТЬ",
       questPlayReferenceLabel: "ПРОСЛУХАТИ ЕТАЛОН",
+      questReferenceLabel: "ЕТАЛОН",
       questMoveUpLabel: "ВИЩЕ",
       questMoveDownLabel: "НИЖЧЕ",
       questInstructions: {
@@ -279,6 +281,7 @@
       questPlaySignalLabel: "PLAY THE SIGNAL",
       questPlaySequenceLabel: "SHOW SEQUENCE",
       questPlayReferenceLabel: "PLAY REFERENCE",
+      questReferenceLabel: "REFERENCE",
       questMoveUpLabel: "MOVE UP",
       questMoveDownLabel: "MOVE DOWN",
       questInstructions: {
@@ -372,6 +375,7 @@
       questPlaySignalLabel: "SOITA SIGUALI",
       questPlaySequenceLabel: "NÄYTÄ JÄRJESTYS",
       questPlayReferenceLabel: "KUUNTELE MALLI",
+      questReferenceLabel: "MALLI",
       questMoveUpLabel: "YLÄSH",
       questMoveDownLabel: "ALASH",
       questInstructions: {
@@ -1279,6 +1283,28 @@
       oscillator.stop(start + 0.25);
     } catch (_) {
       /* visual playback remains available without audio */
+    }
+  }
+
+  function playControlTone(index, value) {
+    try {
+      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (audioContext.state === "suspended") audioContext.resume();
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const start = audioContext.currentTime;
+      const base = [110, 220, 440][index] || 220;
+      oscillator.type = "sine";
+      oscillator.frequency.value = base * Math.pow(2, value / 12);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.055, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.34);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + 0.36);
+    } catch (_) {
+      /* visual tuning remains available without audio */
     }
   }
 
