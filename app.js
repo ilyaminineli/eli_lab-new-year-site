@@ -281,9 +281,9 @@
     const target = localMidnightUtc(config.year, zone);
     const releaseAt = target - config.releaseAtLocalMidnightMinusMinutes * 60000;
     const dateFmt = new Intl.DateTimeFormat(intlLanguage, {
-      timeZone: zone, year:"numeric", month:"long", day:"numeric", hour:"2-digit", minute:"2-digit", hourCycle:"h23"
+      timeZone: zone, year:"numeric", month: currentLanguage === "krl" ? "2-digit" : "long", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23"
     });
-    const timeFmt = new Intl.DateTimeFormat(currentLanguage, {
+    const timeFmt = new Intl.DateTimeFormat(intlLanguage, {
       timeZone: zone, hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"
     });
     $("timezone-note").textContent = currentCopy.zone + " / " + place + " · " + dateFmt.format(new Date(target));
