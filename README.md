@@ -1,40 +1,31 @@
 # NEW YEAR / 2027
 
-A small, time-zone-aware greeting site by Eli.
+A time-zone-aware personal greeting experience by Eli.
 
-## Setup
+## Visitor flow
 
-This repository is a zero-dependency static site. Open `index.html` locally or deploy the repository root with GitHub Pages.
+1. A visitor lands on the greeting chooser.
+2. They choose their name.
+3. Private recipients enter their four-digit PIN.
+4. The site opens a localized greeting, an interactive letter and a New Year countdown.
+5. The YouTube Live link unlocks five minutes before local midnight in that recipient's IANA time zone.
 
-## Personal routes
+The public greeting is available from the chooser without a PIN.
 
-- `/?to=eric` or `/eric` — Eric (New York)
-- `/?to=danilo` or `/danilo` — Данило (Kyiv)
-- `/?to=family` or `/family` — Family (Moscow)
-- `/?to=german` or `/german`
-- `/?to=yulia` or `/yulia`
-- `/?to=eugene` or `/eugene`
-- `/` — public greeting
+## Recipient settings
 
-For GitHub Pages project sites, query routes (the `?to=` form) work without custom 404 routing.
+Edit `config.js` for names, language, greeting text, IANA time zones and the YouTube unlisted WATCH URL.
 
-## Configure before publishing
+PIN verification uses salted SHA-256 digests embedded in `app.js`. This is only a lightweight visitor gate: because the site is static and all browser code is public, it is not real authentication or confidentiality. A determined visitor can inspect the code and brute-force four-digit PINs. Do not put genuinely sensitive information or private secrets behind this gate. For actual access control, use a server-side authentication service or an edge function with secret PINs.
 
-Edit `config.js`:
-- `youtubeUrl`: the unlisted YouTube Live watch URL.
-- `recipients`: recipient names, IANA time zones and greeting copy.
-- `releaseAtLocalMidnightMinusMinutes`: normally 5.
+## Local midnight and video timing
 
-The current configuration targets New Year 2027 (local midnight at the start of 1 January 2027). The site computes each visitor's release instant using the recipient's IANA zone. It does not use the device's current zone or the hosting server's zone.
+The release instant is calculated from each recipient's IANA zone, not the hosting server's zone or the visitor's device zone. The video button unlocks at local midnight minus `releaseAtLocalMidnightMinusMinutes` (default 5).
 
-## Timing and YouTube
+The browser clock must be synchronized. The website cannot start a YouTube broadcast or guarantee YouTube availability. Create an unlisted Live event in YouTube and paste its public WATCH URL into `config.js`. Anyone who receives an unlisted URL can share it.
 
-The video button unlocks exactly five minutes before the recipient's local midnight according to the browser's clock. The site can open the unlisted YouTube event URL; it cannot start the broadcast or guarantee YouTube's availability. Start the encoder/broadcast yourself and schedule/test the YouTube event in advance. Anyone who receives an unlisted URL can share it.
+## Deploy
 
-For the public route, release uses the configured public time zone (default: Europe/Moscow). Change it in config if the public greeting should follow another location.
+The repository includes a GitHub Actions workflow. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source.
 
-## Clock and acceptance test
-
-The countdown uses the browser's wall clock. For an important live event, keep the device clock synchronized automatically. Validate using browser devtools by changing the test target in config or by temporarily setting `releaseAtLocalMidnightMinusMinutes: 10` and inspecting the status transitions. Restore 5 before deployment.
-
-No personal data, analytics, cookies, or backend are required.
+The site has no backend, database, analytics or cookies.
