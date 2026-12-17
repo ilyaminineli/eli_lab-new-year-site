@@ -16,7 +16,7 @@ The public greeting is available from the chooser without a PIN.
 
 Edit `config.js` for names, language, greeting text, IANA time zones and the YouTube unlisted WATCH URL.
 
-PIN verification uses salted SHA-256 digests embedded in `app.js`. This is only a lightweight visitor gate: because the site is static and all browser code is public, it is not real authentication or confidentiality. A determined visitor can inspect the code and brute-force four-digit PINs. Do not put genuinely sensitive information or private secrets behind this gate. For actual access control, use a server-side authentication service or an edge function with secret PINs.
+PIN verification uses recipient-scoped SHA-256 digests embedded in `app.js`. This is only a lightweight visitor gate: because the site is static and all browser code is public, it is not real authentication or confidentiality. A determined visitor can inspect the code and brute-force four-digit PINs. Do not put genuinely sensitive information or private secrets behind this gate. For actual access control, use a server-side authentication service or an edge function with secret PINs.
 
 ## Local midnight and video timing
 
@@ -26,6 +26,6 @@ The browser clock must be synchronized. The website cannot start a YouTube broad
 
 ## Deploy
 
-The repository includes a GitHub Actions workflow. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source.
+The repository includes a GitHub Actions workflow. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source. The Pages site must be enabled manually once; the workflow token cannot create the Pages site in this repository.
 
 The site has no backend, database, analytics or cookies.
