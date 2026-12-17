@@ -185,7 +185,7 @@
     $("countdown-heading").textContent = currentCopy.timerTitle;
     $("footer-note").textContent = currentCopy.footer;
     $("change-label").textContent = currentCopy.change;
-    $("change-recipient").hidden = key === "public";
+    $("change-recipient").hidden = false;
 
     wishSent = false;
     $("wish-button").disabled = false;
