@@ -287,7 +287,7 @@
       timeZone: zone, hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"
     });
     $("timezone-note").textContent = currentCopy.zone + " / " + place + " · " + dateFmt.format(new Date(target));
-    $("release-time").textContent = currentCopy.release + " / " + new Intl.DateTimeFormat(currentLanguage, {
+    $("release-time").textContent = currentCopy.release + " / " + new Intl.DateTimeFormat(intlLanguage, {
       timeZone:zone, hour:"2-digit", minute:"2-digit", hourCycle:"h23"
     }).format(new Date(releaseAt)) + " · " + place;
 
