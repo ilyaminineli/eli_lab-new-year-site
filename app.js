@@ -434,13 +434,8 @@
   }
 
   function getLanguage(key) {
-    return key === "eric"
-      ? "en"
-      : key === "danilo"
-        ? "uk"
-        : key === "german"
-          ? "krl"
-          : "ru";
+    const person = config.recipients[key];
+    return (person && person.language) || "ru";
   }
 
   function openPin(key) {
