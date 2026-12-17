@@ -12,6 +12,7 @@
     oleg: "4c653e00a17f59e4522c9407256e834e0195f5ef3bc51fb41e73016aec882f4a",
     max: "99337e768aba3cc354da63a2c43e6bd1682b08ec95da4f531fe2647c15b8ddce",
     eric: "d75ac35de82fff8ab3c564dea0f8d53792365e4120347dd8226daccd954c8543",
+    artem: "4ead1b40dcdf7c7eefd5a7af801a58962fb7f31460eb5338ffa3cbb06c4ebc76",
   };
 
   const copy = {
