@@ -4,7 +4,7 @@ window.NEW_YEAR_CONFIG = {
   releaseAtLocalMidnightMinusMinutes: 5,
   publicTimeZone: "Europe/Moscow",
   // Paste the unlisted YouTube Live WATCH URL here (not the Studio/encoder URL).
-  youtubeUrl: "https://www.youtube.com/",
+  youtubeUrl: "",
   recipients: {
     eric: {
       name: "Eric",
