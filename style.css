@@ -662,3 +662,14 @@ footer button{color:var(--gold)}
   .quest-pad-grid{grid-template-columns:repeat(4,48px);gap:5px}
   .quest-pad-grid button{width:48px;height:48px}
 }
+
+.quest-demo{
+  min-width:210px;
+  padding:13px 17px;
+  color:var(--red);
+  border-color:rgba(152,75,63,.5);
+  background:rgba(250,247,239,.85);
+  font:8px var(--mono);
+  letter-spacing:.1em;
+}
+.quest-demo:hover{background:rgba(152,75,63,.08)}
