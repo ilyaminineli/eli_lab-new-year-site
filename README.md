@@ -8,9 +8,17 @@ A time-zone-aware personal greeting experience by Eli.
 2. They choose their name.
 3. Private recipients enter their four-digit PIN.
 4. The site opens a localized greeting, an interactive letter and a New Year countdown.
-5. The YouTube Live link unlocks five minutes before local midnight in that recipient's IANA time zone.
+5. The recipient receives a unique interactive mini-quest and a collectible 2027 mark.
+6. The YouTube Live link unlocks five minutes before local midnight in that recipient's IANA time zone.
 
 The public greeting is available from the chooser without a PIN.
+
+
+## Personal quests
+
+Each private recipient has a different self-contained mechanic: Danilo follows a route, the family matches memory cards, German restores a four-symbol sequence in Livvi-Karelian, Yulia rebuilds a snowflake pattern, Eugene tunes three frequencies, Eric decodes a time-zone message, Vasily aligns clockwork gears, Oleg balances three lanterns, and Max repeats a five-beat pulse. The public greeting has a small shared pattern puzzle.
+
+Every quest includes a hint, a reset action, feedback and a unique completion mark. Quests are optional and do not block the letter, wish or countdown. Progress exists only in the current page session; it is not sent to a server or stored between visits. The German quest copy is best-effort Livvi-Karelian and should be reviewed by a fluent speaker before treating it as authoritative.
 
 ## Recipient settings
 
