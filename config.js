@@ -93,6 +93,16 @@ window.NEW_YEAR_CONFIG = {
       "title": "Макс, с Новым годом!",
       "message": "Желаю тебе в новом году больше ярких идей, хороших людей рядом, неожиданных приключений и свободы делать то, что действительно хочется. Пусть впереди будет много поводов улыбаться и историй, которые захочется сохранить.",
       "signoff": "Eli."
+    },
+    "artem": {
+      "name": "Артём",
+      "location": "Москва",
+      "timeZone": "Europe/Moscow",
+      "language": "ru",
+      "eyebrow": "Персональная передача",
+      "title": "Артём, с Новым годом!",
+      "message": "Желаю тебе спокойного и удачного года, побольше хороших новостей, интересных событий и возможностей для того, что действительно важно. Пусть рядом будут надёжные люди, а впереди — больше поводов радоваться.",
+      "signoff": "Eli."
     }
   },
   "quests": {
@@ -1202,6 +1212,88 @@ window.NEW_YEAR_CONFIG = {
           "uk": "П'ять точок розташовані симетрично вздовж вертикальної та горизонтальної осей. Центральна клітинка допоможе перевірити візерунок.",
           "en": "The five points are symmetric across the vertical and horizontal axes. Use the centre cell to check the pattern.",
           "krl": "Viisi kohtuu ollah symmetrisesti pysty- da vaakasuorahakseleil. Keskiruutu auttau tarkistamah kuvion."
+        }
+      }
+    },
+    "artem": {
+      "theme": "moscow-night-transmission",
+      "story": {
+        "theme": "moscow-night-transmission",
+        "reward": "⌘",
+        "title": {
+          "ru": "Ночная передача",
+          "uk": "Нічна передача",
+          "en": "Night transmission",
+          "krl": "Yölähetys"
+        },
+        "intro": {
+          "ru": "В ночной передаче перепутались четыре знака. Используй ключ, расшифруй код и восстанови сообщение, отправленное по московскому времени.",
+          "uk": "У нічній передачі переплуталися чотири знаки. Скористайся ключем, розшифруй код і віднови повідомлення, надіслане за московським часом.",
+          "en": "Four symbols in the night transmission have been scrambled. Use the key to decode the code and restore the message sent on Moscow time.",
+          "krl": "Yö lähetykses neljä merkkii on menny sekasin. Käytä avainta, avaa koodi da palauta Moskovan aigas lähetetty viesti."
+        },
+        "hint": {
+          "ru": "Каждый знак соответствует одной цифре. Читай последовательность слева направо — не переставляй символы по значению.",
+          "uk": "Кожен знак відповідає одній цифрі. Читай послідовність зліва направо — не переставляй символи за значенням.",
+          "en": "Each mark corresponds to one digit. Read the sequence from left to right; do not rearrange the symbols by value.",
+          "krl": "Jokahine merkki vastua yhtä numerua. Lue järjestys vasemmas oigeale, älä vaihda merkkii numerun mukah."
+        },
+        "success": {
+          "ru": "Код восстановлен. Сообщение дошло до адресата.",
+          "uk": "Код відновлено. Повідомлення дійшло до адресата.",
+          "en": "The code is restored. The message reached its destination.",
+          "krl": "Koodi on palautettu. Viesti tuli perille."
+        },
+        "rewardTitle": {
+          "ru": "Знак передачи",
+          "uk": "Знак передачі",
+          "en": "Transmission mark",
+          "krl": "Lähetysmerkki"
+        }
+      },
+      "interaction": {
+        "type": "cipher",
+        "key": [
+          [
+            "✦",
+            2
+          ],
+          [
+            "◇",
+            4
+          ],
+          [
+            "☾",
+            1
+          ],
+          [
+            "❄",
+            3
+          ]
+        ],
+        "code": [
+          "❄",
+          "✦",
+          "☾",
+          "◇"
+        ],
+        "target": [
+          3,
+          2,
+          1,
+          4
+        ],
+        "instruction": {
+          "ru": "Сопоставь каждый символ с цифрой в ключе и введи четыре цифры в исходном порядке знаков.",
+          "uk": "Зістав кожен символ із цифрою в ключі й введи чотири цифри в початковому порядку знаків.",
+          "en": "Match each symbol to its digit in the key and enter the four digits in the original symbol order.",
+          "krl": "Yhdistä jokahine merkki numeruh avaimes da kirjuta neljä numerua alkuperäzes merkkijärjestykses."
+        },
+        "hint": {
+          "ru": "Каждый знак соответствует одной цифре. Читай последовательность слева направо — не переставляй символы по значению.",
+          "uk": "Кожен знак відповідає одній цифрі. Читай послідовність зліва направо — не переставляй символи за значенням.",
+          "en": "Each mark corresponds to one digit. Read the sequence from left to right; do not rearrange the symbols by value.",
+          "krl": "Jokahine merkki vastua yhtä numerua. Lue järjestys vasemmas oigeale, älä vaihda merkkii numerun mukah."
         }
       }
     }
