@@ -18,7 +18,7 @@ The public greeting is available from the chooser without a PIN.
 
 Each private recipient has a different self-contained mechanic: Danilo follows a route, the family matches memory cards, German restores a four-symbol sequence in Livvi-Karelian, Yulia rebuilds a snowflake pattern, Eugene tunes three frequencies, Eric decodes a time-zone message, Vasily aligns clockwork gears, Oleg balances three lanterns, and Max repeats a five-beat pulse. The public greeting has a small shared pattern puzzle.
 
-Every quest includes a hint, a reset action, feedback and a unique completion mark. Quests are optional and do not block the letter, wish or countdown. Progress exists only in the current page session; it is not sent to a server or stored between visits. The German quest copy is best-effort Livvi-Karelian and should be reviewed by a fluent speaker before treating it as authoritative.
+Every quest includes a hint, a reset action, feedback and a unique completion mark. Quests are optional and do not block the letter, wish or countdown. Progress is held in memory only, resets when a visitor changes recipient or reloads, and is never sent to a server or stored between visits. The German quest copy is best-effort Livvi-Karelian and should be reviewed by a fluent speaker before treating it as authoritative.
 
 ## Recipient settings
 
