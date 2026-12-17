@@ -673,3 +673,118 @@ footer button{color:var(--gold)}
   letter-spacing:.1em;
 }
 .quest-demo:hover{background:rgba(152,75,63,.08)}
+
+
+/* Winter field quest / tactile interactive archive */
+.quest-section{
+  background:
+    radial-gradient(circle at 82% 24%,rgba(215,191,143,.11),transparent 26%),
+    linear-gradient(135deg,#18382f 0%,#102a23 72%);
+  color:var(--white);
+}
+.quest-section>.section-index{color:#b5b8a7}
+.quest-content>.kicker{color:var(--gold)}
+.quest-card{
+  padding:0;
+  overflow:hidden;
+  border:1px solid rgba(215,191,143,.42);
+  background:rgba(244,237,221,.97);
+  box-shadow:0 18px 46px rgba(0,0,0,.18);
+}
+.quest-story-head{
+  padding:24px clamp(22px,4vw,42px) 20px;
+  background:linear-gradient(rgba(18,52,42,.94),rgba(18,52,42,.94)),url('./textures/soft-wallpaper.png') center/cover;
+  color:#f6edd8;
+  border-bottom:1px solid rgba(215,191,143,.35);
+}
+.quest-card h2{color:#f7ecd6;margin:0 0 10px}
+.quest-intro{color:#d1d2c7;max-width:720px}
+.quest-instruction{color:#e2c99a;margin-top:10px}
+.quest-world{
+  padding:20px clamp(16px,3vw,30px) 24px;
+  color:var(--ink);
+}
+.quest-mapline{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding-bottom:12px;border-bottom:1px solid rgba(73,91,76,.22);
+  color:#788074;font:8px var(--mono);letter-spacing:.12em;
+}
+.quest-location{color:var(--red)}
+.quest-stage{
+  min-height:210px;margin:18px 0 14px;padding:14px;
+  border:1px solid rgba(73,91,76,.18);
+  background:
+    radial-gradient(circle at 50% 44%,rgba(215,191,143,.19),transparent 47%),
+    linear-gradient(rgba(229,224,209,.75),rgba(229,224,209,.75)),
+    url('./textures/light-paper-fibers.png') center/cover;
+  align-items:stretch;
+}
+.quest-object-grid{
+  width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+}
+.quest-object{
+  min-height:112px;padding:13px 10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  border:1px solid rgba(73,91,76,.28)!important;
+  background:rgba(250,247,239,.85)!important;
+  color:var(--ink)!important;text-align:center;
+}
+.quest-object-glyph{font:clamp(27px,4vw,40px) var(--serif);color:var(--red)}
+.quest-object-name{font:8px/1.4 var(--mono);letter-spacing:.04em}
+.quest-object-note{font:10px/1.35 var(--serif);color:#798175}
+.quest-object.is-done{border-color:var(--red)!important;background:rgba(152,75,63,.09)!important}
+.quest-object.is-done .quest-object-glyph{color:var(--pine)}
+.quest-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.quest-action{
+  padding:10px 14px;border:1px solid rgba(73,91,76,.3)!important;
+  background:rgba(250,247,239,.92)!important;color:var(--ink)!important;
+  font:8px var(--mono);letter-spacing:.08em;
+}
+.quest-action.is-active{background:var(--pine)!important;color:var(--paper-light)!important;border-color:var(--pine)!important}
+.quest-scene-copy{
+  width:100%;max-width:580px;text-align:center;padding:8px;
+  color:#405448;font:400 clamp(19px,3vw,25px)/1.5 var(--serif);
+}
+.quest-meter{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 0;
+}
+.quest-meter span{
+  padding:9px 8px;background:rgba(73,91,76,.07);
+  color:#7a8175;text-align:center;font:8px var(--mono);letter-spacing:.06em;
+}
+.quest-meter strong{display:block;color:var(--red);font:19px var(--serif);margin-top:5px}
+.quest-tools{
+  margin-top:14px;padding-top:14px;border-top:1px solid rgba(73,91,76,.18);
+}
+.quest-tool{color:var(--red)}
+.quest-check{background:var(--red);border-color:var(--red)}
+.quest-hint,.quest-feedback{color:#657267}
+.quest-feedback{color:var(--red);min-height:24px}
+.quest-reward{
+  border-color:rgba(152,75,63,.35);
+  background:rgba(152,75,63,.055);
+}
+.quest-demo{color:var(--red);border-color:rgba(152,75,63,.5)}
+.quest-collection{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;
+}
+.quest-token{
+  display:flex;align-items:center;gap:7px;padding:7px 10px;
+  border:1px solid rgba(215,191,143,.45);color:#f3e6cc;
+  font:8px var(--mono);letter-spacing:.04em;
+}
+.quest-token b{font:17px var(--serif);color:var(--gold)}
+@media(max-width:760px){
+  .quest-story-head{padding:22px 20px 17px}
+  .quest-world{padding:16px 12px 20px}
+  .quest-stage{min-height:190px;padding:9px}
+  .quest-object-grid{gap:6px}
+  .quest-object{min-height:103px;padding:9px 5px}
+  .quest-object-name{font-size:7px}
+  .quest-meter{gap:5px}
+}
+@media(max-width:380px){
+  .quest-object{min-height:92px}
+  .quest-object-glyph{font-size:24px}
+  .quest-meter span{font-size:7px;padding:8px 3px}
+}
