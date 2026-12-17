@@ -582,7 +582,8 @@
     const button = questNode("button", className || "", label);
     button.type = "button";
     button.dataset.questAction = action;
-    if (value !== undefined && value !== null) button.dataset.questValue = String(value);
+    if (value !== undefined && value !== null)
+      button.dataset.questValue = String(value);
     return button;
   }
 
@@ -613,13 +614,16 @@
 
     if (type === "path") state.path = [];
     if (type === "memory") {
-      state.cards = shuffleQuestCards(interaction.symbols.concat(interaction.symbols));
+      state.cards = shuffleQuestCards(
+        interaction.symbols.concat(interaction.symbols),
+      );
       state.flipped = [];
       state.matched = [];
     }
     if (type === "sequence") state.picked = [];
     if (type === "pattern") state.selected = [];
-    if (type === "dial" || type === "registration") state.values = interaction.initial.slice();
+    if (type === "dial" || type === "registration")
+      state.values = interaction.initial.slice();
     if (type === "cipher") state.values = interaction.code.map(() => null);
     if (type === "stack") state.order = interaction.initial.slice();
     if (type === "rhythm") state.steps = [];
@@ -630,12 +634,20 @@
     $("quest-title").textContent = questText(quest.story.title);
     $("quest-intro").textContent = questText(quest.story.intro);
     $("quest-instruction").textContent = questText(interaction.instruction);
-    $("quest-hint-text").textContent = questText(interaction.hint || quest.story.hint);
+    $("quest-hint-text").textContent = questText(
+      interaction.hint || quest.story.hint,
+    );
     $("quest-hint-text").hidden = true;
     $("quest-hint-button").textContent = currentCopy.questHintLabel;
     $("quest-reset-button").textContent = currentCopy.questResetLabel;
     $("quest-check-button").textContent = currentCopy.questCheckLabel + " ↗";
-    $("quest-check-button").hidden = !["pattern", "dial", "cipher", "registration", "stack"].includes(type);
+    $("quest-check-button").hidden = ![
+      "pattern",
+      "dial",
+      "cipher",
+      "registration",
+      "stack",
+    ].includes(type);
     $("quest-feedback").textContent = "";
     $("quest-reward").hidden = true;
     $("quest-reward-icon").textContent = quest.story.reward;
@@ -657,17 +669,27 @@
       const grid = questNode("div", "quest-grid");
       const blocked = new Set(data.blocked || []);
       for (let i = 0; i < 9; i++) {
-        const selected = state.type === "path" ? state.path.includes(i) : state.selected.includes(i);
+        const selected =
+          state.type === "path"
+            ? state.path.includes(i)
+            : state.selected.includes(i);
         const disabledCell = state.type === "path" && blocked.has(i);
         let label = selected
-          ? state.type === "path" ? String(state.path.indexOf(i) + 1) : "✦"
+          ? state.type === "path"
+            ? String(state.path.indexOf(i) + 1)
+            : "✦"
           : "·";
         if (state.type === "path" && !selected) {
           if (disabledCell) label = "×";
           else if (i === data.target[0]) label = "A";
           else if (i === data.target[data.target.length - 1]) label = "B";
         }
-        const button = questButton(label, "grid", i, disabledCell ? "is-blocked" : "");
+        const button = questButton(
+          label,
+          "grid",
+          i,
+          disabledCell ? "is-blocked" : "",
+        );
         button.classList.toggle("is-selected", selected);
         button.setAttribute(
           "aria-label",
@@ -675,7 +697,11 @@
             ? currentCopy.questBlockedLabel + " " + (i + 1)
             : currentCopy.questPointLabel + " " + (i + 1),
         );
-        button.disabled = state.completed || state.locked || disabledCell || (state.type === "path" && selected);
+        button.disabled =
+          state.completed ||
+          state.locked ||
+          disabledCell ||
+          (state.type === "path" && selected);
         grid.append(button);
       }
       stage.append(grid);
@@ -685,23 +711,43 @@
     if (state.type === "memory") {
       const grid = questNode("div", "quest-memory-grid");
       state.cards.forEach((symbol, index) => {
-        const open = state.flipped.includes(index) || state.matched.includes(index);
+        const open =
+          state.flipped.includes(index) || state.matched.includes(index);
         const button = questButton(open ? symbol : "◇", "memory", index);
         button.classList.toggle("is-selected", state.flipped.includes(index));
         button.classList.toggle("is-matched", state.matched.includes(index));
-        button.setAttribute("aria-label", open ? symbol : currentCopy.questCardBackLabel + " " + (index + 1));
-        button.disabled = state.completed || state.locked || state.matched.includes(index) || state.flipped.includes(index);
+        button.setAttribute(
+          "aria-label",
+          open ? symbol : currentCopy.questCardBackLabel + " " + (index + 1),
+        );
+        button.disabled =
+          state.completed ||
+          state.locked ||
+          state.matched.includes(index) ||
+          state.flipped.includes(index);
         grid.append(button);
       });
       stage.append(grid);
-      const progress = questNode("p", "quest-mini-status",
-        currentCopy.questProgress + " / " + (state.matched.length / 2) + " — " + (state.cards.length / 2));
+      const progress = questNode(
+        "p",
+        "quest-mini-status",
+        currentCopy.questProgress +
+          " / " +
+          state.matched.length / 2 +
+          " — " +
+          state.cards.length / 2,
+      );
       stage.append(progress);
       return;
     }
 
     if (state.type === "sequence") {
-      const demo = questButton(currentCopy.questPlaySequenceLabel, "sequence-demo", "play", "quest-demo");
+      const demo = questButton(
+        currentCopy.questPlaySequenceLabel,
+        "sequence-demo",
+        "play",
+        "quest-demo",
+      );
       demo.disabled = state.completed || state.demoPlaying;
       stage.append(demo);
       const row = questNode("div", "quest-symbols quest-sequence-symbols");
@@ -718,29 +764,53 @@
         row.append(button);
       });
       stage.append(row);
-      stage.append(questNode("p", "quest-mini-status",
-        currentCopy.questProgress + " / " + state.picked.length + " — " + data.target.length));
+      stage.append(
+        questNode(
+          "p",
+          "quest-mini-status",
+          currentCopy.questProgress +
+            " / " +
+            state.picked.length +
+            " — " +
+            data.target.length,
+        ),
+      );
       return;
     }
 
     if (state.type === "dial") {
-      const demo = questButton(currentCopy.questPlayReferenceLabel, "dial-demo", "play", "quest-demo");
+      const demo = questButton(
+        currentCopy.questPlayReferenceLabel,
+        "dial-demo",
+        "play",
+        "quest-demo",
+      );
       demo.disabled = state.completed || state.demoPlaying;
       stage.append(demo);
       const group = questNode("div", "quest-counters");
-      const labels = data.labels[currentLanguage] || data.labels.ru || data.labels.en;
+      const labels =
+        data.labels[currentLanguage] || data.labels.ru || data.labels.en;
       state.values.forEach((value, index) => {
         const counter = questNode("div", "quest-counter quest-tuner");
         counter.classList.toggle("is-heard", state.demoAt === index);
-        counter.append(questNode("small", "quest-counter-label", labels[index]));
+        counter.append(
+          questNode("small", "quest-counter-label", labels[index]),
+        );
         counter.append(questNode("strong", "quest-counter-value", value + 1));
         const controls = questNode("div", "quest-counter-controls");
         const minus = questButton("−", "dial", index + ":-1");
         const plus = questButton("+", "dial", index + ":1");
-        minus.setAttribute("aria-label", currentCopy.questDecreaseLabel + " " + labels[index]);
-        plus.setAttribute("aria-label", currentCopy.questIncreaseLabel + " " + labels[index]);
+        minus.setAttribute(
+          "aria-label",
+          currentCopy.questDecreaseLabel + " " + labels[index],
+        );
+        plus.setAttribute(
+          "aria-label",
+          currentCopy.questIncreaseLabel + " " + labels[index],
+        );
         minus.disabled = state.completed || state.demoPlaying || value <= 0;
-        plus.disabled = state.completed || state.demoPlaying || value >= data.max - 1;
+        plus.disabled =
+          state.completed || state.demoPlaying || value >= data.max - 1;
         controls.append(minus, plus);
         counter.append(controls);
         group.append(counter);
@@ -751,18 +821,32 @@
 
     if (state.type === "cipher") {
       const key = questNode("div", "quest-key");
-      data.key.forEach(([symbol, digit]) => key.append(questNode("span", "", symbol + " = " + digit)));
+      data.key.forEach(([symbol, digit]) =>
+        key.append(questNode("span", "", symbol + " = " + digit)),
+      );
       stage.append(key);
       const message = questNode("div", "quest-code");
-      data.code.forEach(symbol => message.append(questNode("span", "", symbol)));
+      data.code.forEach((symbol) =>
+        message.append(questNode("span", "", symbol)),
+      );
       stage.append(message);
       const rows = questNode("div", "quest-code-rows");
       data.code.forEach((symbol, index) => {
         const row = questNode("div", "quest-code-row");
-        row.append(questNode("small", "quest-counter-label", currentCopy.questPointLabel + " " + (index + 1) + " / " + symbol));
+        row.append(
+          questNode(
+            "small",
+            "quest-counter-label",
+            currentCopy.questPointLabel + " " + (index + 1) + " / " + symbol,
+          ),
+        );
         const options = questNode("div", "quest-counter-controls");
-        [1, 2, 3, 4].forEach(digit => {
-          const button = questButton(state.values[index] === digit ? "✓" : String(digit), "cipher", index + ":" + digit);
+        [1, 2, 3, 4].forEach((digit) => {
+          const button = questButton(
+            state.values[index] === digit ? "✓" : String(digit),
+            "cipher",
+            index + ":" + digit,
+          );
           button.classList.toggle("is-selected", state.values[index] === digit);
           button.disabled = state.completed;
           options.append(button);
@@ -776,21 +860,42 @@
 
     if (state.type === "registration") {
       const group = questNode("div", "quest-registration-grid");
-      const labels = data.labels[currentLanguage] || data.labels.ru || data.labels.en;
+      const labels =
+        data.labels[currentLanguage] || data.labels.ru || data.labels.en;
       data.marks.forEach((mark, index) => {
         const card = questNode("div", "quest-registration-card");
         const guide = questNode("div", "quest-registration-guide");
-        guide.append(questNode("small", "quest-counter-label", currentCopy.questReferenceLabel || "REFERENCE"));
+        guide.append(
+          questNode(
+            "small",
+            "quest-counter-label",
+            currentCopy.questReferenceLabel || "REFERENCE",
+          ),
+        );
         const guideMark = questNode("span", "quest-registration-mark", "↗");
-        guideMark.style.transform = "rotate(" + data.target[index] * 90 + "deg)";
+        guideMark.style.transform =
+          "rotate(" + data.target[index] * 90 + "deg)";
         guide.append(guideMark);
-        const control = questButton("", "rotate", index, "quest-registration-control");
+        const control = questButton(
+          "",
+          "rotate",
+          index,
+          "quest-registration-control",
+        );
         const currentMark = questNode("span", "quest-registration-mark", mark);
-        currentMark.style.transform = "rotate(" + state.values[index] * 90 + "deg)";
+        currentMark.style.transform =
+          "rotate(" + state.values[index] * 90 + "deg)";
         control.append(currentMark);
-        control.setAttribute("aria-label", currentCopy.questRotateLabel + " " + labels[index]);
+        control.setAttribute(
+          "aria-label",
+          currentCopy.questRotateLabel + " " + labels[index],
+        );
         control.disabled = state.completed;
-        card.append(guide, control, questNode("small", "quest-counter-label", labels[index]));
+        card.append(
+          guide,
+          control,
+          questNode("small", "quest-counter-label", labels[index]),
+        );
         group.append(card);
       });
       stage.append(group);
@@ -799,16 +904,39 @@
 
     if (state.type === "stack") {
       const rows = questNode("div", "quest-stack-list");
-      const labels = data.layers[currentLanguage] || data.layers.ru || data.layers.en;
+      const labels =
+        data.layers[currentLanguage] || data.layers.ru || data.layers.en;
       state.order.forEach((layerIndex, position) => {
         const row = questNode("div", "quest-stack-row");
-        row.append(questNode("span", "quest-stack-number", String(position + 1).padStart(2, "0")));
+        row.append(
+          questNode(
+            "span",
+            "quest-stack-number",
+            String(position + 1).padStart(2, "0"),
+          ),
+        );
         row.append(questNode("strong", "quest-stack-name", labels[layerIndex]));
         const controls = questNode("div", "quest-stack-controls");
-        const up = questButton("↑", "stack", position + ":-1", "quest-stack-move");
-        const down = questButton("↓", "stack", position + ":1", "quest-stack-move");
-        up.setAttribute("aria-label", currentCopy.questMoveUpLabel + " " + labels[layerIndex]);
-        down.setAttribute("aria-label", currentCopy.questMoveDownLabel + " " + labels[layerIndex]);
+        const up = questButton(
+          "↑",
+          "stack",
+          position + ":-1",
+          "quest-stack-move",
+        );
+        const down = questButton(
+          "↓",
+          "stack",
+          position + ":1",
+          "quest-stack-move",
+        );
+        up.setAttribute(
+          "aria-label",
+          currentCopy.questMoveUpLabel + " " + labels[layerIndex],
+        );
+        down.setAttribute(
+          "aria-label",
+          currentCopy.questMoveDownLabel + " " + labels[layerIndex],
+        );
         up.disabled = state.completed || position === 0;
         down.disabled = state.completed || position === state.order.length - 1;
         controls.append(up, down);
@@ -820,24 +948,44 @@
     }
 
     if (state.type === "rhythm") {
-      const demo = questButton(currentCopy.questPlaySignalLabel, "rhythm-demo", "play", "quest-demo");
+      const demo = questButton(
+        currentCopy.questPlaySignalLabel,
+        "rhythm-demo",
+        "play",
+        "quest-demo",
+      );
       demo.disabled = state.completed || state.demoPlaying;
       stage.append(demo);
       const pads = questNode("div", "quest-pad-grid");
       for (let i = 0; i < 4; i++) {
         const button = questButton(String(i + 1), "rhythm", i);
-        button.classList.toggle("is-selected", state.demoAt === i || (state.steps.length > 0 && state.steps[state.steps.length - 1] === i));
+        button.classList.toggle(
+          "is-selected",
+          state.demoAt === i ||
+            (state.steps.length > 0 &&
+              state.steps[state.steps.length - 1] === i),
+        );
         button.disabled = state.completed || state.demoPlaying;
         pads.append(button);
       }
       stage.append(pads);
-      stage.append(questNode("p", "quest-mini-status",
-        currentCopy.questProgress + " / " + state.steps.length + " — " + data.target.length));
+      stage.append(
+        questNode(
+          "p",
+          "quest-mini-status",
+          currentCopy.questProgress +
+            " / " +
+            state.steps.length +
+            " — " +
+            data.target.length,
+        ),
+      );
     }
   }
 
   function questProgress(current, total) {
-    $("quest-feedback").textContent = currentCopy.questProgress + " / " + current + " — " + total;
+    $("quest-feedback").textContent =
+      currentCopy.questProgress + " / " + current + " — " + total;
   }
 
   function completeQuest() {
@@ -846,7 +994,9 @@
     state.completed = true;
     $("quest-feedback").textContent = questText(state.quest.story.success);
     $("quest-reward-icon").textContent = state.quest.story.reward;
-    $("quest-reward-title").textContent = questText(state.quest.story.rewardTitle);
+    $("quest-reward-title").textContent = questText(
+      state.quest.story.rewardTitle,
+    );
     $("quest-reward").hidden = false;
     $("quest-check-button").hidden = true;
     renderQuestStage();
@@ -854,7 +1004,9 @@
   }
 
   function arraysEqual(a, b) {
-    return a.length === b.length && a.every((value, index) => value === b[index]);
+    return (
+      a.length === b.length && a.every((value, index) => value === b[index])
+    );
   }
 
   function checkQuestAnswer() {
@@ -863,11 +1015,16 @@
     const data = state.interaction;
     let valid = false;
     if (state.type === "pattern") {
-      valid = arraysEqual(state.selected.slice().sort((a,b) => a-b), data.target.slice().sort((a,b) => a-b));
+      valid = arraysEqual(
+        state.selected.slice().sort((a, b) => a - b),
+        data.target.slice().sort((a, b) => a - b),
+      );
     } else if (state.type === "dial" || state.type === "registration") {
       valid = arraysEqual(state.values, data.target);
     } else if (state.type === "cipher") {
-      valid = state.values.every(value => value !== null) && arraysEqual(state.values, data.target);
+      valid =
+        state.values.every((value) => value !== null) &&
+        arraysEqual(state.values, data.target);
     } else if (state.type === "stack") {
       valid = arraysEqual(state.order, data.target);
     }
@@ -877,7 +1034,13 @@
 
   function playSequenceDemo() {
     const state = questState;
-    if (!state || state.type !== "sequence" || state.completed || state.demoPlaying) return;
+    if (
+      !state ||
+      state.type !== "sequence" ||
+      state.completed ||
+      state.demoPlaying
+    )
+      return;
     state.demoPlaying = true;
     state.demoAt = -1;
     state.picked = [];
@@ -907,7 +1070,8 @@
 
   function playDialReference() {
     const state = questState;
-    if (!state || state.type !== "dial" || state.completed || state.demoPlaying) return;
+    if (!state || state.type !== "dial" || state.completed || state.demoPlaying)
+      return;
     state.demoPlaying = true;
     state.demoAt = -1;
     renderQuestStage();
@@ -936,7 +1100,13 @@
 
   function playQuestSignal() {
     const state = questState;
-    if (!state || state.type !== "rhythm" || state.completed || state.demoPlaying) return;
+    if (
+      !state ||
+      state.type !== "rhythm" ||
+      state.completed ||
+      state.demoPlaying
+    )
+      return;
     state.demoPlaying = true;
     state.demoAt = -1;
     state.steps = [];
@@ -966,7 +1136,8 @@
 
   function handleQuestAction(event) {
     const button = event.target.closest("[data-quest-action]");
-    if (!button || !questState || questState.completed || button.disabled) return;
+    if (!button || !questState || questState.completed || button.disabled)
+      return;
     const state = questState;
     const data = state.interaction;
     const action = button.dataset.questAction;
@@ -988,7 +1159,7 @@
         renderQuestStage();
       } else if (state.type === "pattern") {
         state.selected = state.selected.includes(index)
-          ? state.selected.filter(item => item !== index)
+          ? state.selected.filter((item) => item !== index)
           : state.selected.concat(index);
         $("quest-feedback").textContent = "";
         renderQuestStage();
@@ -998,7 +1169,12 @@
 
     if (action === "memory") {
       const index = Number(value);
-      if (state.locked || state.flipped.includes(index) || state.matched.includes(index)) return;
+      if (
+        state.locked ||
+        state.flipped.includes(index) ||
+        state.matched.includes(index)
+      )
+        return;
       state.flipped.push(index);
       renderQuestStage();
       if (state.flipped.length === 2) {
@@ -1050,7 +1226,10 @@
 
     if (action === "dial") {
       const [index, delta] = value.split(":").map(Number);
-      state.values[index] = Math.max(0, Math.min(data.max - 1, state.values[index] + delta));
+      state.values[index] = Math.max(
+        0,
+        Math.min(data.max - 1, state.values[index] + delta),
+      );
       playControlTone(index, state.values[index]);
       $("quest-feedback").textContent = "";
       renderQuestStage();
@@ -1077,7 +1256,10 @@
       const [position, direction] = value.split(":").map(Number);
       const next = position + direction;
       if (next < 0 || next >= state.order.length) return;
-      [state.order[position], state.order[next]] = [state.order[next], state.order[position]];
+      [state.order[position], state.order[next]] = [
+        state.order[next],
+        state.order[position],
+      ];
       $("quest-feedback").textContent = "";
       renderQuestStage();
       return;
@@ -1119,7 +1301,7 @@
   });
   $("quest-check-button").addEventListener("click", checkQuestAnswer);
 
-    $("open-letter").addEventListener("click", () => {
+  $("open-letter").addEventListener("click", () => {
     $("letter-card").classList.add("is-open");
     $("letter-front").hidden = true;
     $("letter-inside").hidden = false;

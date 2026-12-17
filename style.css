@@ -2070,7 +2070,11 @@ footer button {
   align-items: start;
   gap: clamp(32px, 5vw, 88px);
   background:
-    radial-gradient(circle at 82% 24%, rgba(215, 191, 143, 0.1), transparent 28%),
+    radial-gradient(
+      circle at 82% 24%,
+      rgba(215, 191, 143, 0.1),
+      transparent 28%
+    ),
     linear-gradient(rgba(16, 42, 35, 0.94), rgba(16, 42, 35, 0.94)),
     url("./textures/soft-wallpaper.png") center / 520px 520px;
 }
@@ -2149,7 +2153,9 @@ footer button {
   background-image:
     linear-gradient(rgba(239, 232, 216, 0.56), rgba(239, 232, 216, 0.56)),
     url("./textures/light-paper-fibers.png");
-  background-size: auto, 420px auto;
+  background-size:
+    auto,
+    420px auto;
   background-blend-mode: normal, multiply;
 }
 .quest-stage {
@@ -2405,7 +2411,6 @@ footer button {
   }
 }
 
-
 /* Restored puzzle layer: each recipient gets a different interaction grammar. */
 .quest-interactive {
   display: flex;
@@ -2517,7 +2522,9 @@ footer button {
   transform: scale(1.045);
 }
 .quest-tuner {
-  transition: border-color 0.2s, background 0.2s;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
 }
 .quest-tuner.is-heard {
   border-color: var(--red);
