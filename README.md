@@ -20,6 +20,22 @@ Each private recipient has a different self-contained mechanic: Danilo follows a
 
 Every quest includes a hint, a reset action, feedback and a unique completion mark. Quests are optional and do not block the letter, wish or countdown. Progress is held in memory only, resets when a visitor changes recipient or reloads, and is never sent to a server or stored between visits. The German quest copy is best-effort Livvi-Karelian and should be reviewed by a fluent speaker before treating it as authoritative.
 
+
+## Quest narrative provenance
+
+The quest layer is a light, optional winter field game rather than a set of difficult logic tests. Each recipient opens a scene built around a small set of tactile objects; collecting the objects and checking the scene reveals a keepsake mark.
+
+The scene motifs deliberately borrow only from documented project contexts:
+
+- **Yulia** — a field-memory scene inspired by JIHANKI's archive vocabulary (place, image, sound, note). The public repository describes JIHANKI as a vending-machine-based interactive memory archive developed during the 2026 Saikoneon stay; the private quest does not expose private travel correspondence.
+- **Eugene** — a vocal-studio scene inspired by the Eugene / Eugene:RE UTAU CVVC voicebank work catalogued in eli_lab-voicebox.
+- **Vasily** — a playroom/material scene inspired by Playroom Collective, co-founded by Vasily Ivanov and Ilya Minin, and its documented ceramic, print and object practice.
+- **Oleg** — a collage / media-aftermath scene inspired by Oleg Ustinov's documented work across painting, collage, media intervention and the Alexander Zaloopin musical persona.
+- **Max** — a simple five-hit rhythm signal, drawing on the site's sound-and-rhythm language without asserting a specific undocumented collaboration.
+- **Danilo, German, Eric, Family and the public entrance** — small winter-story scenes that avoid inventing personal collaboration history where the reviewed sources did not establish it.
+
+The JIHANKI and Playroom material informs atmosphere and mechanics; no external project code, private archive content, names from private correspondence, or personal data is copied into the game. The German scene remains Livvi-Karelian best-effort copy and is not native-speaker certified.
+
 ## Recipient settings
 
 Edit `config.js` for names, language, greeting text, IANA time zones and the YouTube unlisted WATCH URL. German's private experience is localized in Livvi-Karelian (`krl`); the countdown uses numeric date formatting for that locale.
