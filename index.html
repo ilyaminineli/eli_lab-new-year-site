@@ -1,182 +1,382 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="A small New Year greeting by Eli.">
-  <title>NEW YEAR / 2027 — Eli</title>
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090909" />
+    <meta name="description" content="A small New Year greeting by Eli." />
+    <title>NEW YEAR / 2027 — Eli</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="New Year home">ELI<span>_LAB</span></a>
-    <span class="top-index">WINTER LETTERS / 2027</span>
-    <span class="live-mark"><i></i><span id="header-state">INVITATION</span></span>
-  </header>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="New Year home"
+        >ELI<span>_LAB</span></a
+      >
+      <span class="top-index">WINTER LETTERS / 2027</span>
+      <span class="live-mark"
+        ><i></i><span id="header-state">INVITATION</span></span
+      >
+    </header>
 
-  <main>
-    <section class="gate-screen" id="gate-screen">
-      <div class="gate-orbit gate-orbit-one" aria-hidden="true"></div>
-      <div class="gate-orbit gate-orbit-two" aria-hidden="true"></div>
-      <div class="gate-inner">
-        <div class="gate-meta"><span>ELI_LAB / 2027</span><span>ДЕВЯТЬ ЛИЧНЫХ ПИСЕМ И ОДНО ОБЩЕЕ</span></div>
-        <p class="kicker">ЗИМНИЕ ПИСЬМА / 2027</p>
-        <h1 class="gate-title">Кому сегодня<br><em>письмо?</em></h1>
-        <p class="gate-intro">Найди своё имя. Внутри — маленькое поздравление, написанное именно для тебя.</p>
-        <div class="public-feature">
-          <span class="public-ribbon">ОБЩЕЕ ПОЗДРАВЛЕНИЕ / OPEN LETTER</span>
-          <div class="public-feature-inner">
-            <span class="public-spark" aria-hidden="true">✳</span>
-            <div class="public-feature-copy">
-              <p class="public-feature-kicker">ОДНО ПОЗДРАВЛЕНИЕ · МНОГО ИСТОРИЙ</p>
-              <h2>С Новым<br><em>годом!</em></h2>
-              <p>Открыть общее письмо и встретить Новый год вместе.</p>
-            </div>
-            <button id="public-entry" class="public-feature-button" type="button" aria-label="Открыть общее поздравление">↗</button>
+    <main>
+      <section class="gate-screen" id="gate-screen">
+        <div class="gate-orbit gate-orbit-one" aria-hidden="true"></div>
+        <div class="gate-orbit gate-orbit-two" aria-hidden="true"></div>
+        <div class="gate-inner">
+          <div class="gate-meta">
+            <span>ELI_LAB / 2027</span
+            ><span>ДЕВЯТЬ ЛИЧНЫХ ПИСЕМ И ОДНО ОБЩЕЕ</span>
           </div>
-        </div>
-        <div class="private-chooser">
-          <div class="private-heading"><span>ЛИЧНЫЕ ПОЗДРАВЛЕНИЯ</span><span>PRIVATE / 09</span></div>
-          <div class="recipient-grid recipient-list" id="recipient-grid">
-            <button class="recipient-card" type="button" data-recipient="danilo"><span class="recipient-name">Данило</span><span class="card-arrow">↗</span></button>
-            <button class="recipient-card" type="button" data-recipient="family"><span class="recipient-name">Семья</span><span class="card-arrow">↗</span></button>
-            <button class="recipient-card" type="button" data-recipient="german"><span class="recipient-name">Герман</span><span class="card-arrow">↗</span></button>
-            <button class="recipient-card" type="button" data-recipient="yulia"><span class="recipient-name">Юля</span><span class="card-arrow">↗</span></button>
-            <button class="recipient-card" type="button" data-recipient="eugene"><span class="recipient-name">Юджин</span><span class="card-arrow">↗</span></button>
-            <button class="recipient-card" type="button" data-recipient="eric"><span class="recipient-name">Eric</span><span class="card-arrow">↗</span></button>
-            <button class="recipient-card" type="button" data-recipient="vasily"><span class="recipient-name">Василий</span><span class="card-arrow">↗</span></button>
-            <button class="recipient-card" type="button" data-recipient="oleg"><span class="recipient-name">Олег</span><span class="card-arrow">↗</span></button>
-            <button class="recipient-card" type="button" data-recipient="max"><span class="recipient-name">Макс</span><span class="card-arrow">↗</span></button>
-          </div>
-        </div>
-        <div class="gate-footer"><span>С ТЕПЛОМ, ELI</span><span>ДЕВЯТЬ ЛИЧНЫХ ПИСЕМ / ОДНО ОБЩЕЕ</span></div>
-      </div>
-    </section>
-
-    <section class="pin-screen" id="pin-screen" hidden>
-      <div class="pin-panel">
-        <button class="back-button" id="back-to-chooser" type="button">← <span>К ВЫБОРУ</span></button>
-        <div class="pin-mark" aria-hidden="true"><span>✳</span></div>
-        <p class="kicker" id="pin-eyebrow">PRIVATE TRANSMISSION</p>
-        <h1 id="pin-title">Это для тебя.</h1>
-        <p class="pin-copy" id="pin-copy">Введи свой код, чтобы открыть поздравление.</p>
-        <form id="pin-form">
-          <label class="visually-hidden" for="pin-input" id="pin-label">Код доступа</label>
-          <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="••••" aria-describedby="pin-error" required>
-          <p class="pin-error" id="pin-error" role="alert"></p>
-          <button class="primary-button" type="submit" id="pin-submit">ОТКРЫТЬ ПОЗДРАВЛЕНИЕ <span>↗</span></button>
-        </form>
-        <p class="pin-footnote" id="pin-footnote">Код состоит из четырёх цифр.</p>
-      </div>
-    </section>
-
-    <section class="experience" id="experience" hidden>
-      <section class="welcome-hero">
-        <div class="hero-meta"><span id="recipient-label">PRIVATE TRANSMISSION</span><span id="local-label">LOCAL TIME / --:--:--</span></div>
-        <div class="welcome-grid">
-          <div class="welcome-copy">
-            <p class="kicker" id="welcome-eyebrow">A LITTLE NEW YEAR MAGIC</p>
-            <h1 id="welcome-title">С Новым<br><em>годом!</em></h1>
-            <p class="welcome-subtitle" id="welcome-subtitle">Это маленькое поздравление отправлено специально тебе.</p>
-            <div class="hero-bottomline"><span id="location-label">YOUR LOCAL MIDNIGHT</span><span>2027 <b>✳</b></span></div>
-          </div>
-          <div class="winter-object" aria-hidden="true">
-            <div class="star-orbit orbit-a"></div>
-            <div class="star-orbit orbit-b"></div>
-            <div class="star-orbit orbit-c"></div>
-            <div class="star-core"><span>2027</span><i>✳</i></div>
-            <div class="object-spark spark-a">✦</div><div class="object-spark spark-b">✳</div><div class="object-spark spark-c">✧</div>
-            <div class="object-caption" id="object-caption">A NEW CYCLE BEGINS</div>
-          </div>
-        </div>
-        <div class="scroll-cue"><span></span><span id="scroll-label">ПРОКРУТИ ВНИЗ</span></div>
-      </section>
-
-      <section class="letter-section" id="letter-section">
-        <div class="section-index" id="letter-index">01 / ТВОЁ ПИСЬМО</div>
-        <div class="letter-content">
-          <p class="kicker" id="letter-eyebrow">A PERSONAL MESSAGE</p>
-          <div class="letter-card" id="letter-card">
-            <div class="letter-front" id="letter-front">
-              <div class="letter-seal">✳</div>
-              <p class="letter-front-label" id="letter-front-label">ОДНО НЕБОЛЬШОЕ ПИСЬМО</p>
-              <h2 id="letter-front-title">Для тебя.</h2>
-              <p class="letter-front-copy" id="letter-front-copy">Внутри кое-что хорошее.</p>
-              <button class="primary-button letter-open" id="open-letter" type="button">ОТКРЫТЬ ПИСЬМО <span>↗</span></button>
-            </div>
-            <div class="letter-inside" id="letter-inside" hidden>
-              <p class="letter-to" id="message-eyebrow">PERSONAL TRANSMISSION</p>
-              <h2 id="message-title">С Новым годом!</h2>
-              <p class="message" id="message-body"></p>
-              <p class="signoff" id="message-signoff">— Eli</p>
-              <button class="text-button" id="close-letter" type="button">← <span>СЛОЖИТЬ ПИСЬМО</span></button>
+          <p class="kicker">ЗИМНИЕ ПИСЬМА / 2027</p>
+          <h1 class="gate-title">Кому сегодня<br /><em>письмо?</em></h1>
+          <p class="gate-intro">
+            Найди своё имя. Внутри — маленькое поздравление, написанное именно
+            для тебя.
+          </p>
+          <div class="public-feature">
+            <span class="public-ribbon">ОБЩЕЕ ПОЗДРАВЛЕНИЕ / OPEN LETTER</span>
+            <div class="public-feature-inner">
+              <span class="public-spark" aria-hidden="true">✳</span>
+              <div class="public-feature-copy">
+                <p class="public-feature-kicker">
+                  ОДНО ПОЗДРАВЛЕНИЕ · МНОГО ИСТОРИЙ
+                </p>
+                <h2>С Новым<br /><em>годом!</em></h2>
+                <p>Открыть общее письмо и встретить Новый год вместе.</p>
+              </div>
+              <button
+                id="public-entry"
+                class="public-feature-button"
+                type="button"
+                aria-label="Открыть общее поздравление"
+              >
+                ↗
+              </button>
             </div>
           </div>
-          <div class="wish-row">
-            <p id="wish-copy">Загадай желание. Оно останется только твоим.</p>
-            <button class="wish-button" id="wish-button" type="button"><span>✧</span><b id="wish-label">ЗАГАДАТЬ ЖЕЛАНИЕ</b></button>
+          <div class="private-chooser">
+            <div class="private-heading">
+              <span>ЛИЧНЫЕ ПОЗДРАВЛЕНИЯ</span><span>PRIVATE / 09</span>
+            </div>
+            <div class="recipient-grid recipient-list" id="recipient-grid">
+              <button
+                class="recipient-card"
+                type="button"
+                data-recipient="danilo"
+              >
+                <span class="recipient-name">Данило</span
+                ><span class="card-arrow">↗</span>
+              </button>
+              <button
+                class="recipient-card"
+                type="button"
+                data-recipient="family"
+              >
+                <span class="recipient-name">Семья</span
+                ><span class="card-arrow">↗</span>
+              </button>
+              <button
+                class="recipient-card"
+                type="button"
+                data-recipient="german"
+              >
+                <span class="recipient-name">Герман</span
+                ><span class="card-arrow">↗</span>
+              </button>
+              <button
+                class="recipient-card"
+                type="button"
+                data-recipient="yulia"
+              >
+                <span class="recipient-name">Юля</span
+                ><span class="card-arrow">↗</span>
+              </button>
+              <button
+                class="recipient-card"
+                type="button"
+                data-recipient="eugene"
+              >
+                <span class="recipient-name">Юджин</span
+                ><span class="card-arrow">↗</span>
+              </button>
+              <button
+                class="recipient-card"
+                type="button"
+                data-recipient="eric"
+              >
+                <span class="recipient-name">Eric</span
+                ><span class="card-arrow">↗</span>
+              </button>
+              <button
+                class="recipient-card"
+                type="button"
+                data-recipient="vasily"
+              >
+                <span class="recipient-name">Василий</span
+                ><span class="card-arrow">↗</span>
+              </button>
+              <button
+                class="recipient-card"
+                type="button"
+                data-recipient="oleg"
+              >
+                <span class="recipient-name">Олег</span
+                ><span class="card-arrow">↗</span>
+              </button>
+              <button class="recipient-card" type="button" data-recipient="max">
+                <span class="recipient-name">Макс</span
+                ><span class="card-arrow">↗</span>
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
-
-
-      <section class="quest-section" id="quest-section">
-        <div class="section-index" id="quest-index">02 / ТВОЙ МАЛЕНЬКИЙ КВЕСТ</div>
-        <div class="quest-content">
-          <p class="kicker" id="quest-eyebrow">ЛИЧНОЕ ЗАДАНИЕ</p>
-          <div class="quest-card">
-            <h2 id="quest-title">Найди свой знак.</h2>
-            <p class="quest-intro" id="quest-intro"></p>
-            <p class="quest-instruction" id="quest-instruction"></p>
-            <div class="quest-stage" id="quest-stage" aria-label="Игровое поле"></div>
-            <div class="quest-tools">
-              <button class="text-button quest-tool" id="quest-hint-button" type="button">ПОДСКАЗКА</button>
-              <button class="text-button quest-tool" id="quest-reset-button" type="button">НАЧАТЬ ЗАНОВО</button>
-              <button class="primary-button quest-check" id="quest-check-button" type="button" hidden>ПРОВЕРИТЬ <span>↗</span></button>
-            </div>
-            <p class="quest-hint" id="quest-hint-text" hidden></p>
-            <p class="quest-feedback" id="quest-feedback" role="status" aria-live="polite"></p>
-            <div class="quest-reward" id="quest-reward" hidden>
-              <span class="quest-reward-icon" id="quest-reward-icon">✳</span>
-              <div><small id="quest-reward-label">ТВОЙ ЗНАК 2027</small><strong id="quest-reward-title">Знак собран</strong></div>
-            </div>
+          <div class="gate-footer">
+            <span>С ТЕПЛОМ, ELI</span
+            ><span>ДЕВЯТЬ ЛИЧНЫХ ПИСЕМ / ОДНО ОБЩЕЕ</span>
           </div>
         </div>
       </section>
 
-      <section class="countdown-section">
-        <div class="section-index" id="timer-index">02 / ОБЩИЙ МОМЕНТ</div>
-        <div class="countdown-content">
-          <p class="kicker" id="timer-eyebrow">YOUR LOCAL NEW YEAR</p>
-          <h2 id="countdown-heading">Мы почти у цели.</h2>
-          <p class="timezone-note" id="timezone-note">TIME ZONE / --</p>
-          <div class="countdown" aria-live="off" aria-label="Countdown to local New Year">
-            <div><strong id="days">00</strong><span id="days-label">ДНЕЙ</span></div><b>:</b>
-            <div><strong id="hours">00</strong><span id="hours-label">ЧАСОВ</span></div><b>:</b>
-            <div><strong id="minutes">00</strong><span id="minutes-label">МИНУТ</span></div><b>:</b>
-            <div><strong id="seconds">00</strong><span id="seconds-label">СЕКУНД</span></div>
-          </div>
-          <div class="release-line"><span id="release-status">VIDEO ACCESS LOCKED</span><span id="release-time">RELEASE / --:--</span></div>
-          <a class="video-link is-locked" id="video-link" href="#" aria-disabled="true" tabindex="-1">
-            <span class="video-icon">↗</span><span class="video-label" id="video-label">ВИДЕО ПОКА ЗАКРЫТО</span><span class="video-arrow">→</span>
-          </a>
-          <p class="fineprint" id="video-note">Доступ к видео откроется за пять минут до полуночи по твоему местному времени.</p>
+      <section class="pin-screen" id="pin-screen" hidden>
+        <div class="pin-panel">
+          <button class="back-button" id="back-to-chooser" type="button">
+            ← <span>К ВЫБОРУ</span>
+          </button>
+          <div class="pin-mark" aria-hidden="true"><span>✳</span></div>
+          <p class="kicker" id="pin-eyebrow">PRIVATE TRANSMISSION</p>
+          <h1 id="pin-title">Это для тебя.</h1>
+          <p class="pin-copy" id="pin-copy">
+            Введи свой код, чтобы открыть поздравление.
+          </p>
+          <form id="pin-form">
+            <label class="visually-hidden" for="pin-input" id="pin-label"
+              >Код доступа</label
+            >
+            <input
+              id="pin-input"
+              type="password"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="4"
+              pattern="[0-9]{4}"
+              placeholder="••••"
+              aria-describedby="pin-error"
+              required
+            />
+            <p class="pin-error" id="pin-error" role="alert"></p>
+            <button class="primary-button" type="submit" id="pin-submit">
+              ОТКРЫТЬ ПОЗДРАВЛЕНИЕ <span>↗</span>
+            </button>
+          </form>
+          <p class="pin-footnote" id="pin-footnote">
+            Код состоит из четырёх цифр.
+          </p>
         </div>
       </section>
 
-      <footer>
-        <span>ELI_LAB © 2026—2027</span>
-        <span id="footer-note">СДЕЛАНО НА РАССТОЯНИИ</span>
-        <button id="change-recipient" type="button">← <span id="change-label">СМЕНИТЬ ПОЛУЧАТЕЛЯ</span></button>
-      </footer>
-    </section>
-  </main>
+      <section class="experience" id="experience" hidden>
+        <section class="welcome-hero">
+          <div class="hero-meta">
+            <span id="recipient-label">PRIVATE TRANSMISSION</span
+            ><span id="local-label">LOCAL TIME / --:--:--</span>
+          </div>
+          <div class="welcome-grid">
+            <div class="welcome-copy">
+              <p class="kicker" id="welcome-eyebrow">A LITTLE NEW YEAR MAGIC</p>
+              <h1 id="welcome-title">С Новым<br /><em>годом!</em></h1>
+              <p class="welcome-subtitle" id="welcome-subtitle">
+                Это маленькое поздравление отправлено специально тебе.
+              </p>
+              <div class="hero-bottomline">
+                <span id="location-label">YOUR LOCAL MIDNIGHT</span
+                ><span>2027 <b>✳</b></span>
+              </div>
+            </div>
+            <div class="winter-object" aria-hidden="true">
+              <div class="star-orbit orbit-a"></div>
+              <div class="star-orbit orbit-b"></div>
+              <div class="star-orbit orbit-c"></div>
+              <div class="star-core"><span>2027</span><i>✳</i></div>
+              <div class="object-spark spark-a">✦</div>
+              <div class="object-spark spark-b">✳</div>
+              <div class="object-spark spark-c">✧</div>
+              <div class="object-caption" id="object-caption">
+                A NEW CYCLE BEGINS
+              </div>
+            </div>
+          </div>
+          <div class="scroll-cue">
+            <span></span><span id="scroll-label">ПРОКРУТИ ВНИЗ</span>
+          </div>
+        </section>
 
-  <script src="./config.js"></script>
-  <script src="./app.js"></script>
-</body>
+        <section class="letter-section" id="letter-section">
+          <div class="section-index" id="letter-index">01 / ТВОЁ ПИСЬМО</div>
+          <div class="letter-content">
+            <p class="kicker" id="letter-eyebrow">A PERSONAL MESSAGE</p>
+            <div class="letter-card" id="letter-card">
+              <div class="letter-front" id="letter-front">
+                <div class="letter-seal">✳</div>
+                <p class="letter-front-label" id="letter-front-label">
+                  ОДНО НЕБОЛЬШОЕ ПИСЬМО
+                </p>
+                <h2 id="letter-front-title">Для тебя.</h2>
+                <p class="letter-front-copy" id="letter-front-copy">
+                  Внутри кое-что хорошее.
+                </p>
+                <button
+                  class="primary-button letter-open"
+                  id="open-letter"
+                  type="button"
+                >
+                  ОТКРЫТЬ ПИСЬМО <span>↗</span>
+                </button>
+              </div>
+              <div class="letter-inside" id="letter-inside" hidden>
+                <p class="letter-to" id="message-eyebrow">
+                  PERSONAL TRANSMISSION
+                </p>
+                <h2 id="message-title">С Новым годом!</h2>
+                <p class="message" id="message-body"></p>
+                <p class="signoff" id="message-signoff">— Eli</p>
+                <button class="text-button" id="close-letter" type="button">
+                  ← <span>СЛОЖИТЬ ПИСЬМО</span>
+                </button>
+              </div>
+            </div>
+            <div class="wish-row">
+              <p id="wish-copy">Загадай желание. Оно останется только твоим.</p>
+              <button class="wish-button" id="wish-button" type="button">
+                <span>✧</span><b id="wish-label">ЗАГАДАТЬ ЖЕЛАНИЕ</b>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="quest-section" id="quest-section">
+          <div class="section-index" id="quest-index">
+            02 / ТВОЙ МАЛЕНЬКИЙ КВЕСТ
+          </div>
+          <div class="quest-content">
+            <p class="kicker" id="quest-eyebrow">ЛИЧНОЕ ЗАДАНИЕ</p>
+            <div class="quest-card">
+              <h2 id="quest-title">Найди свой знак.</h2>
+              <p class="quest-intro" id="quest-intro"></p>
+              <p class="quest-instruction" id="quest-instruction"></p>
+              <div
+                class="quest-stage"
+                id="quest-stage"
+                aria-label="Игровое поле"
+              ></div>
+              <div class="quest-tools">
+                <button
+                  class="text-button quest-tool"
+                  id="quest-hint-button"
+                  type="button"
+                >
+                  ПОДСКАЗКА
+                </button>
+                <button
+                  class="text-button quest-tool"
+                  id="quest-reset-button"
+                  type="button"
+                >
+                  НАЧАТЬ ЗАНОВО
+                </button>
+                <button
+                  class="primary-button quest-check"
+                  id="quest-check-button"
+                  type="button"
+                  hidden
+                >
+                  ПРОВЕРИТЬ <span>↗</span>
+                </button>
+              </div>
+              <p class="quest-hint" id="quest-hint-text" hidden></p>
+              <p
+                class="quest-feedback"
+                id="quest-feedback"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <div class="quest-reward" id="quest-reward" hidden>
+                <span class="quest-reward-icon" id="quest-reward-icon">✳</span>
+                <div>
+                  <small id="quest-reward-label">ТВОЙ ЗНАК 2027</small
+                  ><strong id="quest-reward-title">Знак собран</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="countdown-section">
+          <div class="section-index" id="timer-index">02 / ОБЩИЙ МОМЕНТ</div>
+          <div class="countdown-content">
+            <p class="kicker" id="timer-eyebrow">YOUR LOCAL NEW YEAR</p>
+            <h2 id="countdown-heading">Мы почти у цели.</h2>
+            <p class="timezone-note" id="timezone-note">TIME ZONE / --</p>
+            <div
+              class="countdown"
+              aria-live="off"
+              aria-label="Countdown to local New Year"
+            >
+              <div>
+                <strong id="days">00</strong><span id="days-label">ДНЕЙ</span>
+              </div>
+              <b>:</b>
+              <div>
+                <strong id="hours">00</strong
+                ><span id="hours-label">ЧАСОВ</span>
+              </div>
+              <b>:</b>
+              <div>
+                <strong id="minutes">00</strong
+                ><span id="minutes-label">МИНУТ</span>
+              </div>
+              <b>:</b>
+              <div>
+                <strong id="seconds">00</strong
+                ><span id="seconds-label">СЕКУНД</span>
+              </div>
+            </div>
+            <div class="release-line">
+              <span id="release-status">VIDEO ACCESS LOCKED</span
+              ><span id="release-time">RELEASE / --:--</span>
+            </div>
+            <a
+              class="video-link is-locked"
+              id="video-link"
+              href="#"
+              aria-disabled="true"
+              tabindex="-1"
+            >
+              <span class="video-icon">↗</span
+              ><span class="video-label" id="video-label"
+                >ВИДЕО ПОКА ЗАКРЫТО</span
+              ><span class="video-arrow">→</span>
+            </a>
+            <p class="fineprint" id="video-note">
+              Доступ к видео откроется за пять минут до полуночи по твоему
+              местному времени.
+            </p>
+          </div>
+        </section>
+
+        <footer>
+          <span>ELI_LAB © 2026—2027</span>
+          <span id="footer-note">СДЕЛАНО НА РАССТОЯНИИ</span>
+          <button id="change-recipient" type="button">
+            ← <span id="change-label">СМЕНИТЬ ПОЛУЧАТЕЛЯ</span>
+          </button>
+        </footer>
+      </section>
+    </main>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
 </html>
