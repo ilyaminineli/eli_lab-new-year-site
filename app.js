@@ -859,7 +859,7 @@
     const state = questState,
       stage = $("quest-stage");
     stage.replaceChildren();
-    const grid = questNode("div", "quest-object-grid");
+    const grid = questNode("div", "quest-object-grid quest-object-grid-" + state.items.length);
     state.items.forEach((item, index) => {
       const selected = state.selected.includes(index);
       const button = questButton(
