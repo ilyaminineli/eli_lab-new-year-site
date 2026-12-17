@@ -14,7 +14,7 @@ The public greeting is available from the chooser without a PIN.
 
 ## Recipient settings
 
-Edit `config.js` for names, language, greeting text, IANA time zones and the YouTube unlisted WATCH URL.
+Edit `config.js` for names, language, greeting text, IANA time zones and the YouTube unlisted WATCH URL. German's private experience is localized in Livvi-Karelian (`krl`); the countdown uses numeric date formatting for that locale.
 
 PIN verification uses recipient-scoped SHA-256 digests embedded in `app.js`. This is only a lightweight visitor gate: because the site is static and all browser code is public, it is not real authentication or confidentiality. A determined visitor can inspect the code and brute-force four-digit PINs. Do not put genuinely sensitive information or private secrets behind this gate. For actual access control, use a server-side authentication service or an edge function with secret PINs.
 
