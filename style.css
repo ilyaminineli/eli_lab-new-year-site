@@ -2404,3 +2404,376 @@ footer button {
     margin-left: 0;
   }
 }
+
+
+/* Restored puzzle layer: each recipient gets a different interaction grammar. */
+.quest-interactive {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 15px;
+}
+.quest-grid {
+  width: min(100%, 258px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 5px auto;
+}
+.quest-grid button {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(73, 91, 76, 0.32) !important;
+  background: rgba(250, 247, 239, 0.88) !important;
+  color: var(--red) !important;
+  font: 24px var(--serif);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.22);
+}
+.quest-grid button.is-selected {
+  background: rgba(152, 75, 63, 0.1) !important;
+  border-color: var(--red) !important;
+  color: var(--pine) !important;
+}
+.quest-grid button.is-blocked {
+  background: rgba(32, 55, 47, 0.07) !important;
+  border-style: dashed !important;
+  color: #a3a596 !important;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.quest-memory-grid {
+  width: min(100%, 430px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0 auto;
+}
+.quest-memory-grid button {
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 1px solid rgba(73, 91, 76, 0.28) !important;
+  background:
+    linear-gradient(rgba(250, 247, 239, 0.92), rgba(250, 247, 239, 0.92)),
+    url("./textures/light-paper-fibers.png") center/cover !important;
+  color: var(--red) !important;
+  font: clamp(22px, 4vw, 32px) var(--serif);
+  box-shadow: 0 2px 6px rgba(48, 46, 34, 0.06);
+}
+.quest-memory-grid button.is-selected {
+  border-color: var(--red) !important;
+  background: rgba(152, 75, 63, 0.1) !important;
+}
+.quest-memory-grid button.is-matched {
+  border-color: rgba(25, 53, 45, 0.5) !important;
+  background: rgba(25, 53, 45, 0.1) !important;
+  color: var(--pine) !important;
+}
+.quest-mini-status {
+  margin: 1px 0 0;
+  color: #858779;
+  text-align: center;
+  font: 8px var(--mono);
+  letter-spacing: 0.1em;
+}
+.quest-demo {
+  align-self: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px 17px;
+  border: 1px solid rgba(152, 75, 63, 0.48);
+  background: rgba(152, 75, 63, 0.045);
+  color: var(--red);
+  font: 8px var(--mono);
+  letter-spacing: 0.1em;
+}
+.quest-demo:hover {
+  background: rgba(152, 75, 63, 0.1);
+}
+.quest-sequence-symbols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  width: min(100%, 430px);
+  margin: 0 auto;
+}
+.quest-sequence-symbol {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  font: clamp(24px, 4vw, 34px) var(--serif);
+}
+.quest-sequence-symbol.is-demo {
+  background: rgba(215, 191, 143, 0.65) !important;
+  border-color: var(--red) !important;
+  color: var(--red) !important;
+  box-shadow: 0 0 0 3px rgba(152, 75, 63, 0.1);
+  transform: scale(1.045);
+}
+.quest-tuner {
+  transition: border-color 0.2s, background 0.2s;
+}
+.quest-tuner.is-heard {
+  border-color: var(--red);
+  background: rgba(152, 75, 63, 0.09);
+}
+.quest-tuner .quest-counter-value {
+  font-variant-numeric: tabular-nums;
+}
+.quest-tuner .quest-counter-controls button {
+  min-width: 36px;
+  min-height: 34px;
+  border: 1px solid rgba(73, 91, 76, 0.28);
+  background: rgba(250, 247, 239, 0.86);
+  color: var(--red);
+  font: 18px var(--sans);
+}
+.quest-tuner .quest-counter-controls button:disabled {
+  opacity: 0.35;
+}
+.quest-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+.quest-key span {
+  min-width: 57px;
+  padding: 9px 12px;
+  border: 1px solid rgba(73, 91, 76, 0.22);
+  background: rgba(250, 247, 239, 0.72);
+  color: var(--ink);
+  text-align: center;
+  font: 18px var(--serif);
+}
+.quest-code {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 2px 0;
+}
+.quest-code span {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(152, 75, 63, 0.28);
+  background: rgba(152, 75, 63, 0.045);
+  color: var(--red);
+  font: 21px var(--serif);
+}
+.quest-code-rows {
+  width: min(100%, 520px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 auto;
+}
+.quest-code-row {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 7px;
+  border: 1px solid rgba(73, 91, 76, 0.18);
+  background: rgba(250, 247, 239, 0.62);
+}
+.quest-code-row .quest-counter-controls {
+  display: flex;
+  gap: 5px;
+}
+.quest-code-row .quest-counter-controls button {
+  width: 33px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(73, 91, 76, 0.24);
+  background: rgba(250, 247, 239, 0.9);
+  color: var(--ink);
+  font: 12px var(--mono);
+}
+.quest-code-row .quest-counter-controls button.is-selected {
+  border-color: var(--red);
+  background: rgba(152, 75, 63, 0.1);
+  color: var(--red);
+}
+.quest-registration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.quest-registration-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 8px;
+  border: 1px solid rgba(73, 91, 76, 0.22);
+  background: rgba(250, 247, 239, 0.66);
+}
+.quest-registration-guide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #828477;
+  font: 7px var(--mono);
+  letter-spacing: 0.08em;
+}
+.quest-registration-mark {
+  display: inline-block;
+  color: var(--red);
+  font: 34px/1 var(--serif);
+  transition: transform 0.2s;
+}
+.quest-registration-guide .quest-registration-mark {
+  color: var(--copper);
+  font-size: 22px;
+}
+.quest-registration-control {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(152, 75, 63, 0.45) !important;
+  border-radius: 50%;
+  background: rgba(238, 232, 216, 0.72) !important;
+  box-shadow: inset 0 0 0 5px rgba(152, 75, 63, 0.055);
+}
+.quest-registration-control:hover {
+  background: rgba(152, 75, 63, 0.08) !important;
+}
+.quest-registration-card > .quest-counter-label {
+  text-align: center;
+  line-height: 1.5;
+}
+.quest-stack-list {
+  width: min(100%, 520px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 auto;
+}
+.quest-stack-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 9px 12px;
+  border: 1px solid rgba(73, 91, 76, 0.24);
+  background: rgba(250, 247, 239, 0.75);
+}
+.quest-stack-number {
+  color: var(--copper);
+  font: 10px var(--mono);
+}
+.quest-stack-name {
+  color: var(--ink);
+  font: 400 19px var(--serif);
+}
+.quest-stack-controls {
+  display: flex;
+  gap: 6px;
+}
+.quest-stack-move {
+  width: 33px;
+  height: 33px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(73, 91, 76, 0.24) !important;
+  background: rgba(238, 232, 216, 0.75) !important;
+  color: var(--red) !important;
+  font: 17px var(--sans);
+}
+.quest-stack-move:disabled {
+  opacity: 0.25 !important;
+}
+.quest-pad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 62px));
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+}
+.quest-pad-grid button {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid rgba(73, 91, 76, 0.28) !important;
+  background: rgba(250, 247, 239, 0.86) !important;
+  color: var(--red) !important;
+  font: 17px var(--mono);
+}
+.quest-pad-grid button.is-selected {
+  border-color: var(--red) !important;
+  background: rgba(152, 75, 63, 0.11) !important;
+  box-shadow: inset 0 0 0 3px rgba(152, 75, 63, 0.08);
+}
+.quest-stage button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .quest-registration-grid {
+    gap: 6px;
+  }
+  .quest-registration-card {
+    padding: 10px 5px;
+  }
+  .quest-registration-control {
+    width: 64px;
+    height: 64px;
+  }
+  .quest-code-rows {
+    gap: 7px;
+  }
+  .quest-code-row {
+    padding: 9px 4px;
+  }
+  .quest-code-row .quest-counter-controls {
+    gap: 3px;
+  }
+  .quest-code-row .quest-counter-controls button {
+    width: 29px;
+    height: 30px;
+  }
+  .quest-pad-grid {
+    grid-template-columns: repeat(4, minmax(0, 54px));
+    gap: 7px;
+  }
+}
+@media (max-width: 380px) {
+  .quest-memory-grid {
+    gap: 6px;
+  }
+  .quest-stack-row {
+    grid-template-columns: 29px minmax(0, 1fr) auto;
+    gap: 7px;
+    padding: 8px;
+  }
+  .quest-stack-name {
+    font-size: 16px;
+  }
+  .quest-stack-move {
+    width: 29px;
+    height: 30px;
+  }
+  .quest-registration-mark {
+    font-size: 29px;
+  }
+  .quest-registration-control {
+    width: 56px;
+    height: 56px;
+  }
+}
