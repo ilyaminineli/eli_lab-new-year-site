@@ -13,11 +13,11 @@
 
   const copy = {
     ru: {
-      header:"ПЕРСОНАЛЬНОЕ ПОЗДРАВЛЕНИЕ", back:"К ВЫБОРУ", private:"ЛИЧНОЕ ПОЗДРАВЛЕНИЕ",
+      header:"ЗИМНИЕ ПИСЬМА", back:"К ВЫБОРУ", private:"ЛИЧНОЕ ПОЗДРАВЛЕНИЕ",
       pinCopy:"Введи свой четырёхзначный код, чтобы открыть поздравление.",
       pinLabel:"Код доступа", submit:"ОТКРЫТЬ ПОЗДРАВЛЕНИЕ", pinFoot:"Код состоит из четырёх цифр.",
       wrong:"Код не подошёл. Попробуй ещё раз.", title:"С Новым<br>годом!", subtitle:"Это маленькое поздравление отправлено специально тебе.",
-      location:"ТВОЯ ЛОКАЛЬНАЯ ПОЛНОЧЬ", caption:"НАЧИНАЕТСЯ НОВЫЙ ЦИКЛ", scroll:"ПРОКРУТИ ВНИЗ",
+      location:"ДО ПОЛУНОЧИ У ТЕБЯ", caption:"НАЧИНАЕТСЯ НОВЫЙ ЦИКЛ", scroll:"ПРОКРУТИ ВНИЗ",
       letterIndex:"01 / ТВОЁ ПИСЬМО", letterEyebrow:"ЛИЧНОЕ СООБЩЕНИЕ", letterFront:"ОДНО НЕБОЛЬШОЕ ПИСЬМО",
       letterTitle:"Для тебя.", letterCopy:"Внутри кое-что хорошее.", open:"ОТКРЫТЬ ПИСЬМО",
       close:"СЛОЖИТЬ ПИСЬМО", wishCopy:"Загадай желание. Оно останется только твоим.", wish:"ЗАГАДАТЬ ЖЕЛАНИЕ",
@@ -34,11 +34,11 @@
       publicMessageTitle:"С Новым 2027 годом!"
     },
     uk: {
-      header:"ОСОБИСТЕ ПРИВІТАННЯ", back:"ДО ВИБОРУ", private:"ОСОБИСТЕ ПРИВІТАННЯ",
+      header:"ЗИМОВІ ЛИСТИ", back:"ДО ВИБОРУ", private:"ОСОБИСТЕ ПРИВІТАННЯ",
       pinCopy:"Введи свій чотиризначний код, щоб відкрити привітання.",
       pinLabel:"Код доступу", submit:"ВІДКРИТИ ПРИВІТАННЯ", pinFoot:"Код складається з чотирьох цифр.",
       wrong:"Код не підійшов. Спробуй ще раз.", title:"З Новим<br>роком!", subtitle:"Це маленьке привітання створене спеціально для тебе.",
-      location:"ТВОЯ МІСЦЕВА ПІВНІЧ", caption:"ПОЧИНАЄТЬСЯ НОВИЙ ЦИКЛ", scroll:"ПРОКРУТИ ВНИЗ",
+      location:"ДО ПІВНОЧІ У ТЕБЕ", caption:"ПОЧИНАЄТЬСЯ НОВИЙ ЦИКЛ", scroll:"ПРОКРУТИ ВНИЗ",
       letterIndex:"01 / ТВІЙ ЛИСТ", letterEyebrow:"ОСОБИСТЕ ПОВІДОМЛЕННЯ", letterFront:"ОДИН НЕВЕЛИКИЙ ЛИСТ",
       letterTitle:"Для тебе.", letterCopy:"Усередині є дещо хороше.", open:"ВІДКРИТИ ЛИСТ",
       close:"СКЛАСТИ ЛИСТ", wishCopy:"Загадай бажання. Воно залишиться тільки твоїм.", wish:"ЗАГАДАТИ БАЖАННЯ",
@@ -55,11 +55,11 @@
       publicMessageTitle:"З Новим 2027 роком!"
     },
     en: {
-      header:"PERSONAL GREETING", back:"BACK TO SELECTION", private:"PRIVATE GREETING",
+      header:"WINTER LETTERS", back:"BACK TO SELECTION", private:"PRIVATE GREETING",
       pinCopy:"Enter your four-digit code to open your greeting.",
       pinLabel:"Access code", submit:"OPEN YOUR GREETING", pinFoot:"Your code contains four digits.",
       wrong:"That code didn't work. Please try again.", title:"A happy<br>new year!", subtitle:"A little greeting made especially for you.",
-      location:"YOUR LOCAL MIDNIGHT", caption:"A NEW CYCLE BEGINS", scroll:"SCROLL TO EXPLORE",
+      location:"UNTIL MIDNIGHT WHERE YOU ARE", caption:"A NEW CYCLE BEGINS", scroll:"SCROLL TO EXPLORE",
       letterIndex:"01 / YOUR LETTER", letterEyebrow:"A PERSONAL MESSAGE", letterFront:"A LITTLE LETTER FOR YOU",
       letterTitle:"Just for you.", letterCopy:"There's something good inside.", open:"OPEN THE LETTER",
       close:"FOLD THE LETTER", wishCopy:"Make a wish. Keep it close.", wish:"MAKE A WISH",
@@ -160,7 +160,7 @@
     currentCopy = copy[currentLanguage] || copy.ru;
     document.documentElement.lang = currentLanguage;
     $("header-state").textContent = currentCopy.header;
-    $("recipient-label").textContent = person ? currentCopy.private + " / " + person.name.toUpperCase() : "PUBLIC GREETING / 2027";
+    $("recipient-label").textContent = person ? (currentLanguage === "en" ? "A LETTER FOR " : currentLanguage === "uk" ? "ЛИСТ ДЛЯ " : "ПИСЬМО ДЛЯ ") + person.name.toUpperCase() : "ОБЩЕЕ ПОЗДРАВЛЕНИЕ / 2027";
     $("welcome-eyebrow").textContent = person ? person.eyebrow.toUpperCase() : config.publicGreeting.eyebrow.toUpperCase();
     $("welcome-title").innerHTML = currentCopy.title;
     $("welcome-subtitle").textContent = person ? currentCopy.subtitle : currentCopy.publicSubtitle;
@@ -193,7 +193,8 @@
     $("letter-front").hidden = false;
     $("letter-inside").hidden = true;
     const zone = person ? person.timeZone : config.publicTimeZone;
-    setupClock(zone);
+    const place = person ? person.location : (currentLanguage === "en" ? "EVERYWHERE" : currentLanguage === "uk" ? "УСЮДИ" : "ДЛЯ ВСЕХ");
+    setupClock(zone, place);
     showScreen("experience");
     $("header-state").textContent = currentCopy.header;
   }
@@ -250,7 +251,7 @@
     return guess;
   }
 
-  function setupClock(zone) {
+  function setupClock(zone, place) {
     clearInterval(tickTimer);
     const target = localMidnightUtc(config.year, zone);
     const releaseAt = target - config.releaseAtLocalMidnightMinusMinutes * 60000;
@@ -260,10 +261,10 @@
     const timeFmt = new Intl.DateTimeFormat(currentLanguage, {
       timeZone: zone, hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"
     });
-    $("timezone-note").textContent = currentCopy.zone + " / " + zone + " · " + dateFmt.format(new Date(target));
+    $("timezone-note").textContent = currentCopy.zone + " / " + place + " · " + dateFmt.format(new Date(target));
     $("release-time").textContent = currentCopy.release + " / " + new Intl.DateTimeFormat(currentLanguage, {
       timeZone:zone, hour:"2-digit", minute:"2-digit", hourCycle:"h23"
-    }).format(new Date(releaseAt)) + " · " + zone;
+    }).format(new Date(releaseAt)) + " · " + place;
 
     const link = $("video-link");
     const note = $("video-note");
