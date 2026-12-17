@@ -35,7 +35,7 @@
       countdownBefore:"Мы почти у цели.", countdownOpen:"Пора встречать Новый год.", countdownAfter:"С Новым годом! Пусть он будет хорошим.",
       local:"МЕСТНОЕ ВРЕМЯ", publicTitle:"С Новым<br>годом!", publicSubtitle:"Открытое поздравление для всех, кто оказался здесь.",
       publicMessageTitle:"С Новым 2027 годом!",
-      questIndex:"02 / ТВОЙ МАЛЕНЬКИЙ КВЕСТ", questEyebrow:"ПЕРСОНАЛЬНОЕ ЗАДАНИЕ", questHintLabel:"ПОДСКАЗКА", questHideHintLabel:"СКРЫТЬ ПОДСКАЗКУ", questResetLabel:"НАЧАТЬ ЗАНОВО", questCheckLabel:"ПРОВЕРИТЬ", questRewardLabel:"ТВОЙ ЗНАК 2027", questWrong:"Пока не совпало. Попробуй ещё раз.", questProgress:"ПРОГРЕСС",
+      questIndex:"02 / ТВОЙ МАЛЕНЬКИЙ КВЕСТ", questEyebrow:"ПЕРСОНАЛЬНОЕ ЗАДАНИЕ", questHintLabel:"ПОДСКАЗКА", questHideHintLabel:"СКРЫТЬ ПОДСКАЗКУ", questResetLabel:"НАЧАТЬ ЗАНОВО", questCheckLabel:"ПРОВЕРИТЬ", questRewardLabel:"ТВОЙ ЗНАК 2027", questWrong:"Пока не совпало. Попробуй ещё раз.", questProgress:"ПРОГРЕСС", questPointLabel:"Точка", questCardBackLabel:"Закрытая карточка", questFrequencyLabel:"Частота", questLanternLabel:"Фонарь", questGearLabel:"Шестерёнка",
       questInstructions:{path:"Нажимай точки по очереди, не перескакивая через шаги.",memory:"Открывай по две карточки и запоминай, где спрятаны одинаковые символы.",order:"Выбирай символы в правильном порядке. Ошибка сбросит текущую последовательность.",pattern:"Отметь нужные точки на сетке, затем нажми «Проверить».",dial:"Меняй значения регуляторов кнопками − и +, затем проверь результат.",cipher:"Сопоставь символы с числами в ключе и выбери четыре цифры по порядку.",gears:"Нажимай на шестерёнки, чтобы поворачивать их на четверть оборота.",balance:"Распредели искры между тремя фонарями кнопками − и +, затем проверь сумму.",rhythm:"Повтори последовательность, нажимая четыре пронумерованные площадки."}
     },
     uk: {
@@ -58,7 +58,7 @@
       countdownBefore:"Ми вже майже там.", countdownOpen:"Час зустрічати Новий рік.", countdownAfter:"З Новим роком! Нехай він буде добрим.",
       local:"МІСЦЕВИЙ ЧАС", publicTitle:"З Новим<br>роком!", publicSubtitle:"Відкрите привітання для всіх, хто опинився тут.",
       publicMessageTitle:"З Новим 2027 роком!",
-      questIndex:"02 / ТВІЙ НЕВЕЛИКИЙ КВЕСТ", questEyebrow:"ОСОБИСТЕ ЗАВДАННЯ", questHintLabel:"ПІДКАЗКА", questHideHintLabel:"СХОВАТИ ПІДКАЗКУ", questResetLabel:"ПОЧАТИ ЗНОВУ", questCheckLabel:"ПЕРЕВІРИТИ", questRewardLabel:"ТВІЙ ЗНАК 2027", questWrong:"Поки не збіглося. Спробуй ще раз.", questProgress:"ПРОГРЕС",
+      questIndex:"02 / ТВІЙ НЕВЕЛИКИЙ КВЕСТ", questEyebrow:"ОСОБИСТЕ ЗАВДАННЯ", questHintLabel:"ПІДКАЗКА", questHideHintLabel:"СХОВАТИ ПІДКАЗКУ", questResetLabel:"ПОЧАТИ ЗНОВУ", questCheckLabel:"ПЕРЕВІРИТИ", questRewardLabel:"ТВІЙ ЗНАК 2027", questWrong:"Поки не збіглося. Спробуй ще раз.", questProgress:"ПРОГРЕС", questPointLabel:"Точка", questCardBackLabel:"Закрита картка", questFrequencyLabel:"Частота", questLanternLabel:"Ліхтар", questGearLabel:"Шестерня",
       questInstructions:{path:"Натискай точки по черзі, не пропускаючи кроків.",memory:"Відкривай по дві картки й запам'ятовуй, де сховані однакові символи.",order:"Обирай символи в правильному порядку. Помилка скине поточну послідовність.",pattern:"Познач потрібні точки на сітці, потім натисни «Перевірити».",dial:"Змінюй значення регуляторів кнопками − і +, потім перевір результат.",cipher:"Зістав символи з числами в ключі та обери чотири цифри по черзі.",gears:"Натискай на шестерні, щоб повертати їх на чверть оберту.",balance:"Розподіли іскри між трьома ліхтарями кнопками − і +, потім перевір суму.",rhythm:"Повтори послідовність, натискаючи чотири пронумеровані майданчики."}
     },
     en: {
@@ -81,7 +81,7 @@
       countdownBefore:"We're almost there.", countdownOpen:"It's almost time to celebrate.", countdownAfter:"Happy New Year. May it be a good one.",
       local:"LOCAL TIME", publicTitle:"A happy<br>new year!", publicSubtitle:"An open greeting for everyone who found their way here.",
       publicMessageTitle:"Happy New Year 2027!",
-      questIndex:"02 / YOUR LITTLE QUEST", questEyebrow:"A PERSONAL CHALLENGE", questHintLabel:"SHOW A HINT", questHideHintLabel:"HIDE THE HINT", questResetLabel:"START AGAIN", questCheckLabel:"CHECK", questRewardLabel:"YOUR 2027 MARK", questWrong:"Not quite. Give it another try.", questProgress:"PROGRESS",
+      questIndex:"02 / YOUR LITTLE QUEST", questEyebrow:"A PERSONAL CHALLENGE", questHintLabel:"SHOW A HINT", questHideHintLabel:"HIDE THE HINT", questResetLabel:"START AGAIN", questCheckLabel:"CHECK", questRewardLabel:"YOUR 2027 MARK", questWrong:"Not quite. Give it another try.", questProgress:"PROGRESS", questPointLabel:"Point", questCardBackLabel:"Face-down card", questFrequencyLabel:"Frequency", questLanternLabel:"Lantern", questGearLabel:"Gear",
       questInstructions:{path:"Select the points in order without skipping a step.",memory:"Turn over two cards at a time and remember where each symbol appears.",order:"Choose the symbols in the correct order. A wrong choice resets the sequence.",pattern:"Select the required points on the grid, then check your answer.",dial:"Adjust each dial with − and +, then check the result.",cipher:"Match the symbols to the numbers in the key and enter the four digits in order.",gears:"Tap the gears to rotate them by a quarter turn.",balance:"Distribute the sparks among the three lanterns with − and +, then check the total.",rhythm:"Repeat the pattern by tapping the four numbered pads."}
     },
     krl: {
@@ -104,7 +104,7 @@
       countdownBefore:"Uuz vuosi on jo likel.", countdownOpen:"Nyt on aigu pruazniekah!", countdownAfter:"Hyviä Uuttu Vuottu! Olgah se hyvä.",
       local:"PAIKALLINE AIKU", publicTitle:"Hyviä<br>Uuttu Vuottu!", publicSubtitle:"Avoin tervehys kaikile, kudai löysi tie tänne.",
       publicMessageTitle:"Hyviä Uuttu Vuottu 2027!",
-      questIndex:"02 / SINUN PIENI TEHTÄVY", questEyebrow:"OMA TEHTÄVY", questHintLabel:"VIHJE", questHideHintLabel:"PEITÄ VIHJE", questResetLabel:"ALOITA UUDESTAH", questCheckLabel:"TARKISTA", questRewardLabel:"SINUN VUODEN 2027 MERKKI", questWrong:"Ei vie oigein. Koeta uvvessah.", questProgress:"EDISTYS",
+      questIndex:"02 / SINUN PIENI TEHTÄVY", questEyebrow:"OMA TEHTÄVY", questHintLabel:"VIHJE", questHideHintLabel:"PEITÄ VIHJE", questResetLabel:"ALOITA UUDESTAH", questCheckLabel:"TARKISTA", questRewardLabel:"SINUN VUODEN 2027 MERKKI", questWrong:"Ei vie oigein. Koeta uvvessah.", questProgress:"EDISTYS", questPointLabel:"Kohtu", questCardBackLabel:"Suljettu kortti", questFrequencyLabel:"Taajuus", questLanternLabel:"Lyhty", questGearLabel:"Ratas",
       questInstructions:{path:"Paina kohtii järjestykses, älä jätä askelta väliin.",memory:"Ava kaksi korttii kerral da muista, missä samanlaiset merkit ollah.",order:"Valiče merkit oigehas järjestykses. Väärä valinta alottaa järjestyksen uvvessah.",pattern:"Merkitse tarpelliset kohat ruudos da tarkista vastaus.",dial:"Säädä nupit − da + painikkeil, sit tarkista tulos.",cipher:"Yhdistä merkit numeroloih taulukos da valiče neljä numerua järjestykses.",gears:"Paina rattahia, jotta pyörität niit neljänneksen.",balance:"Jua kipunat kolmen lyhtyn kesken − da + painikkeil, sit tarkista yhtehmäärä.",rhythm:"Toista järjestys painamal neljä numeruallista painiketta."}
     }
   };
@@ -316,7 +316,7 @@
           : (selected ? "✦" : "·");
         const button = questButton(label, "grid", i);
         button.classList.toggle("is-selected", selected);
-        button.setAttribute("aria-label", "Point " + (i + 1) + (selected ? ", selected" : ""));
+        button.setAttribute("aria-label", currentCopy.questPointLabel + " " + (i + 1) + (selected ? ", selected" : ""));
         button.disabled = state.completed || state.locked || (quest.type === "path" && selected);
         grid.append(button);
       }
@@ -331,7 +331,7 @@
         const button = questButton(open ? symbol : "✳", "memory", index);
         button.classList.toggle("is-selected", state.flipped.includes(index));
         button.classList.toggle("is-matched", state.matched.includes(index));
-        button.setAttribute("aria-label", open ? symbol : "Hidden card " + (index + 1));
+        button.setAttribute("aria-label", open ? symbol : currentCopy.questCardBackLabel + " " + (index + 1));
         button.disabled = state.completed || state.locked || state.matched.includes(index) || state.flipped.includes(index);
         grid.append(button);
       });
@@ -356,7 +356,7 @@
       const group = questNode("div", "quest-counters");
       state.values.forEach((value, index) => {
         const counter = questNode("div", "quest-counter");
-        counter.append(questNode("small", "quest-counter-label", quest.type === "dial" ? "FREQUENCY " + (index + 1) : "LANTERN " + (index + 1)));
+        counter.append(questNode("small", "quest-counter-label", quest.type === "dial" ? currentCopy.questFrequencyLabel + " " + (index + 1) : currentCopy.questLanternLabel + " " + (index + 1)));
         counter.append(questNode("strong", "quest-counter-value", value));
         const controls = questNode("div", "quest-counter-controls");
         const minus = questButton("−", quest.type, index + ":-1");
@@ -405,7 +405,7 @@
         const button = questButton("", "gear", index, "quest-dial");
         button.append(mark);
         button.disabled = state.completed;
-        gear.append(button, questNode("small", "quest-counter-label", "GEAR " + (index + 1)));
+        gear.append(button, questNode("small", "quest-counter-label", currentCopy.questGearLabel + " " + (index + 1)));
         group.append(gear);
       });
       stage.append(group);
