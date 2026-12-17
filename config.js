@@ -38,12 +38,12 @@ window.NEW_YEAR_CONFIG = {
     },
     german: {
       name: "Герман",
-      location: "Москва",
+      location: "Karjala",
       timeZone: "Europe/Moscow",
-      language: "ru",
-      eyebrow: "Персональная передача",
-      title: "Герман, с Новым годом!",
-      message: "Желаю тебе в новом году больше интересных поворотов, удачных совпадений, собственных побед и времени на то, что действительно нравится. Пусть рядом будут хорошие люди, а планы постепенно превращаются в реальность.",
+      language: "krl",
+      eyebrow: "Uuzi vuosi, yhtehine hetki",
+      title: "Hyviä Uuttu Vuottu, Herman!",
+      message: "Toivon sinule tervehysty, hyvyy da rauhuo. Olgah uudes vuodes äijy hyviä hetkii, uuzii idejoi da onnistumii. Suvaiče omii unelmii, luota iččeh da pidä hyvät ristityt lähellä. Hyviä Uuttu Vuottu!",
       signoff: "Eli."
     },
     yulia: {
