@@ -88,6 +88,10 @@
       questGearLabel: "Шестерёнка",
       questStageLabel: "Игровое поле",
       questPlaySignalLabel: "ПРОИГРАТЬ СИГНАЛ",
+      questPlaySequenceLabel: "ПОКАЗАТЬ ПОСЛЕДОВАТЕЛЬНОСТЬ",
+      questPlayReferenceLabel: "ПРОСЛУШАТЬ ЭТАЛОН",
+      questMoveUpLabel: "ВЫШЕ",
+      questMoveDownLabel: "НИЖЕ",
       questInstructions: {
         path: "Нажимай точки по очереди, не перескакивая через шаги.",
         memory:
@@ -179,6 +183,10 @@
       questGearLabel: "Шестерня",
       questStageLabel: "Ігрове поле",
       questPlaySignalLabel: "ПРОГРАТИ СИГНАЛ",
+      questPlaySequenceLabel: "ПОКАЗАТИ ПОСЛІДОВНІСТЬ",
+      questPlayReferenceLabel: "ПРОСЛУХАТИ ЕТАЛОН",
+      questMoveUpLabel: "ВИЩЕ",
+      questMoveDownLabel: "НИЖЧЕ",
       questInstructions: {
         path: "Натискай точки по черзі, не пропускаючи кроків.",
         memory:
@@ -269,6 +277,10 @@
       questGearLabel: "Gear",
       questStageLabel: "Game board",
       questPlaySignalLabel: "PLAY THE SIGNAL",
+      questPlaySequenceLabel: "SHOW SEQUENCE",
+      questPlayReferenceLabel: "PLAY REFERENCE",
+      questMoveUpLabel: "MOVE UP",
+      questMoveDownLabel: "MOVE DOWN",
       questInstructions: {
         path: "Select the points in order without skipping a step.",
         memory:
@@ -358,6 +370,10 @@
       questGearLabel: "Ratas",
       questStageLabel: "Pelukenttä",
       questPlaySignalLabel: "SOITA SIGUALI",
+      questPlaySequenceLabel: "NÄYTÄ JÄRJESTYS",
+      questPlayReferenceLabel: "KUUNTELE MALLI",
+      questMoveUpLabel: "YLÄSH",
+      questMoveDownLabel: "ALASH",
       questInstructions: {
         path: "Paina kohtii järjestykses, älä jätä askelta väliin.",
         memory:
@@ -535,272 +551,8 @@
     $("header-state").textContent = currentCopy.header;
   }
 
-  const QUEST_ITEMS = {
-    ru: {
-      signal: [
-        ["✉", "Открытка", "Письмо без адреса"],
-        ["⌁", "Тропа", "След на снегу"],
-        ["✳", "Фонарь", "Тёплая точка"],
-      ],
-      table: [
-        ["🍊", "Мандарины", "Праздничный стол"],
-        ["⌂", "Дом", "Место встречи"],
-        ["✧", "Свеча", "Мягкий свет"],
-        ["❄", "Снег", "Зимнее окно"],
-      ],
-      north: [
-        ["❄", "Снежинка", "Первый знак"],
-        ["✧", "Звезда", "Ночной свет"],
-        ["◇", "Кристалл", "Ледяная грань"],
-        ["✳", "Искра", "Последний знак"],
-      ],
-      archive: [
-        ["山", "Место", "Где это было"],
-        ["▧", "Изображение", "Что осталось в кадре"],
-        ["♫", "Звук", "Что удалось услышать"],
-        ["⌑", "Заметка", "Что сохранила память"],
-      ],
-      voice: [
-        ["低", "Низкий тон", "Основа фразы"],
-        ["中", "Средний тон", "Связующая нота"],
-        ["高", "Высокий тон", "Верхняя нота"],
-        ["♫", "Фраза", "Собранный голос"],
-      ],
-      clock: [
-        ["01", "Ранний сигнал", "Первый часовой пояс"],
-        ["02", "Полдень", "Вторая отметка"],
-        ["03", "Сумерки", "Третья отметка"],
-        ["04", "Полночь", "Финальный сигнал"],
-      ],
-      playroom: [
-        ["◒", "Глина", "Мягкая масса"],
-        ["▤", "Отпечаток", "След поверхности"],
-        ["↗", "Жест", "Движение руки"],
-        ["✧", "Объект", "Новая форма"],
-      ],
-      collage: [
-        ["▦", "Сетка", "Структура изображения"],
-        ["◐", "Фрагмент", "Найденный образ"],
-        ["▧", "Печатный слой", "След материала"],
-        ["◉", "Отклик", "Что ответит зритель"],
-      ],
-      rhythm: [
-        ["●", "Удар 1", "Начало"],
-        ["◌", "Удар 2", "Пауза"],
-        ["●", "Удар 3", "Ответ"],
-        ["◍", "Удар 4", "Смещение"],
-        ["●", "Удар 5", "Возвращение"],
-      ],
-      shared: [
-        ["❄", "Снег", "Зимний знак"],
-        ["✳", "Искра", "Тёплый знак"],
-        ["⌂", "Дом", "Общий знак"],
-      ],
-    },
-    uk: {
-      signal: [
-        ["✉", "Листівка", "Лист без адреси"],
-        ["⌁", "Стежка", "Слід на снігу"],
-        ["✳", "Ліхтар", "Тепла точка"],
-      ],
-      table: [
-        ["🍊", "Мандарини", "Святковий стіл"],
-        ["⌂", "Дім", "Місце зустрічі"],
-        ["✧", "Свічка", "М'яке світло"],
-        ["❄", "Сніг", "Зимове вікно"],
-      ],
-      north: [
-        ["❄", "Сніжинка", "Перший знак"],
-        ["✧", "Зірка", "Нічне світло"],
-        ["◇", "Кристал", "Крижана грань"],
-        ["✳", "Іскра", "Останній знак"],
-      ],
-      archive: [
-        ["山", "Місце", "Де це було"],
-        ["▧", "Зображення", "Що лишилося в кадрі"],
-        ["♫", "Звук", "Що вдалося почути"],
-        ["⌑", "Нотатка", "Що зберегла пам'ять"],
-      ],
-      voice: [
-        ["低", "Низький тон", "Основа фрази"],
-        ["中", "Середній тон", "Зв'язкова нота"],
-        ["高", "Високий тон", "Верхня нота"],
-        ["♫", "Фраза", "Зібраний голос"],
-      ],
-      clock: [
-        ["01", "Ранній сигнал", "Перший часовий пояс"],
-        ["02", "Полудень", "Друга позначка"],
-        ["03", "Сутінки", "Третя позначка"],
-        ["04", "Північ", "Фінальний сигнал"],
-      ],
-      playroom: [
-        ["◒", "Глина", "М'яка маса"],
-        ["▤", "Відбиток", "Слід поверхні"],
-        ["↗", "Жест", "Рух руки"],
-        ["✧", "Об'єкт", "Нова форма"],
-      ],
-      collage: [
-        ["▦", "Сітка", "Структура зображення"],
-        ["◐", "Фрагмент", "Знайдений образ"],
-        ["▧", "Друкований шар", "Слід матеріалу"],
-        ["◉", "Відгук", "Відповідь глядача"],
-      ],
-      rhythm: [
-        ["●", "Удар 1", "Початок"],
-        ["◌", "Удар 2", "Пауза"],
-        ["●", "Удар 3", "Відповідь"],
-        ["◍", "Удар 4", "Зсув"],
-        ["●", "Удар 5", "Повернення"],
-      ],
-      shared: [
-        ["❄", "Сніг", "Зимовий знак"],
-        ["✳", "Іскра", "Теплий знак"],
-        ["⌂", "Дім", "Спільний знак"],
-      ],
-    },
-    en: {
-      signal: [
-        ["✉", "Postcard", "A letter without an address"],
-        ["⌁", "Trail", "A trace in snow"],
-        ["✳", "Lantern", "A warm point of light"],
-      ],
-      table: [
-        ["🍊", "Tangerines", "A festive table"],
-        ["⌂", "Home", "A place to meet"],
-        ["✧", "Candle", "Soft light"],
-        ["❄", "Snow", "A winter window"],
-      ],
-      north: [
-        ["❄", "Snowflake", "First mark"],
-        ["✧", "Star", "Night light"],
-        ["◇", "Crystal", "An icy edge"],
-        ["✳", "Spark", "Final mark"],
-      ],
-      archive: [
-        ["山", "Place", "Where it happened"],
-        ["▧", "Image", "What remained in frame"],
-        ["♫", "Sound", "What could be heard"],
-        ["⌑", "Note", "What memory kept"],
-      ],
-      voice: [
-        ["低", "Low tone", "Phrase foundation"],
-        ["中", "Mid tone", "Connecting note"],
-        ["高", "High tone", "Upper note"],
-        ["♫", "Phrase", "A restored voice"],
-      ],
-      clock: [
-        ["01", "Early signal", "First time zone"],
-        ["02", "Noon", "Second mark"],
-        ["03", "Dusk", "Third mark"],
-        ["04", "Midnight", "Final signal"],
-      ],
-      playroom: [
-        ["◒", "Clay", "A soft mass"],
-        ["▤", "Impression", "A surface trace"],
-        ["↗", "Gesture", "A movement of the hand"],
-        ["✧", "Object", "A new form"],
-      ],
-      collage: [
-        ["▦", "Grid", "Image structure"],
-        ["◐", "Fragment", "A found image"],
-        ["▧", "Print layer", "A material trace"],
-        ["◉", "Aftermath", "The viewer's response"],
-      ],
-      rhythm: [
-        ["●", "Hit 1", "Beginning"],
-        ["◌", "Hit 2", "Pause"],
-        ["●", "Hit 3", "Reply"],
-        ["◍", "Hit 4", "Shift"],
-        ["●", "Hit 5", "Return"],
-      ],
-      shared: [
-        ["❄", "Snow", "A winter mark"],
-        ["✳", "Spark", "A warm mark"],
-        ["⌂", "Home", "A shared mark"],
-      ],
-    },
-    krl: {
-      signal: [
-        ["✉", "Kortti", "Kirju ilman osoitetta"],
-        ["⌁", "Tie", "Jälki lumes"],
-        ["✳", "Lyhty", "Lämmin valuo"],
-      ],
-      table: [
-        ["🍊", "Mandariinit", "Juhlapöytä"],
-        ["⌂", "Koti", "Kohtauspaikka"],
-        ["✧", "Kynttilä", "Pehmeä valuo"],
-        ["❄", "Lumi", "Talvine ikkuna"],
-      ],
-      north: [
-        ["❄", "Lumihiutale", "Ensimmäine merkki"],
-        ["✧", "Tähti", "Yövalo"],
-        ["◇", "Kristalli", "Jään reuna"],
-        ["✳", "Kipuna", "Viimeine merkki"],
-      ],
-      archive: [
-        ["山", "Paikka", "Missä se oli"],
-        ["▧", "Kuva", "Mitä jäi kuvaan"],
-        ["♫", "Ääni", "Mitä kuultiin"],
-        ["⌑", "Muistiinpano", "Mitä muisto säilytti"],
-      ],
-      voice: [
-        ["低", "Matala sävel", "Lausehen pohja"],
-        ["中", "Keski sävel", "Yhistysnuotti"],
-        ["高", "Korkea sävel", "Ylä nuotti"],
-        ["♫", "Lause", "Palautettu ääni"],
-      ],
-      clock: [
-        ["01", "Varhane signaali", "Ensimmäine aikavyöhyke"],
-        ["02", "Keskipäivä", "Toine merkki"],
-        ["03", "Hämärä", "Kolmas merkki"],
-        ["04", "Puoliyö", "Viimeine signaali"],
-      ],
-      playroom: [
-        ["◒", "Savi", "Pehmeä massa"],
-        ["▤", "Painojälki", "Pinnan jälki"],
-        ["↗", "Ele", "Käden liike"],
-        ["✧", "Esine", "Uuz muoto"],
-      ],
-      collage: [
-        ["▦", "Ruudukko", "Kuvan rakenne"],
-        ["◐", "Pala", "Löydetty kuva"],
-        ["▧", "Painokerros", "Materiaalin jälki"],
-        ["◉", "Vastakaiku", "Katsojan vastaus"],
-      ],
-      rhythm: [
-        ["●", "Isku 1", "Alku"],
-        ["◌", "Isku 2", "Tauko"],
-        ["●", "Isku 3", "Vastaus"],
-        ["◍", "Isku 4", "Siirtymä"],
-        ["●", "Isku 5", "Paluu"],
-      ],
-      shared: [
-        ["❄", "Lumi", "Talvimerkki"],
-        ["✳", "Kipuna", "Lämmin merkki"],
-        ["⌂", "Koti", "Yhteine merkki"],
-      ],
-    },
-  };
-
   function questText(value) {
     return (value && (value[currentLanguage] || value.ru || value.en)) || "";
-  }
-
-  function questItemsFor(quest) {
-    const locale = QUEST_ITEMS[currentLanguage] || QUEST_ITEMS.ru;
-    const themeMap = {
-      "signal-route": "signal",
-      "shared-table": "table",
-      "winter-sign": "north",
-      "archive-memory": "archive",
-      "voicebank-studio": "voice",
-      "time-zone-transmission": "clock",
-      "playroom-object": "playroom",
-      "collage-afterimage": "collage",
-      "breakbeat-signal": "rhythm",
-      "shared-winter-postcard": "shared",
-    };
-    return locale[themeMap[quest.theme] || "shared"];
   }
 
   function questNode(tag, className, text) {
@@ -814,132 +566,252 @@
     const button = questNode("button", className || "", label);
     button.type = "button";
     button.dataset.questAction = action;
-    if (value !== undefined && value !== null)
-      button.dataset.questValue = String(value);
+    if (value !== undefined && value !== null) button.dataset.questValue = String(value);
     return button;
+  }
+
+  function shuffleQuestCards(values) {
+    const cards = values.slice();
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    return cards;
   }
 
   function setupQuest(key) {
     const quest = config.quests[key] || config.quests.public;
-    const items = questItemsFor(quest);
-    const required = items.length;
-    questState = {
+    const interaction = quest.interaction;
+    const type = interaction.type;
+    const state = {
       key,
       quest,
-      items,
-      required,
-      selected: [],
-      hintVisible: false,
+      interaction,
+      type,
       completed: false,
-      modeChosen: false,
+      hintVisible: false,
+      locked: false,
+      demoPlaying: false,
+      demoAt: -1,
     };
+
+    if (type === "path") state.path = [];
+    if (type === "memory") {
+      state.cards = shuffleQuestCards(interaction.symbols.concat(interaction.symbols));
+      state.flipped = [];
+      state.matched = [];
+    }
+    if (type === "sequence") state.picked = [];
+    if (type === "pattern") state.selected = [];
+    if (type === "dial" || type === "registration") state.values = interaction.initial.slice();
+    if (type === "cipher") state.values = interaction.code.map(() => null);
+    if (type === "stack") state.order = interaction.initial.slice();
+    if (type === "rhythm") state.steps = [];
+
+    questState = state;
     $("quest-index").textContent = currentCopy.questIndex;
     $("quest-eyebrow").textContent = currentCopy.questEyebrow;
     $("quest-title").textContent = questText(quest.story.title);
     $("quest-intro").textContent = questText(quest.story.intro);
-    $("quest-instruction").textContent = currentCopy.questInstruction;
-    $("quest-hint-text").textContent = questText(quest.story.hint);
+    $("quest-instruction").textContent = questText(interaction.instruction);
+    $("quest-hint-text").textContent = questText(interaction.hint || quest.story.hint);
     $("quest-hint-text").hidden = true;
     $("quest-hint-button").textContent = currentCopy.questHintLabel;
     $("quest-reset-button").textContent = currentCopy.questResetLabel;
     $("quest-check-button").textContent = currentCopy.questCheckLabel + " ↗";
-    $("quest-check-button").hidden = false;
+    $("quest-check-button").hidden = !["pattern", "dial", "cipher", "registration", "stack"].includes(type);
     $("quest-feedback").textContent = "";
     $("quest-reward").hidden = true;
     $("quest-reward-icon").textContent = quest.story.reward;
     $("quest-reward-label").textContent = currentCopy.questRewardLabel;
     $("quest-reward-title").textContent = questText(quest.story.rewardTitle);
     $("quest-stage").setAttribute("aria-label", currentCopy.questStageLabel);
-    $("quest-stage").className = "quest-stage quest-object-scene";
+    $("quest-stage").className = "quest-stage quest-interactive quest-" + type;
     renderQuestStage();
   }
 
   function renderQuestStage() {
     if (!questState) return;
-    const state = questState,
-      stage = $("quest-stage");
+    const state = questState;
+    const data = state.interaction;
+    const stage = $("quest-stage");
     stage.replaceChildren();
-    const grid = questNode("div", "quest-object-grid quest-object-grid-" + state.items.length);
-    state.items.forEach((item, index) => {
-      const selected = state.selected.includes(index);
-      const button = questButton(
-        "",
-        "collect",
-        index,
-        "quest-object" + (selected ? " is-done" : ""),
-      );
-      button.append(
-        questNode("span", "quest-object-glyph", item[0]),
-        questNode("span", "quest-object-name", item[1]),
-        questNode(
-          "small",
-          "quest-object-note",
-          selected
-            ? currentLanguage === "en"
-              ? "Collected"
-              : currentLanguage === "uk"
-                ? "Зібрано"
-                : currentLanguage === "krl"
-                  ? "Kerätty"
-                  : "Собрано"
-            : item[2],
-        ),
-      );
-      button.disabled = state.completed || selected;
-      button.setAttribute("aria-pressed", String(selected));
-      grid.append(button);
-    });
-    stage.append(grid);
-    const meter = questNode("div", "quest-meter");
-    const labels =
-      currentLanguage === "en"
-        ? ["COLLECTED", "REMAINING", "GOAL"]
-        : currentLanguage === "uk"
-          ? ["ЗІБРАНО", "ЗАЛИШИЛОСЯ", "ЦІЛЬ"]
-          : currentLanguage === "krl"
-            ? ["KERÄTTY", "JÄLELLÄ", "TAVOITE"]
-            : ["СОБРАНО", "ОСТАЛОСЬ", "ЦЕЛЬ"];
-    [
-      [labels[0], state.selected.length],
-      [labels[1], state.items.length - state.selected.length],
-      [labels[2], state.required],
-    ].forEach(([label, num]) => {
-      const block = questNode("span", "", label);
-      block.append(questNode("strong", "", num));
-      meter.append(block);
-    });
-    stage.append(meter);
-    if (state.quest.theme === "breakbeat-signal") {
-      const demo = questButton(
-        currentCopy.questPlaySignalLabel,
-        "demo",
-        "play",
-        "quest-demo",
-      );
-      demo.disabled = state.completed;
+
+    if (state.type === "path" || state.type === "pattern") {
+      const grid = questNode("div", "quest-grid");
+      const blocked = new Set(data.blocked || []);
+      for (let i = 0; i < 9; i++) {
+        const selected = state.type === "path" ? state.path.includes(i) : state.selected.includes(i);
+        const disabledCell = state.type === "path" && blocked.has(i);
+        let label = selected
+          ? state.type === "path" ? String(state.path.indexOf(i) + 1) : "✦"
+          : "·";
+        if (state.type === "path" && !selected) {
+          if (disabledCell) label = "×";
+          else if (i === data.target[0]) label = "A";
+          else if (i === data.target[data.target.length - 1]) label = "B";
+        }
+        const button = questButton(label, "grid", i, disabledCell ? "is-blocked" : "");
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-label", currentCopy.questPointLabel + " " + (i + 1));
+        button.disabled = state.completed || state.locked || disabledCell || (state.type === "path" && selected);
+        grid.append(button);
+      }
+      stage.append(grid);
+      return;
+    }
+
+    if (state.type === "memory") {
+      const grid = questNode("div", "quest-memory-grid");
+      state.cards.forEach((symbol, index) => {
+        const open = state.flipped.includes(index) || state.matched.includes(index);
+        const button = questButton(open ? symbol : "◇", "memory", index);
+        button.classList.toggle("is-selected", state.flipped.includes(index));
+        button.classList.toggle("is-matched", state.matched.includes(index));
+        button.setAttribute("aria-label", open ? symbol : currentCopy.questCardBackLabel + " " + (index + 1));
+        button.disabled = state.completed || state.locked || state.matched.includes(index) || state.flipped.includes(index);
+        grid.append(button);
+      });
+      stage.append(grid);
+      const progress = questNode("p", "quest-mini-status",
+        currentCopy.questProgress + " / " + (state.matched.length / 2) + " — " + (state.cards.length / 2));
+      stage.append(progress);
+      return;
+    }
+
+    if (state.type === "sequence") {
+      const demo = questButton(currentCopy.questPlaySequenceLabel, "sequence-demo", "play", "quest-demo");
+      demo.disabled = state.completed || state.demoPlaying;
       stage.append(demo);
+      const row = questNode("div", "quest-symbols quest-sequence-symbols");
+      data.symbols.forEach((symbol, index) => {
+        const pickedAt = state.picked.indexOf(index);
+        const button = questButton(
+          pickedAt >= 0 ? String(pickedAt + 1) : symbol,
+          "sequence",
+          index,
+          "quest-sequence-symbol" + (state.demoAt === index ? " is-demo" : ""),
+        );
+        button.classList.toggle("is-selected", pickedAt >= 0);
+        button.disabled = state.completed || state.demoPlaying || pickedAt >= 0;
+        row.append(button);
+      });
+      stage.append(row);
+      stage.append(questNode("p", "quest-mini-status",
+        currentCopy.questProgress + " / " + state.picked.length + " — " + data.target.length));
+      return;
     }
-    if (
-      state.quest.theme === "collage-afterimage" &&
-      state.selected.length === state.required &&
-      !state.completed
-    ) {
-      const choices = questNode("div", "quest-actions");
-      const quiet = questButton(
-        currentCopy.questQuietMode,
-        "mode",
-        "quiet",
-        "quest-action" + (state.mode === "quiet" ? " is-active" : ""),
-      );
-      const aftermath = questButton(
-        currentCopy.questAftermathMode,
-        "mode",
-        "aftermath",
-        "quest-action" + (state.mode === "aftermath" ? " is-active" : ""),
-      );
-      choices.append(quiet, aftermath);
-      stage.append(choices);
+
+    if (state.type === "dial") {
+      const demo = questButton(currentCopy.questPlayReferenceLabel, "dial-demo", "play", "quest-demo");
+      demo.disabled = state.completed || state.demoPlaying;
+      stage.append(demo);
+      const group = questNode("div", "quest-counters");
+      const labels = data.labels[currentLanguage] || data.labels.ru || data.labels.en;
+      state.values.forEach((value, index) => {
+        const counter = questNode("div", "quest-counter quest-tuner");
+        counter.classList.toggle("is-heard", state.demoAt === index);
+        counter.append(questNode("small", "quest-counter-label", labels[index]));
+        counter.append(questNode("strong", "quest-counter-value", value + 1));
+        const controls = questNode("div", "quest-counter-controls");
+        const minus = questButton("−", "dial", index + ":-1");
+        const plus = questButton("+", "dial", index + ":1");
+        minus.disabled = state.completed || state.demoPlaying || value <= 0;
+        plus.disabled = state.completed || state.demoPlaying || value >= data.max - 1;
+        controls.append(minus, plus);
+        counter.append(controls);
+        group.append(counter);
+      });
+      stage.append(group);
+      return;
     }
+
+    if (state.type === "cipher") {
+      const key = questNode("div", "quest-key");
+      data.key.forEach(([symbol, digit]) => key.append(questNode("span", "", symbol + " = " + digit)));
+      stage.append(key);
+      const message = questNode("div", "quest-code");
+      data.code.forEach(symbol => message.append(questNode("span", "", symbol)));
+      stage.append(message);
+      const rows = questNode("div", "quest-code-rows");
+      data.code.forEach((symbol, index) => {
+        const row = questNode("div", "quest-code-row");
+        row.append(questNode("small", "quest-counter-label", currentCopy.questPointLabel + " " + (index + 1) + " / " + symbol));
+        const options = questNode("div", "quest-counter-controls");
+        [1, 2, 3, 4].forEach(digit => {
+          const button = questButton(state.values[index] === digit ? "✓" : String(digit), "cipher", index + ":" + digit);
+          button.classList.toggle("is-selected", state.values[index] === digit);
+          button.disabled = state.completed;
+          options.append(button);
+        });
+        row.append(options);
+        rows.append(row);
+      });
+      stage.append(rows);
+      return;
+    }
+
+    if (state.type === "registration") {
+      const group = questNode("div", "quest-registration-grid");
+      const labels = data.labels[currentLanguage] || data.labels.ru || data.labels.en;
+      data.marks.forEach((mark, index) => {
+        const card = questNode("div", "quest-registration-card");
+        const guide = questNode("div", "quest-registration-guide");
+        guide.append(questNode("small", "quest-counter-label", currentCopy.questReferenceLabel || "REFERENCE"));
+        const guideMark = questNode("span", "quest-registration-mark", "↗");
+        guideMark.style.transform = "rotate(" + data.target[index] * 90 + "deg)";
+        guide.append(guideMark);
+        const control = questButton("", "rotate", index, "quest-registration-control");
+        const currentMark = questNode("span", "quest-registration-mark", mark);
+        currentMark.style.transform = "rotate(" + state.values[index] * 90 + "deg)";
+        control.append(currentMark);
+        control.disabled = state.completed;
+        card.append(guide, control, questNode("small", "quest-counter-label", labels[index]));
+        group.append(card);
+      });
+      stage.append(group);
+      return;
+    }
+
+    if (state.type === "stack") {
+      const rows = questNode("div", "quest-stack-list");
+      const labels = data.layers[currentLanguage] || data.layers.ru || data.layers.en;
+      state.order.forEach((layerIndex, position) => {
+        const row = questNode("div", "quest-stack-row");
+        row.append(questNode("span", "quest-stack-number", String(position + 1).padStart(2, "0")));
+        row.append(questNode("strong", "quest-stack-name", labels[layerIndex]));
+        const controls = questNode("div", "quest-stack-controls");
+        const up = questButton("↑", "stack", position + ":-1", "quest-stack-move");
+        const down = questButton("↓", "stack", position + ":1", "quest-stack-move");
+        up.disabled = state.completed || position === 0;
+        down.disabled = state.completed || position === state.order.length - 1;
+        controls.append(up, down);
+        row.append(controls);
+        rows.append(row);
+      });
+      stage.append(rows);
+      return;
+    }
+
+    if (state.type === "rhythm") {
+      const demo = questButton(currentCopy.questPlaySignalLabel, "rhythm-demo", "play", "quest-demo");
+      demo.disabled = state.completed || state.demoPlaying;
+      stage.append(demo);
+      const pads = questNode("div", "quest-pad-grid");
+      for (let i = 0; i < 4; i++) {
+        const button = questButton(String(i + 1), "rhythm", i);
+        button.classList.toggle("is-selected", state.demoAt === i || (state.steps.length > 0 && state.steps[state.steps.length - 1] === i));
+        button.disabled = state.completed || state.demoPlaying;
+        pads.append(button);
+      }
+      stage.append(pads);
+      stage.append(questNode("p", "quest-mini-status",
+        currentCopy.questProgress + " / " + state.steps.length + " — " + data.target.length));
+    }
+  }
+
+  function questProgress(current, total) {
+    $("quest-feedback").textContent = currentCopy.questProgress + " / " + current + " — " + total;
   }
 
   function completeQuest() {
@@ -948,51 +820,118 @@
     state.completed = true;
     $("quest-feedback").textContent = questText(state.quest.story.success);
     $("quest-reward-icon").textContent = state.quest.story.reward;
-    $("quest-reward-title").textContent = questText(
-      state.quest.story.rewardTitle,
-    );
+    $("quest-reward-title").textContent = questText(state.quest.story.rewardTitle);
     $("quest-reward").hidden = false;
     $("quest-check-button").hidden = true;
     renderQuestStage();
     playChime();
   }
 
+  function arraysEqual(a, b) {
+    return a.length === b.length && a.every((value, index) => value === b[index]);
+  }
+
   function checkQuestAnswer() {
     if (!questState || questState.completed) return;
     const state = questState;
-    if (state.selected.length < state.required) {
-      $("quest-feedback").textContent = currentCopy.questNeedMore;
-      return;
+    const data = state.interaction;
+    let valid = false;
+    if (state.type === "pattern") {
+      valid = arraysEqual(state.selected.slice().sort((a,b) => a-b), data.target.slice().sort((a,b) => a-b));
+    } else if (state.type === "dial" || state.type === "registration") {
+      valid = arraysEqual(state.values, data.target);
+    } else if (state.type === "cipher") {
+      valid = state.values.every(value => value !== null) && arraysEqual(state.values, data.target);
+    } else if (state.type === "stack") {
+      valid = arraysEqual(state.order, data.target);
     }
-    if (state.quest.theme === "collage-afterimage" && !state.mode) {
-      $("quest-feedback").textContent = currentCopy.questChooseMode;
-      return;
-    }
-    completeQuest();
+    if (valid) completeQuest();
+    else $("quest-feedback").textContent = currentCopy.questWrong;
+  }
+
+  function playSequenceDemo() {
+    const state = questState;
+    if (!state || state.type !== "sequence" || state.completed || state.demoPlaying) return;
+    state.demoPlaying = true;
+    state.demoAt = -1;
+    state.picked = [];
+    renderQuestStage();
+    let position = 0;
+    const pulse = () => {
+      if (questState !== state) return;
+      if (position >= state.interaction.target.length) {
+        state.demoPlaying = false;
+        state.demoAt = -1;
+        renderQuestStage();
+        return;
+      }
+      state.demoAt = state.interaction.target[position];
+      renderQuestStage();
+      playQuestTone(state.demoAt);
+      window.setTimeout(() => {
+        if (questState !== state) return;
+        state.demoAt = -1;
+        renderQuestStage();
+        position++;
+        window.setTimeout(pulse, 180);
+      }, 420);
+    };
+    pulse();
+  }
+
+  function playDialReference() {
+    const state = questState;
+    if (!state || state.type !== "dial" || state.completed || state.demoPlaying) return;
+    state.demoPlaying = true;
+    state.demoAt = -1;
+    renderQuestStage();
+    let position = 0;
+    const pulse = () => {
+      if (questState !== state) return;
+      if (position >= state.interaction.target.length) {
+        state.demoPlaying = false;
+        state.demoAt = -1;
+        renderQuestStage();
+        return;
+      }
+      state.demoAt = position;
+      renderQuestStage();
+      playControlTone(position, state.interaction.target[position]);
+      window.setTimeout(() => {
+        if (questState !== state) return;
+        state.demoAt = -1;
+        renderQuestStage();
+        position++;
+        window.setTimeout(pulse, 120);
+      }, 470);
+    };
+    pulse();
   }
 
   function playQuestSignal() {
     const state = questState;
-    if (!state || state.completed || state.demoPlaying) return;
+    if (!state || state.type !== "rhythm" || state.completed || state.demoPlaying) return;
     state.demoPlaying = true;
+    state.demoAt = -1;
+    state.steps = [];
     renderQuestStage();
-    const pads = $("quest-stage").querySelectorAll(".quest-object");
-    const sequence = [0, 2, 1, 3, 0];
-    let index = 0;
+    let position = 0;
     const pulse = () => {
       if (questState !== state) return;
-      if (index >= sequence.length) {
+      if (position >= state.interaction.target.length) {
         state.demoPlaying = false;
+        state.demoAt = -1;
         renderQuestStage();
         return;
       }
-      const step = sequence[index];
-      pads[step]?.classList.add("is-active");
-      playQuestTone(step);
+      state.demoAt = state.interaction.target[position];
+      renderQuestStage();
+      playQuestTone(state.demoAt);
       window.setTimeout(() => {
         if (questState !== state) return;
-        pads[step]?.classList.remove("is-active");
-        index++;
+        state.demoAt = -1;
+        renderQuestStage();
+        position++;
         window.setTimeout(pulse, 140);
       }, 260);
     };
@@ -1001,33 +940,143 @@
 
   function handleQuestAction(event) {
     const button = event.target.closest("[data-quest-action]");
-    if (!button || !questState || questState.completed || button.disabled)
+    if (!button || !questState || questState.completed || button.disabled) return;
+    const state = questState;
+    const data = state.interaction;
+    const action = button.dataset.questAction;
+    const value = button.dataset.questValue;
+
+    if (action === "grid") {
+      const index = Number(value);
+      if (state.type === "path") {
+        const expected = data.target[state.path.length];
+        if (index === expected) {
+          state.path.push(index);
+          $("quest-feedback").textContent = "";
+          if (state.path.length === data.target.length) completeQuest();
+          else questProgress(state.path.length, data.target.length);
+        } else {
+          state.path = [];
+          $("quest-feedback").textContent = currentCopy.questWrong;
+        }
+        renderQuestStage();
+      } else if (state.type === "pattern") {
+        state.selected = state.selected.includes(index)
+          ? state.selected.filter(item => item !== index)
+          : state.selected.concat(index);
+        $("quest-feedback").textContent = "";
+        renderQuestStage();
+      }
       return;
-    const state = questState,
-      action = button.dataset.questAction;
-    if (action === "collect") {
-      const index = Number(button.dataset.questValue);
-      if (!state.selected.includes(index)) state.selected.push(index);
+    }
+
+    if (action === "memory") {
+      const index = Number(value);
+      if (state.locked || state.flipped.includes(index) || state.matched.includes(index)) return;
+      state.flipped.push(index);
+      renderQuestStage();
+      if (state.flipped.length === 2) {
+        const [first, second] = state.flipped;
+        if (state.cards[first] === state.cards[second]) {
+          state.matched.push(first, second);
+          state.flipped = [];
+          if (state.matched.length === state.cards.length) completeQuest();
+          else renderQuestStage();
+        } else {
+          state.locked = true;
+          $("quest-feedback").textContent = currentCopy.questWrong;
+          window.setTimeout(() => {
+            if (questState !== state) return;
+            state.flipped = [];
+            state.locked = false;
+            renderQuestStage();
+          }, 850);
+        }
+      }
+      return;
+    }
+
+    if (action === "sequence-demo") {
+      playSequenceDemo();
+      return;
+    }
+
+    if (action === "sequence") {
+      const index = Number(value);
+      const expected = data.target[state.picked.length];
+      if (index === expected) {
+        state.picked.push(index);
+        $("quest-feedback").textContent = "";
+        if (state.picked.length === data.target.length) completeQuest();
+        else renderQuestStage();
+      } else {
+        state.picked = [];
+        $("quest-feedback").textContent = currentCopy.questWrong;
+        renderQuestStage();
+      }
+      return;
+    }
+
+    if (action === "dial-demo") {
+      playDialReference();
+      return;
+    }
+
+    if (action === "dial") {
+      const [index, delta] = value.split(":").map(Number);
+      state.values[index] = Math.max(0, Math.min(data.max - 1, state.values[index] + delta));
+      playControlTone(index, state.values[index]);
       $("quest-feedback").textContent = "";
-      questProgress(state.selected.length, state.required);
       renderQuestStage();
       return;
     }
-    if (action === "mode") {
-      state.mode = button.dataset.questValue;
+
+    if (action === "cipher") {
+      const [index, digit] = value.split(":").map(Number);
+      state.values[index] = digit;
+      $("quest-feedback").textContent = "";
       renderQuestStage();
-      $("quest-feedback").textContent = currentCopy.questModeChosen;
       return;
     }
-    if (action === "demo") {
+
+    if (action === "rotate") {
+      const index = Number(value);
+      state.values[index] = (state.values[index] + 1) % 4;
+      $("quest-feedback").textContent = "";
+      renderQuestStage();
+      return;
+    }
+
+    if (action === "stack") {
+      const [position, direction] = value.split(":").map(Number);
+      const next = position + direction;
+      if (next < 0 || next >= state.order.length) return;
+      [state.order[position], state.order[next]] = [state.order[next], state.order[position]];
+      $("quest-feedback").textContent = "";
+      renderQuestStage();
+      return;
+    }
+
+    if (action === "rhythm-demo") {
       playQuestSignal();
       return;
     }
-  }
 
-  function questProgress(current, total) {
-    $("quest-feedback").textContent =
-      currentCopy.questProgress + " / " + current + " — " + total;
+    if (action === "rhythm") {
+      const index = Number(value);
+      const expected = data.target[state.steps.length];
+      if (index === expected) {
+        state.steps.push(index);
+        $("quest-feedback").textContent = "";
+        playQuestTone(index);
+        if (state.steps.length === data.target.length) completeQuest();
+        else renderQuestStage();
+      } else {
+        state.steps = [];
+        $("quest-feedback").textContent = currentCopy.questWrong;
+        renderQuestStage();
+      }
+    }
   }
 
   $("quest-stage").addEventListener("click", handleQuestAction);
@@ -1044,7 +1093,7 @@
   });
   $("quest-check-button").addEventListener("click", checkQuestAnswer);
 
-  $("open-letter").addEventListener("click", () => {
+    $("open-letter").addEventListener("click", () => {
     $("letter-card").classList.add("is-open");
     $("letter-front").hidden = true;
     $("letter-inside").hidden = false;
