@@ -93,6 +93,10 @@
       questReferenceLabel: "ЭТАЛОН",
       questMoveUpLabel: "ВЫШЕ",
       questMoveDownLabel: "НИЖЕ",
+      questBlockedLabel: "ЗАКРЫТЫЙ УЗЕЛ",
+      questRotateLabel: "ПОВЕРНУТЬ",
+      questDecreaseLabel: "УМЕНЬШИТЬ",
+      questIncreaseLabel: "УВЕЛИЧИТЬ",
       questInstructions: {
         path: "Нажимай точки по очереди, не перескакивая через шаги.",
         memory:
@@ -189,6 +193,10 @@
       questReferenceLabel: "ЕТАЛОН",
       questMoveUpLabel: "ВИЩЕ",
       questMoveDownLabel: "НИЖЧЕ",
+      questBlockedLabel: "ЗАКРИТИЙ ВУЗОЛ",
+      questRotateLabel: "ПОВЕРНУТИ",
+      questDecreaseLabel: "ЗМЕНШИТИ",
+      questIncreaseLabel: "ЗБІЛЬШИТИ",
       questInstructions: {
         path: "Натискай точки по черзі, не пропускаючи кроків.",
         memory:
@@ -284,6 +292,10 @@
       questReferenceLabel: "REFERENCE",
       questMoveUpLabel: "MOVE UP",
       questMoveDownLabel: "MOVE DOWN",
+      questBlockedLabel: "BLOCKED NODE",
+      questRotateLabel: "ROTATE",
+      questDecreaseLabel: "DECREASE",
+      questIncreaseLabel: "INCREASE",
       questInstructions: {
         path: "Select the points in order without skipping a step.",
         memory:
@@ -378,6 +390,10 @@
       questReferenceLabel: "MALLI",
       questMoveUpLabel: "YLÄSH",
       questMoveDownLabel: "ALASH",
+      questBlockedLabel: "SULJETTU KOHTU",
+      questRotateLabel: "PYÖRITÄ",
+      questDecreaseLabel: "PIENENNÄ",
+      questIncreaseLabel: "SUURENNA",
       questInstructions: {
         path: "Paina kohtii järjestykses, älä jätä askelta väliin.",
         memory:
@@ -657,7 +673,12 @@
         }
         const button = questButton(label, "grid", i, disabledCell ? "is-blocked" : "");
         button.classList.toggle("is-selected", selected);
-        button.setAttribute("aria-label", currentCopy.questPointLabel + " " + (i + 1));
+        button.setAttribute(
+          "aria-label",
+          disabledCell
+            ? currentCopy.questBlockedLabel + " " + (i + 1)
+            : currentCopy.questPointLabel + " " + (i + 1),
+        );
         button.disabled = state.completed || state.locked || disabledCell || (state.type === "path" && selected);
         grid.append(button);
       }
@@ -720,6 +741,8 @@
         const controls = questNode("div", "quest-counter-controls");
         const minus = questButton("−", "dial", index + ":-1");
         const plus = questButton("+", "dial", index + ":1");
+        minus.setAttribute("aria-label", currentCopy.questDecreaseLabel + " " + labels[index]);
+        plus.setAttribute("aria-label", currentCopy.questIncreaseLabel + " " + labels[index]);
         minus.disabled = state.completed || state.demoPlaying || value <= 0;
         plus.disabled = state.completed || state.demoPlaying || value >= data.max - 1;
         controls.append(minus, plus);
@@ -769,6 +792,7 @@
         const currentMark = questNode("span", "quest-registration-mark", mark);
         currentMark.style.transform = "rotate(" + state.values[index] * 90 + "deg)";
         control.append(currentMark);
+        control.setAttribute("aria-label", currentCopy.questRotateLabel + " " + labels[index]);
         control.disabled = state.completed;
         card.append(guide, control, questNode("small", "quest-counter-label", labels[index]));
         group.append(card);
@@ -787,6 +811,8 @@
         const controls = questNode("div", "quest-stack-controls");
         const up = questButton("↑", "stack", position + ":-1", "quest-stack-move");
         const down = questButton("↓", "stack", position + ":1", "quest-stack-move");
+        up.setAttribute("aria-label", currentCopy.questMoveUpLabel + " " + labels[layerIndex]);
+        down.setAttribute("aria-label", currentCopy.questMoveDownLabel + " " + labels[layerIndex]);
         up.disabled = state.completed || position === 0;
         down.disabled = state.completed || position === state.order.length - 1;
         controls.append(up, down);
