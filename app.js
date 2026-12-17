@@ -414,11 +414,14 @@
     }
 
     if (quest.type === "rhythm") {
+      const demo = questButton(currentCopy.questPlaySignalLabel, "rhythm-demo", "play", "quest-demo");
+      demo.disabled = state.completed || state.demoPlaying;
+      stage.append(demo);
       const pads = questNode("div", "quest-pad-grid");
       for (let i = 0; i < 4; i++) {
         const button = questButton(String(i + 1), "rhythm", i);
-        button.classList.toggle("is-selected", state.steps.length > 0 && state.steps[state.steps.length - 1] === i);
-        button.disabled = state.completed || state.locked;
+        button.classList.toggle("is-selected", state.demoAt === i || (state.steps.length > 0 && state.steps[state.steps.length - 1] === i));
+        button.disabled = state.completed || state.locked || state.demoPlaying;
         pads.append(button);
       }
       stage.append(pads);
@@ -491,7 +494,12 @@
     const state = questState;
     const quest = state.quest;
     const value = button.dataset.questValue;
-    if (button.dataset.questAction === "rhythm-demo") {\n      playQuestSignal();\n      return;\n    }\n\n    if (button.dataset.questAction === "grid") {
+    if (button.dataset.questAction === "rhythm-demo") {
+      playQuestSignal();
+      return;
+    }
+
+    if (button.dataset.questAction === "grid") {
       const index = Number(value);
       if (quest.type === "path") {
         const expected = quest.target[state.path.length];
