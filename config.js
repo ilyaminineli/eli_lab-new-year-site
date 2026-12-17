@@ -821,10 +821,10 @@ window.NEW_YEAR_CONFIG = {
           "krl": "Kolme painomuodon kerrosta on siirtyny. Pyöritä matriisii, jälkii da elettä, kunnes merkit sopietah."
         },
         "hint": {
-          "ru": "Каждый слой поворачивается отдельно. Сверяй направление его контрольной метки с образцом.",
-          "uk": "Кожен шар повертається окремо. Звіряй напрямок його контрольної мітки зі зразком.",
-          "en": "Each layer rotates independently. Compare the direction of its registration mark with the guide.",
-          "krl": "Jokahine kerros pyörii erikseh. Vertaa sen merkkii mallih."
+          "ru": "Сравнивай каждый вращающийся знак с контрольным образцом над ним. Один шаг — четверть оборота.",
+          "uk": "Порівнюй кожен знак, що обертається, зі зразком над ним. Один крок — чверть оберту.",
+          "en": "Compare each rotating mark with the reference above it. Each step is a quarter turn.",
+          "krl": "Vertaa jokahine pyörivä merkkii sen yläpuolel olevah mallih. Yks askel on neljänneskierros."
         },
         "success": {
           "ru": "Объект готов. В игровой комнате правила можно менять.",
@@ -885,10 +885,10 @@ window.NEW_YEAR_CONFIG = {
           "krl": "Pyöritä jokahine painokerros neljänneksen, vertaile sen merkkii mallimerkih."
         },
         "hint": {
-          "ru": "Каждый слой поворачивается отдельно. Сверяй направление его контрольной метки с образцом.",
-          "uk": "Кожен шар повертається окремо. Звіряй напрямок його контрольної мітки зі зразком.",
-          "en": "Each layer rotates independently. Compare the direction of its registration mark with the guide.",
-          "krl": "Jokahine kerros pyörii erikseh. Vertaa sen merkkii mallih."
+          "ru": "Сравнивай каждый вращающийся знак с контрольным образцом над ним. Один шаг — четверть оборота.",
+          "uk": "Порівнюй кожен знак, що обертається, зі зразком над ним. Один крок — чверть оберту.",
+          "en": "Compare each rotating mark with the reference above it. Each step is a quarter turn.",
+          "krl": "Vertaa jokahine pyörivä merkkii sen yläpuolel olevah mallih. Yks askel on neljänneskierros."
         }
       }
     },
@@ -1164,10 +1164,10 @@ window.NEW_YEAR_CONFIG = {
           "krl": "Yhteises talvikortis on viiden kohtun merkki. Löyä sen symmetrine muoto da avaa viesti kaikile."
         },
         "hint": {
-          "ru": "Пять выбранных точек образуют симметричную фигуру вокруг центра. Проверь диагонали и боковые точки.",
-          "uk": "П'ять обраних точок утворюють симетричну фігуру навколо центру. Перевір діагоналі й бічні точки.",
-          "en": "The five selected points form a symmetrical shape around the centre. Check the diagonals and side points.",
-          "krl": "Viisi valittuu kohtuu tekevät symmetrisen muodon keskuksen ympäri. Tarkista lävistäjät da sivukohat."
+          "ru": "Пять точек распределены симметрично по вертикальной и горизонтальной осям. Центральная клетка поможет проверить рисунок.",
+          "uk": "П'ять точок розташовані симетрично вздовж вертикальної та горизонтальної осей. Центральна клітинка допоможе перевірити візерунок.",
+          "en": "The five points are symmetric across the vertical and horizontal axes. Use the centre cell to check the pattern.",
+          "krl": "Viisi kohtuu ollah symmetrisesti pysty- da vaakasuorahakseleil. Keskiruutu auttau tarkistamah kuvion."
         },
         "success": {
           "ru": "Открытка готова. С Новым годом!",
@@ -1198,10 +1198,10 @@ window.NEW_YEAR_CONFIG = {
           "krl": "Valitse kohat, joista symmetrine kuvio syntyy. Valintua voijah muuttua enne tarkistusta."
         },
         "hint": {
-          "ru": "Пять выбранных точек образуют симметричную фигуру вокруг центра. Проверь диагонали и боковые точки.",
-          "uk": "П'ять обраних точок утворюють симетричну фігуру навколо центру. Перевір діагоналі й бічні точки.",
-          "en": "The five selected points form a symmetrical shape around the centre. Check the diagonals and side points.",
-          "krl": "Viisi valittuu kohtuu tekevät symmetrisen muodon keskuksen ympäri. Tarkista lävistäjät da sivukohat."
+          "ru": "Пять точек распределены симметрично по вертикальной и горизонтальной осям. Центральная клетка поможет проверить рисунок.",
+          "uk": "П'ять точок розташовані симетрично вздовж вертикальної та горизонтальної осей. Центральна клітинка допоможе перевірити візерунок.",
+          "en": "The five points are symmetric across the vertical and horizontal axes. Use the centre cell to check the pattern.",
+          "krl": "Viisi kohtuu ollah symmetrisesti pysty- da vaakasuorahakseleil. Keskiruutu auttau tarkistamah kuvion."
         }
       }
     }
