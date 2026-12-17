@@ -24,7 +24,7 @@
       letterIndex:"01 / ТВОЁ ПИСЬМО", letterEyebrow:"ЛИЧНОЕ СООБЩЕНИЕ", letterFront:"ОДНО НЕБОЛЬШОЕ ПИСЬМО",
       letterTitle:"Для тебя.", letterCopy:"Внутри кое-что хорошее.", open:"ОТКРЫТЬ ПИСЬМО",
       close:"СЛОЖИТЬ ПИСЬМО", wishCopy:"Загадай желание. Оно останется только твоим.", wish:"ЗАГАДАТЬ ЖЕЛАНИЕ",
-      wishDone:"ЖЕЛАНИЕ ОТПРАВЛЕНО", timerIndex:"02 / ОБЩИЙ МОМЕНТ", timerEyebrow:"ТВОЙ НОВЫЙ ГОД",
+      wishDone:"ЖЕЛАНИЕ ОТПРАВЛЕНО", timerIndex:"03 / ОБЩИЙ МОМЕНТ", timerEyebrow:"ТВОЙ НОВЫЙ ГОД",
       timerTitle:"Мы почти у цели.", zone:"ЧАСОВОЙ ПОЯС", days:"ДНЕЙ", hours:"ЧАСОВ", minutes:"МИНУТ", seconds:"СЕКУНД",
       locked:"ДОСТУП К ВИДЕО ЗАКРЫТ", ready:"ДОСТУП К ВИДЕО ОТКРЫТ", release:"ОТКРЫТИЕ",
       videoLocked:"ВИДЕО ПОКА ЗАКРЫТО", videoReady:"ВОЙТИ В НОВОГОДНЮЮ ТРАНСЛЯЦИЮ",
@@ -34,7 +34,9 @@
       footer:"СДЕЛАНО НА РАССТОЯНИИ", change:"СМЕНИТЬ ПОЛУЧАТЕЛЯ",
       countdownBefore:"Мы почти у цели.", countdownOpen:"Пора встречать Новый год.", countdownAfter:"С Новым годом! Пусть он будет хорошим.",
       local:"МЕСТНОЕ ВРЕМЯ", publicTitle:"С Новым<br>годом!", publicSubtitle:"Открытое поздравление для всех, кто оказался здесь.",
-      publicMessageTitle:"С Новым 2027 годом!"
+      publicMessageTitle:"С Новым 2027 годом!",
+      questIndex:"02 / ТВОЙ МАЛЕНЬКИЙ КВЕСТ", questEyebrow:"ПЕРСОНАЛЬНОЕ ЗАДАНИЕ", questHintLabel:"ПОДСКАЗКА", questHideHintLabel:"СКРЫТЬ ПОДСКАЗКУ", questResetLabel:"НАЧАТЬ ЗАНОВО", questCheckLabel:"ПРОВЕРИТЬ", questRewardLabel:"ТВОЙ ЗНАК 2027", questWrong:"Пока не совпало. Попробуй ещё раз.", questProgress:"ПРОГРЕСС",
+      questInstructions:{path:"Нажимай точки по очереди, не перескакивая через шаги.",memory:"Открывай по две карточки и запоминай, где спрятаны одинаковые символы.",order:"Выбирай символы в правильном порядке. Ошибка сбросит текущую последовательность.",pattern:"Отметь нужные точки на сетке, затем нажми «Проверить».",dial:"Меняй значения регуляторов кнопками − и +, затем проверь результат.",cipher:"Сопоставь символы с числами в ключе и выбери четыре цифры по порядку.",gears:"Нажимай на шестерёнки, чтобы поворачивать их на четверть оборота.",balance:"Распредели искры между тремя фонарями кнопками − и +, затем проверь сумму.",rhythm:"Повтори последовательность, нажимая четыре пронумерованные площадки."}
     },
     uk: {
       header:"ЗИМОВІ ЛИСТИ", back:"ДО ВИБОРУ", private:"ОСОБИСТЕ ПРИВІТАННЯ",
@@ -45,7 +47,7 @@
       letterIndex:"01 / ТВІЙ ЛИСТ", letterEyebrow:"ОСОБИСТЕ ПОВІДОМЛЕННЯ", letterFront:"ОДИН НЕВЕЛИКИЙ ЛИСТ",
       letterTitle:"Для тебе.", letterCopy:"Усередині є дещо хороше.", open:"ВІДКРИТИ ЛИСТ",
       close:"СКЛАСТИ ЛИСТ", wishCopy:"Загадай бажання. Воно залишиться тільки твоїм.", wish:"ЗАГАДАТИ БАЖАННЯ",
-      wishDone:"БАЖАННЯ ВІДПРАВЛЕНО", timerIndex:"02 / СПІЛЬНА МИТЬ", timerEyebrow:"ТВІЙ НОВИЙ РІК",
+      wishDone:"БАЖАННЯ ВІДПРАВЛЕНО", timerIndex:"03 / СПІЛЬНА МИТЬ", timerEyebrow:"ТВІЙ НОВИЙ РІК",
       timerTitle:"Ми вже майже там.", zone:"ЧАСОВИЙ ПОЯС", days:"ДНІВ", hours:"ГОДИН", minutes:"ХВИЛИН", seconds:"СЕКУНД",
       locked:"ДОСТУП ДО ВІДЕО ЗАКРИТО", ready:"ДОСТУП ДО ВІДЕО ВІДКРИТО", release:"ВІДКРИТТЯ",
       videoLocked:"ВІДЕО ПОКИ ЗАКРИТЕ", videoReady:"УВІЙТИ В НОВОРІЧНУ ТРАНСЛЯЦІЮ",
@@ -55,7 +57,9 @@
       footer:"СТВОРЕНО НА ВІДСТАНІ", change:"ЗМІНИТИ ОТРИМУВАЧА",
       countdownBefore:"Ми вже майже там.", countdownOpen:"Час зустрічати Новий рік.", countdownAfter:"З Новим роком! Нехай він буде добрим.",
       local:"МІСЦЕВИЙ ЧАС", publicTitle:"З Новим<br>роком!", publicSubtitle:"Відкрите привітання для всіх, хто опинився тут.",
-      publicMessageTitle:"З Новим 2027 роком!"
+      publicMessageTitle:"З Новим 2027 роком!",
+      questIndex:"02 / ТВІЙ НЕВЕЛИКИЙ КВЕСТ", questEyebrow:"ОСОБИСТЕ ЗАВДАННЯ", questHintLabel:"ПІДКАЗКА", questHideHintLabel:"СХОВАТИ ПІДКАЗКУ", questResetLabel:"ПОЧАТИ ЗНОВУ", questCheckLabel:"ПЕРЕВІРИТИ", questRewardLabel:"ТВІЙ ЗНАК 2027", questWrong:"Поки не збіглося. Спробуй ще раз.", questProgress:"ПРОГРЕС",
+      questInstructions:{path:"Натискай точки по черзі, не пропускаючи кроків.",memory:"Відкривай по дві картки й запам'ятовуй, де сховані однакові символи.",order:"Обирай символи в правильному порядку. Помилка скине поточну послідовність.",pattern:"Познач потрібні точки на сітці, потім натисни «Перевірити».",dial:"Змінюй значення регуляторів кнопками − і +, потім перевір результат.",cipher:"Зістав символи з числами в ключі та обери чотири цифри по черзі.",gears:"Натискай на шестерні, щоб повертати їх на чверть оберту.",balance:"Розподіли іскри між трьома ліхтарями кнопками − і +, потім перевір суму.",rhythm:"Повтори послідовність, натискаючи чотири пронумеровані майданчики."}
     },
     en: {
       header:"WINTER LETTERS", back:"BACK TO SELECTION", private:"PRIVATE GREETING",
@@ -66,7 +70,7 @@
       letterIndex:"01 / YOUR LETTER", letterEyebrow:"A PERSONAL MESSAGE", letterFront:"A LITTLE LETTER FOR YOU",
       letterTitle:"Just for you.", letterCopy:"There's something good inside.", open:"OPEN THE LETTER",
       close:"FOLD THE LETTER", wishCopy:"Make a wish. Keep it close.", wish:"MAKE A WISH",
-      wishDone:"WISH SENT", timerIndex:"02 / ONE SHARED MOMENT", timerEyebrow:"YOUR LOCAL NEW YEAR",
+      wishDone:"WISH SENT", timerIndex:"03 / ONE SHARED MOMENT", timerEyebrow:"YOUR LOCAL NEW YEAR",
       timerTitle:"We're almost there.", zone:"TIME ZONE", days:"DAYS", hours:"HOURS", minutes:"MINUTES", seconds:"SECONDS",
       locked:"VIDEO ACCESS LOCKED", ready:"VIDEO ACCESS OPEN", release:"RELEASE",
       videoLocked:"THE VIDEO IS NOT OPEN YET", videoReady:"ENTER THE NEW YEAR BROADCAST",
@@ -76,7 +80,9 @@
       footer:"MADE ACROSS TIME ZONES", change:"CHANGE RECIPIENT",
       countdownBefore:"We're almost there.", countdownOpen:"It's almost time to celebrate.", countdownAfter:"Happy New Year. May it be a good one.",
       local:"LOCAL TIME", publicTitle:"A happy<br>new year!", publicSubtitle:"An open greeting for everyone who found their way here.",
-      publicMessageTitle:"Happy New Year 2027!"
+      publicMessageTitle:"Happy New Year 2027!",
+      questIndex:"02 / YOUR LITTLE QUEST", questEyebrow:"A PERSONAL CHALLENGE", questHintLabel:"SHOW A HINT", questHideHintLabel:"HIDE THE HINT", questResetLabel:"START AGAIN", questCheckLabel:"CHECK", questRewardLabel:"YOUR 2027 MARK", questWrong:"Not quite. Give it another try.", questProgress:"PROGRESS",
+      questInstructions:{path:"Select the points in order without skipping a step.",memory:"Turn over two cards at a time and remember where each symbol appears.",order:"Choose the symbols in the correct order. A wrong choice resets the sequence.",pattern:"Select the required points on the grid, then check your answer.",dial:"Adjust each dial with − and +, then check the result.",cipher:"Match the symbols to the numbers in the key and enter the four digits in order.",gears:"Tap the gears to rotate them by a quarter turn.",balance:"Distribute the sparks among the three lanterns with − and +, then check the total.",rhythm:"Repeat the pattern by tapping the four numbered pads."}
     },
     krl: {
       header:"TALVIKIRJUT", back:"TAKAZ VALINTAH", private:"OMA TERVEHYS",
@@ -87,7 +93,7 @@
       letterIndex:"01 / SINUN KIRJU", letterEyebrow:"OMA VIESTI", letterFront:"YKS PIENI KIRJU",
       letterTitle:"Sinule.", letterCopy:"Kirjus on jotai hyvyy.", open:"AVA KIRJU",
       close:"SULJE KIRJU", wishCopy:"Toivo ykši toivomus. Pidä se iččelläs.", wish:"TOIVO",
-      wishDone:"TOIVOMUS ON LÄHETETTY", timerIndex:"02 / YHTEINE HETKI", timerEyebrow:"SINUN UUZ VUOSI",
+      wishDone:"TOIVOMUS ON LÄHETETTY", timerIndex:"03 / YHTEINE HETKI", timerEyebrow:"SINUN UUZ VUOSI",
       timerTitle:"Myö ollah jo likel.", zone:"AIKAVYÖHYKE", days:"PÄIVÄÄ", hours:"TUNNIT", minutes:"MINUUTIT", seconds:"SEKUNDAT",
       locked:"VIDEO EI OLE VIE AUKI", ready:"VIDEO ON AUKI", release:"AVAUTUMINEN",
       videoLocked:"VIDEO ON VIELÄ SULJETTU", videoReady:"MÄNE UUVVEN VUODEN LÄHETYKSEH",
@@ -97,7 +103,9 @@
       footer:"TEHTY LOITTONA", change:"VAIHDA KIRJUN SAAJUA",
       countdownBefore:"Uuz vuosi on jo likel.", countdownOpen:"Nyt on aigu pruazniekah!", countdownAfter:"Hyviä Uuttu Vuottu! Olgah se hyvä.",
       local:"PAIKALLINE AIKU", publicTitle:"Hyviä<br>Uuttu Vuottu!", publicSubtitle:"Avoin tervehys kaikile, kudai löysi tie tänne.",
-      publicMessageTitle:"Hyviä Uuttu Vuottu 2027!"
+      publicMessageTitle:"Hyviä Uuttu Vuottu 2027!",
+      questIndex:"02 / SINUN PIENI TEHTÄVY", questEyebrow:"OMA TEHTÄVY", questHintLabel:"VIHJE", questHideHintLabel:"PEITÄ VIHJE", questResetLabel:"ALOITA UUDESTAH", questCheckLabel:"TARKISTA", questRewardLabel:"SINUN VUODEN 2027 MERKKI", questWrong:"Ei vie oigein. Koeta uvvessah.", questProgress:"EDISTYS",
+      questInstructions:{path:"Paina kohtii järjestykses, älä jätä askelta väliin.",memory:"Ava kaksi korttii kerral da muista, missä samanlaiset merkit ollah.",order:"Valiče merkit oigehas järjestykses. Väärä valinta alottaa järjestyksen uvvessah.",pattern:"Merkitse tarpelliset kohat ruudos da tarkista vastaus.",dial:"Säädä nupit − da + painikkeil, sit tarkista tulos.",cipher:"Yhdistä merkit numeroloih taulukos da valiče neljä numerua järjestykses.",gears:"Paina rattahia, jotta pyörität niit neljänneksen.",balance:"Jua kipunat kolmen lyhtyn kesken − da + painikkeil, sit tarkista yhtehmäärä.",rhythm:"Toista järjestys painamal neljä numeruallista painiketta."}
     }
   };
 
@@ -106,6 +114,7 @@
   let currentCopy = copy.ru;
   let tickTimer = null;
   let wishSent = false;
+  let questState = null;
 
   const gate = $("gate-screen");
   const pinScreen = $("pin-screen");
@@ -218,10 +227,356 @@
     $("letter-inside").hidden = true;
     const zone = person ? person.timeZone : config.publicTimeZone;
     const place = person ? person.location : (currentLanguage === "en" ? "EVERYWHERE" : currentLanguage === "uk" ? "УСЮДИ" : "ДЛЯ ВСЕХ");
+    setupQuest(key);
     setupClock(zone, place);
     showScreen("experience");
     $("header-state").textContent = currentCopy.header;
   }
+
+
+  function questText(value) {
+    return value && (value[currentLanguage] || value.ru || value.en) || "";
+  }
+
+  function questNode(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function questButton(label, action, value, className) {
+    const button = questNode("button", className || "", label);
+    button.type = "button";
+    button.dataset.questAction = action;
+    if (value !== undefined && value !== null) button.dataset.questValue = String(value);
+    return button;
+  }
+
+  function shuffleQuestCards(items) {
+    const result = items.slice();
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function setupQuest(key) {
+    const quest = config.quests[key] || config.quests.public;
+    const state = { key, quest, completed: false, hintVisible: false, locked: false };
+    switch (quest.type) {
+      case "path": state.path = []; break;
+      case "memory":
+        state.cards = shuffleQuestCards(["✦", "✦", "❄", "❄", "☾", "☾", "✳", "✳"]);
+        state.flipped = [];
+        state.matched = [];
+        break;
+      case "order": state.picked = []; break;
+      case "pattern": state.selected = []; break;
+      case "dial": state.values = quest.initial.slice(); break;
+      case "cipher": state.values = quest.code.map(() => null); break;
+      case "gears": state.values = quest.initial.slice(); break;
+      case "balance": state.values = [0, 0, 0]; break;
+      case "rhythm": state.steps = []; break;
+    }
+    questState = state;
+    $("quest-index").textContent = currentCopy.questIndex;
+    $("quest-eyebrow").textContent = currentCopy.questEyebrow;
+    $("quest-title").textContent = questText(quest.title);
+    $("quest-intro").textContent = questText(quest.intro);
+    $("quest-instruction").textContent = currentCopy.questInstructions[quest.type] || "";
+    $("quest-hint-text").textContent = questText(quest.hint);
+    $("quest-hint-text").hidden = true;
+    $("quest-hint-button").textContent = currentCopy.questHintLabel;
+    $("quest-reset-button").textContent = currentCopy.questResetLabel;
+    $("quest-check-button").textContent = currentCopy.questCheckLabel + " ↗";
+    $("quest-check-button").hidden = !["pattern", "dial", "cipher", "gears", "balance"].includes(quest.type);
+    $("quest-feedback").textContent = "";
+    $("quest-reward").hidden = true;
+    $("quest-reward-icon").textContent = quest.reward;
+    $("quest-reward-label").textContent = currentCopy.questRewardLabel;
+    $("quest-reward-title").textContent = questText(quest.rewardTitle);
+    renderQuestStage();
+  }
+
+  function renderQuestStage() {
+    if (!questState) return;
+    const state = questState;
+    const quest = state.quest;
+    const stage = $("quest-stage");
+    stage.replaceChildren();
+
+    if (quest.type === "path" || quest.type === "pattern") {
+      const grid = questNode("div", "quest-grid");
+      for (let i = 0; i < 9; i++) {
+        const selected = quest.type === "path" ? state.path.includes(i) : state.selected.includes(i);
+        const label = quest.type === "path"
+          ? (selected ? String(state.path.indexOf(i) + 1) : (i === quest.target[0] ? "A" : i === quest.target[quest.target.length - 1] ? "✦" : "·"))
+          : (selected ? "✦" : "·");
+        const button = questButton(label, "grid", i);
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-label", "Point " + (i + 1) + (selected ? ", selected" : ""));
+        button.disabled = state.completed || state.locked || (quest.type === "path" && selected);
+        grid.append(button);
+      }
+      stage.append(grid);
+      return;
+    }
+
+    if (quest.type === "memory") {
+      const grid = questNode("div", "quest-memory-grid");
+      state.cards.forEach((symbol, index) => {
+        const open = state.flipped.includes(index) || state.matched.includes(index);
+        const button = questButton(open ? symbol : "✳", "memory", index);
+        button.classList.toggle("is-selected", state.flipped.includes(index));
+        button.classList.toggle("is-matched", state.matched.includes(index));
+        button.setAttribute("aria-label", open ? symbol : "Hidden card " + (index + 1));
+        button.disabled = state.completed || state.locked || state.matched.includes(index) || state.flipped.includes(index);
+        grid.append(button);
+      });
+      stage.append(grid);
+      return;
+    }
+
+    if (quest.type === "order") {
+      const row = questNode("div", "quest-symbols");
+      quest.symbols.forEach((symbol, index) => {
+        const selectedAt = state.picked.indexOf(index);
+        const button = questButton(selectedAt >= 0 ? String(selectedAt + 1) : symbol, "order", index);
+        button.classList.toggle("is-selected", selectedAt >= 0);
+        button.disabled = state.completed || selectedAt >= 0;
+        row.append(button);
+      });
+      stage.append(row);
+      return;
+    }
+
+    if (quest.type === "dial" || quest.type === "balance") {
+      const group = questNode("div", "quest-counters");
+      state.values.forEach((value, index) => {
+        const counter = questNode("div", "quest-counter");
+        counter.append(questNode("small", "quest-counter-label", quest.type === "dial" ? "FREQUENCY " + (index + 1) : "LANTERN " + (index + 1)));
+        counter.append(questNode("strong", "quest-counter-value", value));
+        const controls = questNode("div", "quest-counter-controls");
+        const minus = questButton("−", quest.type, index + ":-1");
+        const plus = questButton("+", quest.type, index + ":1");
+        minus.disabled = state.completed || value <= 0;
+        plus.disabled = state.completed || value >= (quest.type === "dial" ? quest.max : quest.max);
+        controls.append(minus, plus);
+        counter.append(controls);
+        group.append(counter);
+      });
+      stage.append(group);
+      return;
+    }
+
+    if (quest.type === "cipher") {
+      const key = questNode("div", "quest-key");
+      quest.key.forEach(([symbol, digit]) => key.append(questNode("span", "", symbol + " = " + digit)));
+      stage.append(key);
+      const message = questNode("div", "quest-code");
+      quest.code.forEach(symbol => message.append(questNode("span", "", symbol)));
+      stage.append(message);
+      const rows = questNode("div", "quest-symbols");
+      quest.code.forEach((symbol, index) => {
+        const row = questNode("div", "quest-code-row");
+        row.append(questNode("small", "quest-counter-label", symbol));
+        const options = questNode("div", "quest-counter-controls");
+        [1, 2, 3, 4].forEach(digit => {
+          const button = questButton(state.values[index] === digit ? "✓" : String(digit), "cipher", index + ":" + digit);
+          button.classList.toggle("is-selected", state.values[index] === digit);
+          button.disabled = state.completed;
+          options.append(button);
+        });
+        row.append(options);
+        rows.append(row);
+      });
+      stage.append(rows);
+      return;
+    }
+
+    if (quest.type === "gears") {
+      const group = questNode("div", "quest-counters");
+      state.values.forEach((value, index) => {
+        const gear = questNode("div", "quest-gear");
+        const mark = questNode("div", "quest-gear-mark", "⚙");
+        mark.style.transform = "rotate(" + value * 90 + "deg)";
+        const button = questButton("", "gear", index, "quest-dial");
+        button.append(mark);
+        button.disabled = state.completed;
+        gear.append(button, questNode("small", "quest-counter-label", "GEAR " + (index + 1)));
+        group.append(gear);
+      });
+      stage.append(group);
+      return;
+    }
+
+    if (quest.type === "rhythm") {
+      const pads = questNode("div", "quest-pad-grid");
+      for (let i = 0; i < 4; i++) {
+        const button = questButton(String(i + 1), "rhythm", i);
+        button.classList.toggle("is-selected", state.steps.length > 0 && state.steps[state.steps.length - 1] === i);
+        button.disabled = state.completed || state.locked;
+        pads.append(button);
+      }
+      stage.append(pads);
+    }
+  }
+
+  function questProgress(current, total) {
+    $("quest-feedback").textContent = currentCopy.questProgress + " / " + current + " — " + total;
+  }
+
+  function completeQuest() {
+    if (!questState || questState.completed) return;
+    const state = questState;
+    state.completed = true;
+    $("quest-feedback").textContent = questText(state.quest.success);
+    $("quest-reward-icon").textContent = state.quest.reward;
+    $("quest-reward-title").textContent = questText(state.quest.rewardTitle);
+    $("quest-reward").hidden = false;
+    $("quest-check-button").hidden = true;
+    renderQuestStage();
+    playChime();
+  }
+
+  function checkQuestAnswer() {
+    if (!questState || questState.completed) return;
+    const state = questState;
+    const quest = state.quest;
+    const same = (a, b) => a.length === b.length && a.every((value, index) => value === b[index]);
+    let valid = false;
+    if (quest.type === "pattern") valid = same(state.selected.slice().sort((a, b) => a - b), quest.target.slice().sort((a, b) => a - b));
+    if (quest.type === "dial" || quest.type === "gears" || quest.type === "balance" || quest.type === "cipher") valid = same(state.values, quest.target);
+    if (valid) completeQuest();
+    else $("quest-feedback").textContent = currentCopy.questWrong;
+  }
+
+  function handleQuestAction(event) {
+    const button = event.target.closest("[data-quest-action]");
+    if (!button || !questState || questState.completed || button.disabled) return;
+    const state = questState;
+    const quest = state.quest;
+    const value = button.dataset.questValue;
+    if (button.dataset.questAction === "grid") {
+      const index = Number(value);
+      if (quest.type === "path") {
+        const expected = quest.target[state.path.length];
+        if (index === expected) {
+          state.path.push(index);
+          if (state.path.length === quest.target.length) completeQuest();
+          else questProgress(state.path.length, quest.target.length);
+        } else {
+          state.path = [];
+          $("quest-feedback").textContent = currentCopy.questWrong;
+        }
+      } else {
+        state.selected = state.selected.includes(index) ? state.selected.filter(item => item !== index) : state.selected.concat(index);
+        questProgress(state.selected.length, quest.target.length);
+      }
+      renderQuestStage();
+      return;
+    }
+
+    if (button.dataset.questAction === "memory") {
+      const index = Number(value);
+      if (state.locked || state.flipped.includes(index) || state.matched.includes(index)) return;
+      state.flipped.push(index);
+      renderQuestStage();
+      if (state.flipped.length === 2) {
+        const [first, second] = state.flipped;
+        if (state.cards[first] === state.cards[second]) {
+          state.matched.push(first, second);
+          state.flipped = [];
+          if (state.matched.length === state.cards.length) completeQuest();
+          else {
+            questProgress(state.matched.length / 2, state.cards.length / 2);
+            renderQuestStage();
+          }
+        } else {
+          state.locked = true;
+          $("quest-feedback").textContent = currentCopy.questWrong;
+          window.setTimeout(() => {
+            if (questState !== state) return;
+            state.flipped = [];
+            state.locked = false;
+            renderQuestStage();
+          }, 700);
+        }
+      }
+      return;
+    }
+
+    if (button.dataset.questAction === "order") {
+      const index = Number(value);
+      const expected = quest.target[state.picked.length];
+      if (index === expected) {
+        state.picked.push(index);
+        if (state.picked.length === quest.target.length) completeQuest();
+        else {
+          questProgress(state.picked.length, quest.target.length);
+          renderQuestStage();
+        }
+      } else {
+        state.picked = [];
+        $("quest-feedback").textContent = currentCopy.questWrong;
+        renderQuestStage();
+      }
+      return;
+    }
+
+    if (button.dataset.questAction === "dial" || button.dataset.questAction === "balance") {
+      const [index, delta] = value.split(":").map(Number);
+      const max = quest.max || 5;
+      state.values[index] = Math.max(0, Math.min(max, state.values[index] + delta));
+      renderQuestStage();
+      return;
+    }
+
+    if (button.dataset.questAction === "cipher") {
+      const [index, digit] = value.split(":").map(Number);
+      state.values[index] = digit;
+      renderQuestStage();
+      return;
+    }
+
+    if (button.dataset.questAction === "gear") {
+      const index = Number(value);
+      state.values[index] = (state.values[index] + 1) % 4;
+      renderQuestStage();
+      return;
+    }
+
+    if (button.dataset.questAction === "rhythm") {
+      const index = Number(value);
+      const expected = quest.target[state.steps.length];
+      if (index === expected) {
+        state.steps.push(index);
+        if (state.steps.length === quest.target.length) completeQuest();
+        else {
+          questProgress(state.steps.length, quest.target.length);
+          renderQuestStage();
+        }
+      } else {
+        state.steps = [];
+        $("quest-feedback").textContent = currentCopy.questWrong;
+        renderQuestStage();
+      }
+    }
+  }
+
+  $("quest-stage").addEventListener("click", handleQuestAction);
+  $("quest-hint-button").addEventListener("click", () => {
+    if (!questState || questState.completed) return;
+    questState.hintVisible = !questState.hintVisible;
+    $("quest-hint-text").hidden = !questState.hintVisible;
+    $("quest-hint-button").textContent = questState.hintVisible ? currentCopy.questHideHintLabel : currentCopy.questHintLabel;
+  });
+  $("quest-reset-button").addEventListener("click", () => {
+    if (questState && !questState.completed) setupQuest(questState.key);
+  });
+  $("quest-check-button").addEventListener("click", checkQuestAnswer);
 
   $("open-letter").addEventListener("click", () => {
     $("letter-card").classList.add("is-open");
