@@ -77,6 +77,27 @@
       countdownBefore:"We're almost there.", countdownOpen:"It's almost time to celebrate.", countdownAfter:"Happy New Year. May it be a good one.",
       local:"LOCAL TIME", publicTitle:"A happy<br>new year!", publicSubtitle:"An open greeting for everyone who found their way here.",
       publicMessageTitle:"Happy New Year 2027!"
+    },
+    krl: {
+      header:"TALVIKIRJUT", back:"TAKAZ VALINTAH", private:"OMA TERVEHYS",
+      pinCopy:"Kirjuta sinun neljä numerua, jotta avuat omua tervehysty.",
+      pinLabel:"PÄÄSYKOODI", submit:"AVA TERVEHYS", pinFoot:"Koodis on neljä numerua.",
+      wrong:"Koodi ei ole oigei. Koeta uvvessah.", title:"Hyviä<br>Uuttu Vuottu!", subtitle:"Tämä on pieni tervehys, kirjutettu erikse sinule.",
+      location:"POLNOČU SINUN PAIKAS", caption:"UUZI VUOSI ALGAU", scroll:"MÄNE ALASPÄI",
+      letterIndex:"01 / SINUN KIRJU", letterEyebrow:"OMA VIESTI", letterFront:"YKS PIENI KIRJU",
+      letterTitle:"Sinule.", letterCopy:"Kirjus on jotai hyvyy.", open:"AVA KIRJU",
+      close:"SULJE KIRJU", wishCopy:"Toivo ykši toivomus. Pidä se iččelläs.", wish:"TOIVO",
+      wishDone:"TOIVOMUS ON LÄHETETTY", timerIndex:"02 / YHTEINE HETKI", timerEyebrow:"SINUN UUZ VUOSI",
+      timerTitle:"Myö ollah jo likel.", zone:"AIKAVYÖHYKE", days:"PÄIVÄÄ", hours:"TUNNIT", minutes:"MINUUTIT", seconds:"SEKUNDAT",
+      locked:"VIDEO EI OLE VIE AUKI", ready:"VIDEO ON AUKI", release:"AVAUTUMINEN",
+      videoLocked:"VIDEO ON VIELÄ SULJETTU", videoReady:"MÄNE UUVVEN VUODEN LÄHETYKSEH",
+      videoMissing:"VIDEO-LINKKU PUUTTUU",
+      videoNote:"Video-linkku avautuu viisi minuttu enne puoliyötä sinun aikavyöhykkehes.",
+      videoMissingNote:"YouTube-linkku ei ole vie lisätty.",
+      footer:"TEHTY LOITTONA", change:"VAIHDA KIRJUN SAAJUA",
+      countdownBefore:"Uuz vuosi on jo likel.", countdownOpen:"Nyt on aigu pruazniekah!", countdownAfter:"Hyviä Uuttu Vuottu! Olgah se hyvä.",
+      local:"PAIKALLINE AIKU", publicTitle:"Hyviä<br>Uuttu Vuottu!", publicSubtitle:"Avoin tervehys kaikile, kudai löysi tie tänne.",
+      publicMessageTitle:"Hyviä Uuttu Vuottu 2027!"
     }
   };
 
@@ -100,7 +121,7 @@
   }
 
   function getLanguage(key) {
-    return key === "eric" ? "en" : key === "danilo" ? "uk" : "ru";
+    return key === "eric" ? "en" : key === "danilo" ? "uk" : key === "german" ? "krl" : "ru";
   }
 
   function openPin(key) {
@@ -163,7 +184,7 @@
     currentCopy = copy[currentLanguage] || copy.ru;
     document.documentElement.lang = currentLanguage;
     $("header-state").textContent = currentCopy.header;
-    $("recipient-label").textContent = person ? (currentLanguage === "en" ? "A LETTER FOR " : currentLanguage === "uk" ? "ЛИСТ ДЛЯ " : "ПИСЬМО ДЛЯ ") + person.name.toUpperCase() : "ОБЩЕЕ ПОЗДРАВЛЕНИЕ / 2027";
+    $("recipient-label").textContent = person ? (currentLanguage === "en" ? "A LETTER FOR " : currentLanguage === "uk" ? "ЛИСТ ДЛЯ " : currentLanguage === "krl" ? "KIRJU / " : "ПИСЬМО ДЛЯ ") + person.name.toUpperCase() : "ОБЩЕЕ ПОЗДРАВЛЕНИЕ / 2027";
     $("welcome-eyebrow").textContent = person ? person.eyebrow.toUpperCase() : config.publicGreeting.eyebrow.toUpperCase();
     $("welcome-title").innerHTML = currentCopy.title;
     $("welcome-subtitle").textContent = person ? currentCopy.subtitle : currentCopy.publicSubtitle;
@@ -256,9 +277,10 @@
 
   function setupClock(zone, place) {
     clearInterval(tickTimer);
+    const intlLanguage = currentLanguage === "krl" ? "en-GB" : currentLanguage;
     const target = localMidnightUtc(config.year, zone);
     const releaseAt = target - config.releaseAtLocalMidnightMinusMinutes * 60000;
-    const dateFmt = new Intl.DateTimeFormat(currentLanguage, {
+    const dateFmt = new Intl.DateTimeFormat(intlLanguage, {
       timeZone: zone, year:"numeric", month:"long", day:"numeric", hour:"2-digit", minute:"2-digit", hourCycle:"h23"
     });
     const timeFmt = new Intl.DateTimeFormat(currentLanguage, {
