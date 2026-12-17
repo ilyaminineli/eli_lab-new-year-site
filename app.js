@@ -82,7 +82,7 @@
       link.classList.add("is-locked");
       link.setAttribute("aria-disabled", "true");
       link.setAttribute("tabindex", "-1");
-      if (url === "https://www.youtube.com/" || !validUrl) link.removeAttribute("href");
+      if (!url || !validUrl) link.removeAttribute("href");
     } else {
       setText("countdown-heading", now < target ? "The signal is open." : "A new year has begun.");
       setText("release-status", "VIDEO ACCESS OPEN");
