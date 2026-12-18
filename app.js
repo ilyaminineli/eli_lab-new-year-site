@@ -448,7 +448,7 @@
     $("pin-title").textContent = person.name;
     $("pin-copy").textContent = currentCopy.pinCopy;
     $("pin-label").textContent = currentCopy.pinLabel;
-    $("pin-submit").innerHTML = currentCopy.submit + " <span>↗</span>";
+    $("pin-submit").innerHTML = currentCopy.submit + " <span>↗︎</span>";
     $("pin-footnote").textContent = currentCopy.pinFoot;
     $("back-to-chooser").innerHTML = "← <span>" + currentCopy.back + "</span>";
     $("pin-error").textContent = "";
@@ -526,7 +526,7 @@
     $("letter-front-label").textContent = currentCopy.letterFront;
     $("letter-front-title").textContent = currentCopy.letterTitle;
     $("letter-front-copy").textContent = currentCopy.letterCopy;
-    $("open-letter").innerHTML = currentCopy.open + " <span>↗</span>";
+    $("open-letter").innerHTML = currentCopy.open + " <span>↗︎</span>";
     $("close-letter").innerHTML = "← <span>" + currentCopy.close + "</span>";
     $("message-eyebrow").textContent = person
       ? person.eyebrow.toUpperCase()
@@ -640,7 +640,7 @@
     $("quest-hint-text").hidden = true;
     $("quest-hint-button").textContent = currentCopy.questHintLabel;
     $("quest-reset-button").textContent = currentCopy.questResetLabel;
-    $("quest-check-button").textContent = currentCopy.questCheckLabel + " ↗";
+    $("quest-check-button").textContent = currentCopy.questCheckLabel + " ↗︎";
     $("quest-check-button").hidden = ![
       "pattern",
       "dial",
@@ -677,7 +677,7 @@
         let label = selected
           ? state.type === "path"
             ? String(state.path.indexOf(i) + 1)
-            : "✦"
+            : "✦︎"
           : "·";
         if (state.type === "path" && !selected) {
           if (disabledCell) label = "×";
@@ -872,7 +872,7 @@
             currentCopy.questReferenceLabel || "REFERENCE",
           ),
         );
-        const guideMark = questNode("span", "quest-registration-mark", "↗");
+        const guideMark = questNode("span", "quest-registration-mark", "↗︎");
         guideMark.style.transform =
           "rotate(" + data.target[index] * 90 + "deg)";
         guide.append(guideMark);
