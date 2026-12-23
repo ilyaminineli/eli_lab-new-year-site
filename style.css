@@ -2909,6 +2909,67 @@ footer button {
 .location-stage[data-scene="archive"] .stage-cityline { opacity:.25; }
 .location-stage[data-scene="playroom"] .stage-landmark { width:28%; height:29%; clip-path:polygon(0 12%,100% 12%,100% 100%,0 100%); background:#4d4439; }
 .location-stage[data-scene="shared"] .stage-landmark { opacity:.25; }
+
+.location-stage[data-scene="kyiv"] .stage-landmark {
+  width:17%; height:43%; bottom:14%;
+  clip-path:polygon(50% 0,62% 14%,62% 27%,78% 27%,78% 100%,22% 100%,22% 27%,38% 27%,38% 14%);
+  background:repeating-linear-gradient(90deg,#172b2a 0 8px,#263b37 8px 10px);
+}
+.location-stage[data-scene="moscow"] .stage-landmark {
+  width:14%; height:48%; bottom:13%;
+  clip-path:polygon(50% 0,60% 18%,60% 30%,82% 30%,82% 100%,18% 100%,18% 30%,40% 30%,40% 18%);
+}
+.location-stage[data-scene="karjala"] .stage-cityline { display:none; }
+.location-stage[data-scene="karjala"] .stage-landmark {
+  width:25%; height:49%; bottom:12%;
+  clip-path:polygon(50% 0,57% 20%,76% 34%,65% 34%,92% 57%,72% 57%,100% 100%,0 100%,28% 57%,8% 57%,35% 34%,24% 34%,43% 20%);
+}
+.location-stage[data-scene="archive"] .stage-cityline {
+  height:60%; bottom:13%; opacity:.32;
+  background:repeating-linear-gradient(90deg,transparent 0 7%,rgba(15,35,30,.65) 7% 7.2%),
+    repeating-linear-gradient(0deg,transparent 0 14%,rgba(238,230,213,.18) 14% 14.3%);
+  clip-path:none;
+}
+.location-stage[data-scene="archive"] .stage-landmark {
+  width:31%; height:31%; bottom:19%; opacity:.45;
+  clip-path:polygon(0 50%,20% 0,44% 36%,64% 10%,100% 50%,78% 100%,32% 82%);
+}
+.location-stage[data-scene="signal"] .stage-landmark {
+  width:5%; height:43%; bottom:14%;
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+.location-stage[data-scene="signal"] .stage-landmark:before {
+  content:""; position:absolute; inset:-40% -170%; border:1px solid rgba(238,230,213,.36);
+  border-radius:50%; transform:scaleY(.45);
+}
+.location-stage[data-scene="new-york"] .stage-cityline { height:67%; bottom:10%; }
+.location-stage[data-scene="new-york"] .stage-landmark {
+  width:13%; height:64%; bottom:12%;
+  clip-path:polygon(15% 0,85% 0,85% 100%,15% 100%);
+  background:repeating-linear-gradient(0deg,rgba(226,196,143,.28) 0 2px,transparent 2px 13px),
+    repeating-linear-gradient(90deg,#172334 0 9px,#29384a 9px 11px);
+}
+.location-stage[data-scene="playroom"] .stage-cityline { opacity:.35; }
+.location-stage[data-scene="playroom"] .stage-landmark {
+  width:29%; height:34%; bottom:13%;
+  clip-path:polygon(0 14%,28% 14%,28% 0,72% 0,72% 14%,100% 14%,100% 100%,0 100%);
+  background:repeating-linear-gradient(90deg,#4d4439 0 15px,#75634c 15px 17px);
+}
+.location-stage[data-scene="vienna"] .stage-landmark {
+  width:25%; height:43%; bottom:13%;
+  clip-path:polygon(0 27%,12% 27%,12% 0,88% 0,88% 27%,100% 27%,100% 100%,0 100%);
+  background:repeating-linear-gradient(90deg,#33282b 0 11px,#8b6655 11px 13px);
+}
+.location-stage[data-scene="odesa"] .stage-cityline { display:none; }
+.location-stage[data-scene="odesa"] .stage-landmark {
+  width:8%; height:32%; bottom:18%;
+  clip-path:polygon(50% 0,64% 18%,64% 100%,36% 100%,36% 18%);
+  background:repeating-linear-gradient(0deg,#172b32 0 8px,#d6bd92 8px 10px);
+}
+.location-stage[data-scene="odesa"] .stage-foreground {
+  height:25%; bottom:0; clip-path:polygon(0 28%,18% 18%,36% 31%,55% 17%,76% 29%,100% 16%,100% 100%,0 100%);
+}
+
 @keyframes stage-stars { from { opacity:.48; transform:translateY(0); } to { opacity:.9; transform:translateY(-5px); } }
 @keyframes stage-moon { from { transform:translate(0,0); } to { transform:translate(-14px,7px); } }
 @keyframes stage-cloud { from { transform:translateX(-12%); } to { transform:translateX(30%); } }
