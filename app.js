@@ -428,6 +428,7 @@
   const pinForm = $("pin-form");
 
   function showScreen(screen) {
+    if (screen === "gate") clearInterval(stageTimer);
     gate.hidden = screen !== "gate";
     pinScreen.hidden = screen !== "pin";
     experience.hidden = screen !== "experience";
