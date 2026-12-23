@@ -417,6 +417,7 @@
   let currentLanguage = "ru";
   let currentCopy = copy.ru;
   let tickTimer = null;
+  let stageTimer = null;
   let wishSent = false;
   let questState = null;
 
@@ -496,6 +497,59 @@
     }
   });
 
+  const stageScenes = {
+    danilo: { scene:"kyiv", number:"01", caption:"SIGNAL OVER THE RIVER", title:"A city of ideas", copy:"A winter signal crossing the distance between shared projects." },
+    family: { scene:"moscow", number:"02", caption:"WINDOWS FULL OF LIGHT", title:"A warm place to return to", copy:"A quiet winter evening, with a little light in every window." },
+    german: { scene:"karjala", number:"03", caption:"NORTHERN WINTER", title:"A forest under the stars", copy:"A still northern landscape, snow-covered branches and a clear sky." },
+    yulia: { scene:"archive", number:"04", caption:"THE MEMORY OF A PLACE", title:"A landscape of memories", copy:"A field of small details, collected into one shared story." },
+    eugene: { scene:"signal", number:"05", caption:"A SIGNAL STILL TRAVELLING", title:"Across the quiet", copy:"A small light travelling through the winter night." },
+    eric: { scene:"new-york", number:"06", caption:"LIGHTS ACROSS THE OCEAN", title:"A distant city, one shared moment", copy:"A skyline at night, connected by a little New Year signal." },
+    vasily: { scene:"playroom", number:"07", caption:"MATERIAL / FORM / LIGHT", title:"A room for making things", copy:"A winter studio where different materials meet and become something new." },
+    oleg: { scene:"vienna", number:"08", caption:"LANTERNS IN THE OLD QUARTER", title:"A city in warm light", copy:"A quiet street, illuminated windows and a new chapter ahead." },
+    max: { scene:"odesa", number:"09", caption:"THE BLACK SEA AT NIGHT", title:"A horizon without borders", copy:"The sea keeps its own time beneath the winter sky." },
+    artem: { scene:"moscow", number:"10", caption:"A QUIET WINTER STREET", title:"Room for what comes next", copy:"A calm street at the beginning of another year." },
+    public: { scene:"shared", number:"00", caption:"ONE SKY / MANY PLACES", title:"Somewhere, together", copy:"Different places, different clocks — one shared New Year." },
+  };
+
+  function setupStage(key, person, zone, place) {
+    clearInterval(stageTimer);
+    const scene = stageScenes[key] || stageScenes.public;
+    const stage = $("location-stage");
+    stage.dataset.scene = scene.scene;
+    $("stage-scene-number").textContent = "SCENE " + scene.number;
+    $("stage-scene-caption").textContent = scene.caption;
+    $("stage-location-title").textContent = scene.title;
+    $("stage-location-copy").textContent = scene.copy;
+    $("stage-coordinate").textContent = "2027 / " + scene.number;
+    $("stage-location-kicker").textContent = (place || "EVERYWHERE").toUpperCase();
+    $("stage-index").textContent = "PERSONAL SCENE / " + (place || "EVERYWHERE").toUpperCase();
+    $("stage-kicker").textContent = person ? person.name.toUpperCase() + " / A PLACE IN THE NEW YEAR" : "A SHARED NEW YEAR SCENE";
+    const locale = currentLanguage === "krl" ? "en-GB" : currentLanguage;
+    const timeFormat = new Intl.DateTimeFormat(locale, {
+      timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+    });
+    const dateFormat = new Intl.DateTimeFormat(locale, {
+      timeZone: zone, year: "numeric", month: "long", day: "numeric"
+    });
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+    });
+    function tickStage() {
+      const now = new Date();
+      const values = Object.fromEntries(parts.formatToParts(now).map(part => [part.type, Number(part.value)]));
+      const hour = (values.hour % 12) * 30 + values.minute * .5;
+      const minute = values.minute * 6 + values.second * .1;
+      const second = values.second * 6;
+      $("stage-hour-hand").style.transform = "rotate(" + hour + "deg)";
+      $("stage-minute-hand").style.transform = "rotate(" + minute + "deg)";
+      $("stage-second-hand").style.transform = "rotate(" + second + "deg)";
+      $("stage-clock-time").textContent = timeFormat.format(now);
+      $("stage-clock-date").textContent = dateFormat.format(now).toUpperCase() + " / " + zone;
+    }
+    tickStage();
+    stageTimer = setInterval(tickStage, 1000);
+  }
+
   function enterExperience(key) {
     const person = key === "public" ? null : config.recipients[key];
     currentLanguage = person ? person.language : "ru";
@@ -561,6 +615,7 @@
         : currentLanguage === "uk"
           ? "УСЮДИ"
           : "ДЛЯ ВСЕХ";
+    setupStage(key, person, zone, place);
     setupQuest(key);
     setupClock(zone, place);
     showScreen("experience");
