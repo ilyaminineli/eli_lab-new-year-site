@@ -499,17 +499,17 @@
   });
 
   const stageScenes = {
-    danilo: { scene:"kyiv", number:"01", caption:"SIGNAL OVER THE RIVER", title:"A city of ideas", copy:"A winter signal crossing the distance between shared projects." },
-    family: { scene:"moscow", number:"02", caption:"WINDOWS FULL OF LIGHT", title:"A warm place to return to", copy:"A quiet winter evening, with a little light in every window." },
-    german: { scene:"karjala", number:"03", caption:"NORTHERN WINTER", title:"A forest under the stars", copy:"A still northern landscape, snow-covered branches and a clear sky." },
-    yulia: { scene:"archive", number:"04", caption:"THE MEMORY OF A PLACE", title:"A landscape of memories", copy:"A field of small details, collected into one shared story." },
-    eugene: { scene:"signal", number:"05", caption:"A SIGNAL STILL TRAVELLING", title:"Across the quiet", copy:"A small light travelling through the winter night." },
-    eric: { scene:"new-york", number:"06", caption:"LIGHTS ACROSS THE OCEAN", title:"A distant city, one shared moment", copy:"A skyline at night, connected by a little New Year signal." },
-    vasily: { scene:"playroom", number:"07", caption:"MATERIAL / FORM / LIGHT", title:"A room for making things", copy:"A winter studio where different materials meet and become something new." },
-    oleg: { scene:"vienna", number:"08", caption:"LANTERNS IN THE OLD QUARTER", title:"A city in warm light", copy:"A quiet street, illuminated windows and a new chapter ahead." },
-    max: { scene:"odesa", number:"09", caption:"THE BLACK SEA AT NIGHT", title:"A horizon without borders", copy:"The sea keeps its own time beneath the winter sky." },
-    artem: { scene:"moscow", number:"10", caption:"A QUIET WINTER STREET", title:"Room for what comes next", copy:"A calm street at the beginning of another year." },
-    public: { scene:"shared", number:"00", caption:"ONE SKY / MANY PLACES", title:"Somewhere, together", copy:"Different places, different clocks — one shared New Year." },
+    danilo: { scene:"kyiv", number:"01", caption:"EWP / DALY SYNDROME / PLEIIR", title:{ru:"Мастерская общих идей",en:"A workshop of shared ideas"}, copy:{ru:"Место для экспериментов, совместных решений и проектов, которые продолжают расти.",en:"A place for experiments, shared decisions and projects that keep growing."} },
+    family: { scene:"moscow", number:"02", caption:"HOME / WINDOWS / WINTER LIGHT", title:{ru:"Дом, где горит свет",en:"A home with the lights on"}, copy:{ru:"Тихий зимний вечер, тёплые окна и время, которое можно провести вместе.",en:"A quiet winter evening, warm windows and time to spend together."} },
+    german: { scene:"karjala", number:"03", caption:"KARJALA / KOTELNAYA №6", title:{ru:"Тёплый свет на севере",en:"A warm light in the north"}, copy:{ru:"Северный лес, пар над котельной и немного места для мифологических катастроф — только в виде мемов.",en:"A northern forest, a little steam from the boiler house and room for mythological disasters — memes only."} },
+    yulia: { scene:"archive", number:"04", caption:"JAPAN / PLACE / MEMORY", title:{ru:"Место, которое помнит",en:"A place that remembers"}, copy:{ru:"Пейзаж из маршрутов, фотографий, звуков и историй, которые постепенно становятся архивом.",en:"A landscape of routes, photographs, sounds and stories slowly becoming an archive."} },
+    eugene: { scene:"signal", number:"05", caption:"友人 / EUGENE:RE / VOICE", title:{ru:"Студия голосового сигнала",en:"A voice signal studio"}, copy:{ru:"Маленькая студия, где звук, записи и общая работа сохраняют след человека.",en:"A small studio where sound, recordings and shared work keep a trace of a person."} },
+    eric: { scene:"new-york", number:"06", caption:"NEW YORK / CROSS-TIME-ZONE SIGNAL", title:{ru:"Огни через океан",en:"Lights across the ocean"}, copy:{ru:"Городской горизонт и маленький сигнал через несколько часовых поясов.",en:"A distant skyline and a small signal travelling across several time zones."} },
+    vasily: { scene:"playroom", number:"07", caption:"PLAYROOM COLLECTIVE / MATERIAL STUDY", title:{ru:"Мастерская разных материалов",en:"A studio of different materials"}, copy:{ru:"Керамика, печать, фотография и другие формы, которые встречаются в одном пространстве.",en:"Ceramics, print, photography and other forms meeting in one shared space."} },
+    oleg: { scene:"vienna", number:"08", caption:"ALEXANDER ZALOOPIN / 5 YEARS", title:{ru:"Пять лет одной истории",en:"Five years of one story"}, copy:{ru:"Городской квартал, собранный из музыки, коллажей, перемен и совместных превращений.",en:"A city quarter assembled from music, collage, changes and shared transformations."} },
+    max: { scene:"odesa", number:"09", caption:"ODESA / BLACK SEA HORIZON", title:{ru:"Горизонт без границ",en:"A horizon without borders"}, copy:{ru:"Море хранит собственное время под зимним небом. Пусть впереди будет больше маршрутов и открытий.",en:"The sea keeps its own time beneath the winter sky. May the year bring more routes and discoveries."} },
+    artem: { scene:"moscow", number:"10", caption:"A QUIET WINTER STREET", title:{ru:"Место для нового",en:"Room for what comes next"}, copy:{ru:"Спокойная улица в начале нового года — с пространством для собственных планов и хороших новостей.",en:"A quiet street at the start of a new year, with room for personal plans and good news."} },
+    public: { scene:"shared", number:"00", caption:"ONE SKY / MANY PLACES", title:{ru:"Где-то, но вместе",en:"Somewhere, together"}, copy:{ru:"Разные места, разные часы — один общий Новый год.",en:"Different places, different clocks — one shared New Year."} },
   };
 
   function setupStage(key, person, zone, place) {
@@ -519,8 +519,9 @@
     stage.dataset.scene = scene.scene;
     $("stage-scene-number").textContent = "SCENE " + scene.number;
     $("stage-scene-caption").textContent = scene.caption;
-    $("stage-location-title").textContent = scene.title;
-    $("stage-location-copy").textContent = scene.copy;
+    const stageText = value => typeof value === "string" ? value : (value[currentLanguage] || value.ru || value.en || "");
+    $("stage-location-title").textContent = stageText(scene.title);
+    $("stage-location-copy").textContent = stageText(scene.copy);
     $("stage-coordinate").textContent = "2027 / " + scene.number;
     $("stage-location-kicker").textContent = (place || "EVERYWHERE").toUpperCase();
     $("stage-index").textContent = "PERSONAL SCENE / " + (place || "EVERYWHERE").toUpperCase();
