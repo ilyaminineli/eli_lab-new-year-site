@@ -429,9 +429,11 @@
 
   function showScreen(screen) {
     if (screen === "gate") clearInterval(stageTimer);
+    if (screen !== "experience") stopAmbient();
     gate.hidden = screen !== "gate";
     pinScreen.hidden = screen !== "pin";
     experience.hidden = screen !== "experience";
+    if (screen === "experience" && soundEnabled) startAmbient();
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -1523,74 +1525,207 @@
     tickTimer = setInterval(tick, 250);
   }
 
-  // Lightweight, original chime generated only after a user gesture.
+  // Central, opt-in sound system. All browser audio passes through one master bus.
+  // No sound is played until the visitor explicitly enables it.
   let audioContext = null;
+  let masterGain = null;
+  let ambientNodes = null;
+  let soundEnabled = false;
+  let soundVolume = 0.24;
+
+  const soundToggle = $("sound-toggle");
+  const soundVolumeControl = $("sound-volume");
+  const soundLabel = $("sound-label");
+
+  function ensureAudio() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) throw new Error("Web Audio is unavailable");
+    audioContext ||= new AudioContextClass();
+    if (!masterGain) {
+      masterGain = audioContext.createGain();
+      masterGain.gain.value = soundEnabled ? soundVolume : 0;
+      masterGain.connect(audioContext.destination);
+    }
+    if (audioContext.state === "suspended") audioContext.resume();
+    return audioContext;
+  }
+
+  function updateSoundControl() {
+    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+    soundToggle.setAttribute(
+      "aria-label",
+      soundEnabled ? "Turn sound off" : "Turn sound on",
+    );
+    soundLabel.textContent = soundEnabled ? "SOUND / ON" : "SOUND / OFF";
+    soundVolumeControl.disabled = !soundEnabled;
+    soundToggle.classList.toggle("is-active", soundEnabled);
+  }
+
+  function setSoundEnabled(enabled) {
+    soundEnabled = Boolean(enabled);
+    try {
+      if (soundEnabled) {
+        const context = ensureAudio();
+        masterGain.gain.setTargetAtTime(soundVolume, context.currentTime, 0.035);
+        if (!experience.hidden) startAmbient();
+        updateSoundControl();
+        playChime();
+      } else {
+        if (audioContext && masterGain) {
+          masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.06);
+        }
+        stopAmbient();
+        updateSoundControl();
+      }
+    } catch (_) {
+      soundEnabled = false;
+      updateSoundControl();
+    }
+  }
+
+  function startAmbient() {
+    if (!soundEnabled || ambientNodes || experience.hidden) return;
+    try {
+      const context = ensureAudio();
+      const buffer = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
+      const samples = buffer.getChannelData(0);
+      let previous = 0;
+      for (let i = 0; i < samples.length; i++) {
+        const white = Math.random() * 2 - 1;
+        previous = (previous + 0.018 * white) / 1.018;
+        samples[i] = previous * 3.2;
+      }
+      const source = context.createBufferSource();
+      const filter = context.createBiquadFilter();
+      const gain = context.createGain();
+      source.buffer = buffer;
+      source.loop = true;
+      filter.type = "lowpass";
+      filter.frequency.value = 680;
+      filter.Q.value = 0.55;
+      gain.gain.value = 0.0001;
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      source.start();
+      gain.gain.setTargetAtTime(0.045, context.currentTime, 2.4);
+      ambientNodes = { source, gain };
+    } catch (_) {
+      ambientNodes = null;
+    }
+  }
+
+  function stopAmbient() {
+    if (!ambientNodes || !audioContext) return;
+    const nodes = ambientNodes;
+    ambientNodes = null;
+    const now = audioContext.currentTime;
+    nodes.gain.gain.cancelScheduledValues(now);
+    nodes.gain.gain.setTargetAtTime(0.0001, now, 0.22);
+    window.setTimeout(() => {
+      try {
+        nodes.source.stop();
+        nodes.source.disconnect();
+        nodes.gain.disconnect();
+      } catch (_) {
+        /* already stopped */
+      }
+    }, 1100);
+  }
 
   function playQuestTone(index) {
+    if (!soundEnabled) return;
     try {
-      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-      if (audioContext.state === "suspended") audioContext.resume();
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      const start = audioContext.currentTime;
-      oscillator.type = "sine";
-      oscillator.frequency.value = [330, 392, 494, 587][index] || 440;
+      const context = ensureAudio();
+      const oscillator = context.createOscillator();
+      const overtone = context.createOscillator();
+      const gain = context.createGain();
+      const start = context.currentTime;
+      const frequency = [330, 392, 494, 587][index] || 440;
+      oscillator.type = "triangle";
+      oscillator.frequency.value = frequency;
+      overtone.type = "sine";
+      overtone.frequency.value = frequency * 2.01;
       gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.065, start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.23);
+      gain.gain.exponentialRampToValueAtTime(0.042, start + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.31);
       oscillator.connect(gain);
-      gain.connect(audioContext.destination);
+      overtone.connect(gain);
+      gain.connect(masterGain);
       oscillator.start(start);
-      oscillator.stop(start + 0.25);
+      overtone.start(start);
+      oscillator.stop(start + 0.33);
+      overtone.stop(start + 0.33);
     } catch (_) {
       /* visual playback remains available without audio */
     }
   }
 
   function playControlTone(index, value) {
+    if (!soundEnabled) return;
     try {
-      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-      if (audioContext.state === "suspended") audioContext.resume();
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      const start = audioContext.currentTime;
+      const context = ensureAudio();
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const start = context.currentTime;
       const base = [110, 220, 440][index] || 220;
       oscillator.type = "sine";
       oscillator.frequency.value = base * Math.pow(2, value / 12);
       gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.055, start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.34);
+      gain.gain.exponentialRampToValueAtTime(0.038, start + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.4);
       oscillator.connect(gain);
-      gain.connect(audioContext.destination);
+      gain.connect(masterGain);
       oscillator.start(start);
-      oscillator.stop(start + 0.36);
+      oscillator.stop(start + 0.42);
     } catch (_) {
       /* visual tuning remains available without audio */
     }
   }
 
   function playChime() {
+    if (!soundEnabled) return;
     try {
-      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-      if (audioContext.state === "suspended") audioContext.resume();
+      const context = ensureAudio();
       [0, 1, 2].forEach((i) => {
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-        const start = audioContext.currentTime + i * 0.16;
+        const oscillator = context.createOscillator();
+        const overtone = context.createOscillator();
+        const gain = context.createGain();
+        const start = context.currentTime + i * 0.17;
+        const frequency = [880, 1174.66, 1568][i];
         oscillator.type = "sine";
-        oscillator.frequency.value = [880, 1174.66, 1568][i];
+        oscillator.frequency.value = frequency;
+        overtone.type = "triangle";
+        overtone.frequency.value = frequency * 2.003;
         gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(0.08, start + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.65);
+        gain.gain.exponentialRampToValueAtTime(0.047, start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.78);
         oscillator.connect(gain);
-        gain.connect(audioContext.destination);
+        overtone.connect(gain);
+        gain.connect(masterGain);
         oscillator.start(start);
-        oscillator.stop(start + 0.7);
+        overtone.start(start);
+        oscillator.stop(start + 0.8);
+        overtone.stop(start + 0.8);
       });
     } catch (_) {
       /* audio is optional */
     }
   }
+
+  soundToggle.addEventListener("click", () => setSoundEnabled(!soundEnabled));
+  soundVolumeControl.addEventListener("input", () => {
+    soundVolume = Number(soundVolumeControl.value) / 100;
+    if (soundEnabled && audioContext && masterGain) {
+      masterGain.gain.setTargetAtTime(soundVolume, audioContext.currentTime, 0.04);
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAmbient();
+    else if (soundEnabled && !experience.hidden) startAmbient();
+  });
+  window.addEventListener("pagehide", stopAmbient);
+  updateSoundControl();
 
   // Snowfall and wish sparkles.
   const canvas = $("snow-canvas");
