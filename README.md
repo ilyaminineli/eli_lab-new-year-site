@@ -51,3 +51,17 @@ The browser clock must be synchronized. The website cannot start a YouTube broad
 The repository includes a GitHub Actions workflow. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source. The Pages site must be enabled manually once; the workflow token cannot create the Pages site in this repository.
 
 The site has no backend, database, analytics or cookies.
+
+
+## Sound system
+
+Sound is an optional, visitor-controlled layer. It starts **off** and is created only after an explicit user gesture; the site never autoplays audio. The header control exposes a master volume slider. The preference is session-only and is not written to cookies, local storage or a server.
+
+The current sound engine is procedural Web Audio routed through one master gain bus:
+
+- a restrained, filtered analogue room-tone bed while a greeting is open;
+- a three-note bell-like motif for opening the letter, sending a wish and completing a quest;
+- distinct tuned tones for frequency and rhythm interactions;
+- ambient audio fades out when leaving the greeting or hiding the page.
+
+The sound layer has no remote runtime dependency and remains optional when Web Audio is unavailable. Future generated recordings can be added as local, licensed assets under an `audio/` directory and mapped to semantic events without changing quest logic. Generated audio should be original, reviewed in the MAP Audio workspace, and shipped as files; browser code must not call a private generation API or contain account credentials.
