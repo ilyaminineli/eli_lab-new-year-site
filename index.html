@@ -20,6 +20,28 @@
       <span class="live-mark"
         ><i></i><span id="header-state">INVITATION</span></span
       >
+      <div class="sound-control" aria-label="Audio controls">
+        <button
+          class="sound-toggle"
+          id="sound-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Turn sound on"
+        >
+          <i class="sound-indicator" aria-hidden="true"></i>
+          <span id="sound-label">SOUND / OFF</span>
+        </button>
+        <label class="sound-volume-label" for="sound-volume">VOL</label>
+        <input
+          id="sound-volume"
+          type="range"
+          min="0"
+          max="100"
+          value="24"
+          aria-label="Sound volume"
+          disabled
+        />
+      </div>
     </header>
 
     <main>
