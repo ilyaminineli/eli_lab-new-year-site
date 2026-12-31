@@ -46,7 +46,7 @@ window.NEW_YEAR_CONFIG = {
     german: {
       name: "Герман",
       location: "Karjala",
-      timeZone: "Europe/Moscow",
+      timeZone: "Europe/Helsinki",
       language: "krl",
 
       youtubeUrl: "https://www.youtube.com/watch?v=c2FXhwRVJdM",
