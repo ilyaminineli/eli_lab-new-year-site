@@ -52,10 +52,10 @@
       ready: "ДОСТУП К ВИДЕО ОТКРЫТ",
       release: "ОТКРЫТИЕ",
       videoLocked: "ВИДЕО ПОКА ЗАКРЫТО",
-      videoReady: "ВОЙТИ В НОВОГОДНЮЮ ТРАНСЛЯЦИЮ",
+      videoReady: "ОТКРЫТЬ ЛИЧНОЕ ВИДЕО",
       videoMissing: "ССЫЛКА НА ВИДЕО НЕ ДОБАВЛЕНА",
       videoNote:
-        "Доступ к видео откроется за пять минут до полуночи по твоему местному времени.",
+        "Кнопка появится в указанное время. Останься на этой странице и нажми её, чтобы открыть видео.",
       videoMissingNote:
         "Ссылка на YouTube ещё не добавлена. Видео станет доступно после настройки ссылки.",
       footer: "",
@@ -152,10 +152,10 @@
       ready: "ДОСТУП ДО ВІДЕО ВІДКРИТО",
       release: "ВІДКРИТТЯ",
       videoLocked: "ВІДЕО ПОКИ ЗАКРИТЕ",
-      videoReady: "УВІЙТИ В НОВОРІЧНУ ТРАНСЛЯЦІЮ",
+      videoReady: "ВІДКРИТИ ОСОБИСТЕ ВІДЕО",
       videoMissing: "ПОСИЛАННЯ НА ВІДЕО НЕ ДОДАНО",
       videoNote:
-        "Доступ до відео відкриється за п'ять хвилин до півночі за твоїм місцевим часом.",
+        "Кнопка з'явиться у вказаний час. Залишайся на цій сторінці й натисни її, щоб відкрити відео.",
       videoMissingNote:
         "Посилання на YouTube ще не додано. Відео стане доступним після налаштування посилання.",
       footer: "СТВОРЕНО НА ВІДСТАНІ",
@@ -251,10 +251,10 @@
       ready: "VIDEO ACCESS OPEN",
       release: "RELEASE",
       videoLocked: "THE VIDEO IS NOT OPEN YET",
-      videoReady: "ENTER THE NEW YEAR BROADCAST",
+      videoReady: "OPEN YOUR PERSONAL VIDEO",
       videoMissing: "VIDEO LINK NOT ADDED",
       videoNote:
-        "The video opens five minutes before midnight in your local time zone.",
+        "The button appears at the scheduled local time. Stay on this page and click it to open your video.",
       videoMissingNote:
         "The YouTube link has not been added yet. Video access will be available once configured.",
       footer: "MADE ACROSS TIME ZONES",
@@ -350,10 +350,10 @@
       ready: "VIDEO ON AUKI",
       release: "AVAUTUMINEN",
       videoLocked: "VIDEO ON VIELÄ SULJETTU",
-      videoReady: "MÄNE UUVVEN VUODEN LÄHETYKSEH",
+      videoReady: "AVAA SINUN VIDEO",
       videoMissing: "VIDEO-LINKKU PUUTTUU",
       videoNote:
-        "Video-linkku avautuu viisi minuttu enne puoliyötä sinun aikavyöhykkehes.",
+        "Video-linkku avautuu määrätyl aigu. Pysy sivul da paina painiketta, jotta video avautuu.",
       videoMissingNote: "YouTube-linkku ei ole vie lisätty.",
       footer: "TEHTY LOITTONA",
       change: "VAIHDA KIRJUN SAAJUA",
@@ -621,7 +621,7 @@
           : "ДЛЯ ВСЕХ";
     setupStage(key, person, zone, place);
     setupQuest(key);
-    setupClock(zone, place);
+    setupClock(zone, place, person);
     showScreen("experience");
     $("header-state").textContent = currentCopy.header;
   }
@@ -1429,12 +1429,13 @@
     return guess;
   }
 
-  function setupClock(zone, place) {
+  function setupClock(zone, place, person) {
     clearInterval(tickTimer);
     const intlLanguage = currentLanguage === "krl" ? "en-GB" : currentLanguage;
     const target = localMidnightUtc(config.year, zone);
-    const releaseAt =
-      target - config.releaseAtLocalMidnightMinusMinutes * 60000;
+    const releaseAt = person && Number.isFinite(person.videoStartSecondsBeforeMidnight)
+      ? target - person.videoStartSecondsBeforeMidnight * 1000
+      : target - config.releaseAtLocalMidnightMinusMinutes * 60000;
     const dateFmt = new Intl.DateTimeFormat(intlLanguage, {
       timeZone: zone,
       year: "numeric",
@@ -1464,6 +1465,7 @@
         timeZone: zone,
         hour: "2-digit",
         minute: "2-digit",
+        second: "2-digit",
         hourCycle: "h23",
       }).format(new Date(releaseAt)) +
       " · " +
@@ -1471,7 +1473,7 @@
 
     const link = $("video-link");
     const note = $("video-note");
-    const url = config.youtubeUrl || "";
+    const url = (person && person.youtubeUrl) || config.youtubeUrl || "";
     const validUrl = /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(url);
     if (validUrl) link.href = url;
     else link.removeAttribute("href");
