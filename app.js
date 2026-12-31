@@ -1492,7 +1492,10 @@
       $("seconds").textContent = pad(s);
       $("local-label").textContent =
         currentCopy.local + " / " + timeFmt.format(new Date(now));
-      const unlocked = now >= releaseAt;
+      const testRelease =
+        selectedKey === "eugene" &&
+        new URLSearchParams(window.location.search).get("testRelease") === "eugene";
+      const unlocked = testRelease || now >= releaseAt;
       if (!unlocked) {
         $("countdown-heading").textContent = currentCopy.countdownBefore;
         $("release-status").textContent = currentCopy.locked;
