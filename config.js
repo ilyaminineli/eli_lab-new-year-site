@@ -1096,5 +1096,23 @@ window.NEW_YEAR_CONFIG = {
     message:
       "Пусть новый год будет временем новых связей, смелых идей, внимательности друг к другу и пространства для того, чтобы создавать своё. Где бы вы ни встретили эту полночь — пусть у вас будет что-то хорошее впереди.",
     signoff: "Eli.",
+    messages: {
+      ru: "Пусть новый год будет временем новых связей, смелых идей, внимательности друг к другу и пространства для того, чтобы создавать своё. Где бы вы ни встретили эту полночь — пусть у вас будет что-то хорошее впереди.",
+      en: "May the new year bring new connections, bold ideas, care for one another, and room to create something of your own. Wherever you find yourself when midnight arrives, I hope something good is waiting ahead.",
+    },
+    editions: {
+      ru: {
+        location: "МОСКВА",
+        timeZone: "Europe/Moscow",
+        releaseAtUtc: "2026-12-31T20:54:32Z",
+        youtubeUrl: "https://www.youtube.com/watch?v=stx_2jHRMQ8",
+      },
+      en: {
+        location: "NEW YORK",
+        timeZone: "America/New_York",
+        releaseAtUtc: "2027-01-01T04:54:11Z",
+        youtubeUrl: "https://www.youtube.com/watch?v=TbaDeH6FvEA",
+      },
+    },
   },
 };
