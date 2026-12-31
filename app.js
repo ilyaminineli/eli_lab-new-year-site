@@ -1537,7 +1537,8 @@
       $("seconds").textContent = pad(s);
       $("local-label").textContent =
         currentCopy.local + " / " + timeFmt.format(new Date(now));
-      const unlocked = now >= releaseAt;
+      // Public premieres are already live: keep their links available immediately.
+      const unlocked = !person || now >= releaseAt;
       if (!unlocked) {
         $("countdown-heading").textContent = currentCopy.countdownBefore;
         $("release-status").textContent = currentCopy.locked;
