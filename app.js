@@ -28,6 +28,12 @@
       title: "С Новым<br>годом!",
       subtitle: "Это маленькое поздравление отправлено специально тебе.",
       location: "ДО ПОЛУНОЧИ У ТЕБЯ",
+      publicLocation: "ДО ПОЛУНОЧИ В МОСКВЕ",
+      publicTimerEyebrow: "ОБЩИЙ ОТСЧЁТ / МОСКВА",
+      publicChange: "ВЕРНУТЬСЯ К ВЫБОРУ",
+      publicVideoLocked: "ПРЕМЬЕРА ЕЩЁ НЕ НАЧАЛАСЬ",
+      publicVideoReady: "ОТКРЫТЬ РУССКУЮ ПРЕМЬЕРУ",
+      publicVideoNote: "Кнопка откроет страницу русской премьеры на YouTube. Оставайся на этой странице и нажми её, когда она появится.",
       caption: "НАЧИНАЕТСЯ НОВЫЙ ЦИКЛ",
       scroll: "ПРОКРУТИ ВНИЗ",
       letterIndex: "ТВОЁ ПИСЬМО",
@@ -227,6 +233,12 @@
       title: "A happy<br>new year!",
       subtitle: "A little greeting made especially for you.",
       location: "UNTIL MIDNIGHT WHERE YOU ARE",
+      publicLocation: "UNTIL MIDNIGHT IN NEW YORK",
+      publicTimerEyebrow: "PUBLIC PREMIERE / NEW YORK",
+      publicChange: "BACK TO GREETINGS",
+      publicVideoLocked: "THE PREMIERE HAS NOT STARTED YET",
+      publicVideoReady: "OPEN THE ENGLISH PREMIERE",
+      publicVideoNote: "This button opens the English YouTube Premiere. Stay on this page and click it when it appears.",
       caption: "A NEW CYCLE BEGINS",
       scroll: "SCROLL TO EXPLORE",
       letterIndex: "YOUR LETTER",
@@ -422,6 +434,7 @@
   let questState = null;
 
   const gate = $("gate-screen");
+  const publicLanguageScreen = $("public-language-screen");
   const pinScreen = $("pin-screen");
   const experience = $("experience");
   const pinInput = $("pin-input");
@@ -431,6 +444,7 @@
     if (screen === "gate") clearInterval(stageTimer);
     if (screen !== "experience") stopAmbient();
     gate.hidden = screen !== "gate";
+    publicLanguageScreen.hidden = screen !== "public-language";
     pinScreen.hidden = screen !== "pin";
     experience.hidden = screen !== "experience";
     if (screen === "experience" && soundEnabled) startAmbient();
@@ -554,9 +568,10 @@
     stageTimer = setInterval(tickStage, 1000);
   }
 
-  function enterExperience(key) {
+  function enterExperience(key, language) {
     const person = key === "public" ? null : config.recipients[key];
-    currentLanguage = person ? person.language : "ru";
+    currentLanguage = person ? person.language : (language || "ru");
+    if (key === "public") selectedKey = "public";
     currentCopy = copy[currentLanguage] || copy.ru;
     document.documentElement.lang = currentLanguage;
     $("header-state").textContent = currentCopy.header;
@@ -568,7 +583,9 @@
             : currentLanguage === "krl"
               ? "KIRJU / "
               : "ПИСЬМО ДЛЯ ") + person.name.toUpperCase()
-      : "ОБЩЕЕ ПОЗДРАВЛЕНИЕ / 2027";
+      : currentLanguage === "en"
+        ? "PUBLIC GREETING / 2027"
+        : "ОБЩЕЕ ПОЗДРАВЛЕНИЕ / 2027";
     $("welcome-eyebrow").textContent = person
       ? person.eyebrow.toUpperCase()
       : config.publicGreeting.eyebrow.toUpperCase();
@@ -576,7 +593,9 @@
     $("welcome-subtitle").textContent = person
       ? currentCopy.subtitle
       : currentCopy.publicSubtitle;
-    $("location-label").textContent = currentCopy.location;
+    $("location-label").textContent = person
+      ? currentCopy.location
+      : currentCopy.publicLocation || currentCopy.location;
     $("object-caption").textContent = currentCopy.caption;
     $("scroll-label").textContent = currentCopy.scroll;
     $("letter-index").textContent = currentCopy.letterIndex;
@@ -594,16 +613,22 @@
       : currentCopy.publicMessageTitle;
     $("message-body").textContent = person
       ? person.message
-      : config.publicGreeting.message;
+      : (config.publicGreeting.messages &&
+          config.publicGreeting.messages[currentLanguage]) ||
+        config.publicGreeting.message;
     $("message-signoff").textContent =
       "— " + (person ? person.signoff : config.publicGreeting.signoff);
     $("wish-copy").textContent = currentCopy.wishCopy;
     $("wish-label").textContent = currentCopy.wish;
     $("timer-index").textContent = currentCopy.timerIndex;
-    $("timer-eyebrow").textContent = currentCopy.timerEyebrow;
+    $("timer-eyebrow").textContent = person
+      ? currentCopy.timerEyebrow
+      : currentCopy.publicTimerEyebrow || currentCopy.timerEyebrow;
     $("countdown-heading").textContent = currentCopy.timerTitle;
     $("footer-note").textContent = currentCopy.footer;
-    $("change-label").textContent = currentCopy.change;
+    $("change-label").textContent = person
+      ? currentCopy.change
+      : currentCopy.publicChange || currentCopy.change;
     $("change-recipient").hidden = false;
 
     wishSent = false;
@@ -611,14 +636,17 @@
     $("letter-card").classList.remove("is-open");
     $("letter-front").hidden = false;
     $("letter-inside").hidden = true;
-    const zone = person ? person.timeZone : config.publicTimeZone;
+    const publicEdition =
+      !person &&
+      config.publicGreeting.editions &&
+      config.publicGreeting.editions[currentLanguage];
+    const zone = person
+      ? person.timeZone
+      : (publicEdition && publicEdition.timeZone) || config.publicTimeZone;
     const place = person
       ? person.location
-      : currentLanguage === "en"
-        ? "EVERYWHERE"
-        : currentLanguage === "uk"
-          ? "УСЮДИ"
-          : "ДЛЯ ВСЕХ";
+      : (publicEdition && publicEdition.location) ||
+        (currentLanguage === "en" ? "EVERYWHERE" : "ДЛЯ ВСЕХ");
     setupStage(key, person, zone, place);
     setupQuest(key);
     setupClock(zone, place, person);
@@ -1392,7 +1420,10 @@
   document.querySelectorAll("[data-recipient]").forEach((button) => {
     button.addEventListener("click", () => openPin(button.dataset.recipient));
   });
-  $("public-entry").addEventListener("click", () => enterExperience("public"));
+  $("public-entry").addEventListener("click", () => showScreen("public-language"));
+  $("back-to-gate").addEventListener("click", () => showScreen("gate"));
+  $("public-language-ru").addEventListener("click", () => enterExperience("public", "ru"));
+  $("public-language-en").addEventListener("click", () => enterExperience("public", "en"));
 
   function localMidnightUtc(year, timeZone) {
     const desired = Date.UTC(year, 0, 1, 0, 0, 0);
@@ -1433,9 +1464,19 @@
     clearInterval(tickTimer);
     const intlLanguage = currentLanguage === "krl" ? "en-GB" : currentLanguage;
     const target = localMidnightUtc(config.year, zone);
+    const publicEdition =
+      !person &&
+      config.publicGreeting.editions &&
+      config.publicGreeting.editions[currentLanguage];
+    const configuredPublicRelease =
+      publicEdition && publicEdition.releaseAtUtc
+        ? Date.parse(publicEdition.releaseAtUtc)
+        : NaN;
     const releaseAt = person && Number.isFinite(person.videoStartSecondsBeforeMidnight)
       ? target - person.videoStartSecondsBeforeMidnight * 1000
-      : target - config.releaseAtLocalMidnightMinusMinutes * 60000;
+      : Number.isFinite(configuredPublicRelease)
+        ? configuredPublicRelease
+        : target - config.releaseAtLocalMidnightMinusMinutes * 60000;
     const dateFmt = new Intl.DateTimeFormat(intlLanguage, {
       timeZone: zone,
       year: "numeric",
@@ -1473,7 +1514,11 @@
 
     const link = $("video-link");
     const note = $("video-note");
-    const url = (person && person.youtubeUrl) || config.youtubeUrl || "";
+    const url =
+      (person && person.youtubeUrl) ||
+      (publicEdition && publicEdition.youtubeUrl) ||
+      config.youtubeUrl ||
+      "";
     const validUrl = /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(url);
     if (validUrl) link.href = url;
     else link.removeAttribute("href");
@@ -1492,14 +1537,13 @@
       $("seconds").textContent = pad(s);
       $("local-label").textContent =
         currentCopy.local + " / " + timeFmt.format(new Date(now));
-      const testRelease =
-        selectedKey === "eugene" &&
-        new URLSearchParams(window.location.search).get("testRelease") === "eugene";
-      const unlocked = testRelease || now >= releaseAt;
+      const unlocked = now >= releaseAt;
       if (!unlocked) {
         $("countdown-heading").textContent = currentCopy.countdownBefore;
         $("release-status").textContent = currentCopy.locked;
-        $("video-label").textContent = currentCopy.videoLocked;
+        $("video-label").textContent = person
+          ? currentCopy.videoLocked
+          : currentCopy.publicVideoLocked || currentCopy.videoLocked;
         link.classList.add("is-locked");
         link.setAttribute("aria-disabled", "true");
         link.setAttribute("tabindex", "-1");
@@ -1515,7 +1559,9 @@
         $("countdown-heading").textContent =
           now < target ? currentCopy.countdownOpen : currentCopy.countdownAfter;
         $("release-status").textContent = currentCopy.ready;
-        $("video-label").textContent = currentCopy.videoReady;
+        $("video-label").textContent = person
+          ? currentCopy.videoReady
+          : currentCopy.publicVideoReady || currentCopy.videoReady;
         link.classList.remove("is-locked");
         link.removeAttribute("aria-disabled");
         link.removeAttribute("tabindex");
@@ -1523,7 +1569,9 @@
         link.rel = "noopener noreferrer";
       }
       note.textContent = validUrl
-        ? currentCopy.videoNote
+        ? person
+          ? currentCopy.videoNote
+          : currentCopy.publicVideoNote || currentCopy.videoNote
         : currentCopy.videoMissingNote;
     }
     tick();
