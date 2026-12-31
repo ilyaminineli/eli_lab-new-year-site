@@ -9,9 +9,9 @@ A time-zone-aware personal greeting experience by Eli.
 3. Private recipients enter their four-digit PIN.
 4. The site opens a localized greeting, an interactive letter and a New Year countdown.
 5. The recipient receives a unique interactive mini-quest and a collectible 2027 mark.
-6. The YouTube Live link unlocks five minutes before local midnight in that recipient's IANA time zone.
+6. Personal YouTube links unlock at each recipient's configured release time.
 
-The public greeting is available from the chooser without a PIN.
+The public greeting opens a separate language-selection screen (Russian / English), then a shared experience with its own countdown. The appropriate public YouTube Premiere link unlocks at the scheduled start of its one-minute countdown. The Russian edition is timed to Moscow midnight; the English edition is timed to New York midnight. Public greetings do not require a PIN.
 
 ## Personal quests
 
@@ -44,7 +44,7 @@ PIN verification uses recipient-scoped SHA-256 digests embedded in `app.js`. Thi
 
 The release instant is calculated from each recipient's IANA zone, not the hosting server's zone or the visitor's device zone. Personal video buttons unlock at `local midnight - videoStartSecondsBeforeMidnight`. This offset includes the video's chime timestamp plus the 60-second chime duration, so playback can begin early enough for the chimes to finish at local midnight. The release time is shown with seconds.
 
-Each private recipient's `config.js` entry contains an unlisted YouTube `youtubeUrl` and a `videoStartSecondsBeforeMidnight` offset. The button becomes available automatically at that moment; the visitor must click it to open YouTube because browsers block unsolicited timed pop-up tabs. The public entrance retains the separate `releaseAtLocalMidnightMinusMinutes` setting and root `youtubeUrl`.
+Each private recipient's `config.js` entry contains an unlisted YouTube `youtubeUrl` and a `videoStartSecondsBeforeMidnight` offset. The button becomes available automatically at that moment; the visitor must click it to open YouTube because browsers block unsolicited timed pop-up tabs. The public greeting uses `config.publicGreeting.editions.ru` and `config.publicGreeting.editions.en`, each with its own IANA time zone, exact UTC release instant, and public YouTube Premiere URL. The button becomes available automatically at the scheduled countdown start; the visitor must click it to open YouTube because browsers block unsolicited timed pop-up tabs. The legacy root `youtubeUrl` and `releaseAtLocalMidnightMinusMinutes` remain only as fallbacks.
 
 The browser clock must be synchronized. The website cannot start a YouTube broadcast or guarantee YouTube availability. Unlisted URLs embedded in this public static repository are discoverable in the client-side source; the PIN screen is a lightweight gate, not true confidentiality. Anyone who obtains an unlisted URL can share it.
 
