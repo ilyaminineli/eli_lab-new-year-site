@@ -42,9 +42,11 @@ PIN verification uses recipient-scoped SHA-256 digests embedded in `app.js`. Thi
 
 ## Local midnight and video timing
 
-The release instant is calculated from each recipient's IANA zone, not the hosting server's zone or the visitor's device zone. The video button unlocks at local midnight minus `releaseAtLocalMidnightMinusMinutes` (default 5).
+The release instant is calculated from each recipient's IANA zone, not the hosting server's zone or the visitor's device zone. Personal video buttons unlock at `local midnight - videoStartSecondsBeforeMidnight`. This offset includes the video's chime timestamp plus the 60-second chime duration, so playback can begin early enough for the chimes to finish at local midnight. The release time is shown with seconds.
 
-The browser clock must be synchronized. The website cannot start a YouTube broadcast or guarantee YouTube availability. Create an unlisted Live event in YouTube and paste its public WATCH URL into `config.js`. Anyone who receives an unlisted URL can share it.
+Each private recipient's `config.js` entry contains an unlisted YouTube `youtubeUrl` and a `videoStartSecondsBeforeMidnight` offset. The button becomes available automatically at that moment; the visitor must click it to open YouTube because browsers block unsolicited timed pop-up tabs. The public entrance retains the separate `releaseAtLocalMidnightMinusMinutes` setting and root `youtubeUrl`.
+
+The browser clock must be synchronized. The website cannot start a YouTube broadcast or guarantee YouTube availability. Unlisted URLs embedded in this public static repository are discoverable in the client-side source; the PIN screen is a lightweight gate, not true confidentiality. Anyone who obtains an unlisted URL can share it.
 
 ## Deploy
 
