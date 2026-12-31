@@ -9,7 +9,9 @@ window.NEW_YEAR_CONFIG = {
       location: "New York",
       timeZone: "America/New_York",
       language: "en",
-      eyebrow: "A transmission across the ocean",
+
+      youtubeUrl: "https://www.youtube.com/watch?v=qxHZk1zHZug",
+      videoStartSecondsBeforeMidnight: 344.021,      eyebrow: "A transmission across the ocean",
       title: "Hey, Eric.",
       message:
         "A whole year of distance, time zones and everything happening in between. I hope the next one brings you more good surprises, strange discoveries, beautiful moments and reasons to make things. Sending a little New Year signal from my side of the world.",
@@ -20,7 +22,9 @@ window.NEW_YEAR_CONFIG = {
       location: "Украина",
       timeZone: "Europe/Kyiv",
       language: "ru",
-      eyebrow: "Общие проекты и новые идеи",
+
+      youtubeUrl: "https://www.youtube.com/watch?v=ZGp5Pwdwi1A",
+      videoStartSecondsBeforeMidnight: 331.013,      eyebrow: "Общие проекты и новые идеи",
       title: "Данило, с Новым годом!",
       message:
         "Хочу отдельно вспомнить наши совместные проекты — EWP Project, Daly Syndrome, Pleiir и всё то, что мы успели придумать и сделать за это время. Спасибо тебе за идеи, участие, поддержку и тот вклад, который ты внёс в наши работы. Мне особенно ценно, что мы могли вместе экспериментировать, искать решения и создавать вещи, которые без участия друг друга получились бы совершенно иначе. Желаю тебе в новом году побольше интересных возможностей, сил для собственных идей, удачных начинаний и проектов, которыми действительно хочется заниматься. Пусть будет больше свободы творить, меньше ненужных препятствий и побольше хороших моментов за пределами работы.",
@@ -31,7 +35,9 @@ window.NEW_YEAR_CONFIG = {
       location: "Москва",
       timeZone: "Europe/Moscow",
       language: "ru",
-      eyebrow: "Для самых близких",
+
+      youtubeUrl: "https://www.youtube.com/watch?v=OcD5GLTlXHU",
+      videoStartSecondsBeforeMidnight: 300.023,      eyebrow: "Для самых близких",
       title: "С Новым годом!",
       message:
         "Пусть в новом году будет больше спокойных дней, здоровья, тепла и поводов собираться вместе. Желаю вам сил, хороших новостей, взаимной поддержки и маленьких радостей, из которых складывается большая жизнь.",
@@ -42,7 +48,9 @@ window.NEW_YEAR_CONFIG = {
       location: "Karjala",
       timeZone: "Europe/Moscow",
       language: "krl",
-      eyebrow: "Uuzi vuosi, yhtehine hetki",
+
+      youtubeUrl: "https://www.youtube.com/watch?v=c2FXhwRVJdM",
+      videoStartSecondsBeforeMidnight: 334.021,      eyebrow: "Uuzi vuosi, yhtehine hetki",
       title: "Hyviä Uuttu Vuottu, Herman!",
       message:
         "Toivon sinule tervehysty, hyvyy da rauhuo. Olgah uudes vuodes äijy hyviä hetkii, uuzii idejoi da onnistumii. Suvaiče omii unelmii, luota iččeh da pidä hyvät ristityt lähellä. Hyviä Uuttu Vuottu!",
@@ -53,7 +61,9 @@ window.NEW_YEAR_CONFIG = {
       location: "Москва",
       timeZone: "Europe/Moscow",
       language: "ru",
-      eyebrow: "Персональная передача",
+
+      youtubeUrl: "https://www.youtube.com/watch?v=-Yir74pH59A",
+      videoStartSecondsBeforeMidnight: 323.022,      eyebrow: "Персональная передача",
       title: "Юля, с Новым годом!",
       message:
         "Пусть следующий год принесёт побольше лёгкости, вдохновения, приятных неожиданностей и моментов, которые захочется запомнить. Желаю тебе беречь себя, радоваться своим достижениям и чаще оказываться там, где хорошо.",
@@ -64,7 +74,9 @@ window.NEW_YEAR_CONFIG = {
       location: "По твоему времени",
       timeZone: "Europe/Moscow",
       language: "ru",
-      eyebrow: "Персональная передача",
+
+      youtubeUrl: "https://www.youtube.com/watch?v=C_Q1nrFJkcM",
+      videoStartSecondsBeforeMidnight: 363.006,      eyebrow: "Персональная передача",
       title: "Юджин, с Новым годом!",
       message:
         "Желаю тебе в новом году больше света, свободы, неожиданных открытий и людей, с которыми можно разделить самые странные и самые хорошие моменты. Пусть впереди будет место для нового и важного.",
@@ -75,7 +87,9 @@ window.NEW_YEAR_CONFIG = {
       location: "Москва",
       timeZone: "Europe/Moscow",
       language: "ru",
-      eyebrow: "Персональная передача",
+
+      youtubeUrl: "https://www.youtube.com/watch?v=sfsGFhlrMgU",
+      videoStartSecondsBeforeMidnight: 334.021,      eyebrow: "Персональная передача",
       title: "Василий, с Новым годом!",
       message:
         "Желаю тебе в новом году спокойствия, хороших поворотов, верных решений и побольше поводов радоваться тому, что получается. Пусть рядом будут люди, с которыми легко, а впереди — новые возможности и приятные открытия.",
@@ -86,7 +100,9 @@ window.NEW_YEAR_CONFIG = {
       location: "Вена",
       timeZone: "Europe/Vienna",
       language: "ru",
-      eyebrow: "Персональная передача",
+
+      youtubeUrl: "https://www.youtube.com/watch?v=MaX8C5EIO2g",
+      videoStartSecondsBeforeMidnight: 336.005,      eyebrow: "Персональная передача",
       title: "Олег, с Новым годом!",
       message:
         "Пусть новый год принесёт тебе интересные встречи, ясные планы, вдохновение и побольше моментов, когда всё складывается неожиданно хорошо. Желаю тебе сил на важное, пространства для нового и радости в повседневных вещах.",
@@ -97,7 +113,9 @@ window.NEW_YEAR_CONFIG = {
       location: "Одеса",
       timeZone: "Europe/Kyiv",
       language: "ru",
-      eyebrow: "Персональная передача",
+
+      youtubeUrl: "https://www.youtube.com/watch?v=eIJU2nHZgBU",
+      videoStartSecondsBeforeMidnight: 297.011,      eyebrow: "Персональная передача",
       title: "Макс, с Новым годом!",
       message:
         "Желаю тебе в новом году больше ярких идей, хороших людей рядом, неожиданных приключений и свободы делать то, что действительно хочется. Пусть впереди будет много поводов улыбаться и историй, которые захочется сохранить.",
@@ -108,7 +126,9 @@ window.NEW_YEAR_CONFIG = {
       location: "Москва",
       timeZone: "Europe/Moscow",
       language: "ru",
-      eyebrow: "Персональная передача",
+
+      youtubeUrl: "https://www.youtube.com/watch?v=rNtRHIM3w2k",
+      videoStartSecondsBeforeMidnight: 308.015,      eyebrow: "Персональная передача",
       title: "Артём, с Новым годом!",
       message:
         "Желаю тебе спокойного и удачного года, побольше хороших новостей, интересных событий и возможностей для того, что действительно важно. Пусть рядом будут надёжные люди, а впереди — больше поводов радоваться.",
